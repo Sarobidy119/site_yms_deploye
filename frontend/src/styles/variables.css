@@ -1,0 +1,31 @@
+/**
+ * Design tokens — Youth Malagasy Service
+ * Palette dérivée du logo : fond brun/noir profond + accents or.
+ * Reprend la structure sombre du modèle Navbar/Footer fourni,
+ * mais avec la teinte de marque YMS à la place du vert.
+ */
+:root {
+  /* Couleurs de marque */
+  --color-bg-dark: #1a0c07;        /* fond principal, proche du logo */
+  --color-bg-darker: #120803;      /* footer / barre du haut */
+  --color-bg-elevated: #241108;    /* cartes, éléments surélevés */
+
+  --color-gold: #c9a227;           /* or principal (accent, CTA) */
+  --color-gold-light: #e8c766;     /* or clair (survol, icônes) */
+  --color-gold-dark: #8f6f1a;      /* or foncé (bordures) */
+
+  --color-text-primary: #f5efe1;   /* texte principal sur fond sombre */
+  --color-text-muted: #c9bcae;     /* texte secondaire */
+  --color-border: rgba(201, 162, 39, 0.25);
+
+  /* Typographie */
+  --font-display: "Cormorant Garamond", "Georgia", serif;
+  --font-body: "Inter", "Segoe UI", sans-serif;
+
+  /* Layout */
+  --container-width: 1920px;
+  --container-padding: clamp(1.25rem, 3vw, 3rem);
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --transition-fast: 0.2s ease;
+}

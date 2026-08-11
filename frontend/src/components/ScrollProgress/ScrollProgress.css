@@ -1,0 +1,28 @@
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  z-index: 60; /* au-dessus du navbar (z-index: 50) */
+  background: rgba(0, 0, 0, 0.2);
+  pointer-events: none;
+}
+
+.scroll-progress__bar {
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    var(--color-gold-dark),
+    var(--color-gold) 45%,
+    var(--color-gold-light)
+  );
+  box-shadow: 0 0 10px var(--color-gold), 0 0 3px var(--color-gold-light);
+  transition: width 0.12s linear;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-progress__bar {
+    transition: none;
+  }
+}

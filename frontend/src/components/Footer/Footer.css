@@ -1,0 +1,263 @@
+@keyframes footer-col-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.footer {
+  margin-top: auto;
+  flex-shrink: 0;
+  font-family: var(--font-body);
+  color: var(--color-text-muted);
+}
+
+/* ---------- Main columns ---------- */
+.footer__main {
+  background-color: var(--color-bg-darker);
+  border-top: 1px solid var(--color-border);
+  overflow: hidden;
+}
+
+.footer__main-inner {
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: 2.75rem var(--container-padding);
+  display: grid;
+  grid-template-columns: 1.3fr 0.9fr 0.9fr 1.1fr 1.1fr;
+  gap: 2rem;
+}
+
+/*
+ * Animation de révélation : chaque colonne est masquée par défaut
+ * (opacity 0 + décalée vers le bas) et remonte en fondu en cascade
+ * quand le footer entre dans le viewport (classe .footer--visible
+ * ajoutée via IntersectionObserver dans Footer.tsx). Même esprit que
+ * l'animation d'entrée du navbar, mais déclenchée au scroll.
+ */
+.footer__main-inner > * {
+  opacity: 0;
+  animation: footer-col-reveal 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation-play-state: paused;
+}
+
+.footer--visible .footer__main-inner > * {
+  animation-play-state: running;
+}
+
+.footer__main-inner > *:nth-child(1) { animation-delay: 0.05s; }
+.footer__main-inner > *:nth-child(2) { animation-delay: 0.15s; }
+.footer__main-inner > *:nth-child(3) { animation-delay: 0.25s; }
+.footer__main-inner > *:nth-child(4) { animation-delay: 0.35s; }
+.footer__main-inner > *:nth-child(5) { animation-delay: 0.45s; }
+
+.footer__brand {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.footer__logo {
+  width: 46px;
+  height: 46px;
+  object-fit: contain;
+}
+
+.footer__brand p {
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.footer__socials {
+  display: flex;
+  gap: 0.9rem;
+}
+
+.footer__socials a {
+  color: var(--color-gold);
+  transition: color var(--transition-fast);
+}
+
+.footer__socials a:hover,
+.footer__socials a:focus-visible {
+  color: var(--color-gold-light);
+}
+
+.footer__group h3 {
+  color: var(--color-text-primary);
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  margin: 0 0 1rem;
+}
+
+.footer__group ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.footer__group a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.88rem;
+  transition: color 0.25s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.footer__group:not(.footer__contact) a::before {
+  content: "";
+  width: 0;
+  height: 1px;
+  margin-right: 0;
+  background: var(--color-gold);
+  box-shadow: 0 0 8px rgba(232, 199, 102, 0.7);
+  transition: width 0.25s ease, margin-right 0.25s ease;
+}
+
+.footer__group a:hover,
+.footer__group a:focus-visible {
+  color: var(--color-gold-light);
+  transform: translateX(0.45rem);
+}
+
+.footer__group:not(.footer__contact) a:hover::before,
+.footer__group:not(.footer__contact) a:focus-visible::before {
+  width: 1.1rem;
+  margin-right: 0.45rem;
+}
+
+/* ---------- Contact + mini-carte ---------- */
+.footer__contact-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.85rem;
+}
+
+.footer__contact-list li svg {
+  flex-shrink: 0;
+  color: var(--color-gold);
+}
+
+.footer__contact-list a {
+  font-size: inherit;
+}
+
+.footer__map {
+  position: relative;
+  display: block;
+  margin-top: 1rem;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  height: 110px;
+}
+
+.footer__map-frame {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  pointer-events: none;
+  /* Teinte la carte OpenStreetMap pour l'accorder au thème sombre/or */
+  filter: invert(92%) hue-rotate(180deg) saturate(0.6) brightness(0.85) contrast(0.95);
+}
+
+.footer__map-label {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 0.35rem 0.6rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-align: center;
+  color: var(--color-bg-darker);
+  background-color: var(--color-gold);
+  transform: translateY(100%);
+  transition: transform var(--transition-fast);
+}
+
+.footer__map:hover .footer__map-label,
+.footer__map:focus-visible .footer__map-label {
+  transform: translateY(0);
+}
+
+.footer__newsletter p {
+  font-size: 0.85rem;
+  margin: 0 0 0.9rem;
+}
+
+.footer__newsletter-form {
+  display: flex;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.footer__newsletter-form input {
+  flex: 1;
+  border: none;
+  background-color: var(--color-bg-elevated);
+  color: var(--color-text-primary);
+  padding: 0.65rem 0.8rem;
+  font-size: 0.85rem;
+}
+
+.footer__newsletter-form input:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: -2px;
+}
+
+.footer__newsletter-form button {
+  background-color: var(--color-gold);
+  color: var(--color-bg-darker);
+  border: none;
+  padding: 0 1rem;
+  font-weight: 700;
+  transition: background-color var(--transition-fast);
+}
+
+.footer__newsletter-form button:hover,
+.footer__newsletter-form button:focus-visible {
+  background-color: var(--color-gold-light);
+}
+
+/* ---------- Bottom bar (compacte) ---------- */
+.footer__bottom {
+  background-color: var(--color-bg-dark);
+  text-align: center;
+  padding: 0.6rem 1rem;
+  font-size: 0.72rem;
+}
+
+.footer__bottom p {
+  margin: 0;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1100px) {
+  .footer__main-inner {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .footer__main-inner {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .footer__main-inner {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer__main-inner > * {
+    opacity: 1;
+    animation: none;
+  }
+}
