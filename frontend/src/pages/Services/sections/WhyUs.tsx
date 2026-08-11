@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import type { ValueItem } from "@/interfaces/services.types";
+import type { ValueItem } from "@/interfaces/service.types";
 import { WHY_US } from "@/config/servicesData";
 import { useRevealOnScroll } from "@/hooks/useRevealOnScroll";
 import "./WhyUs.css";
@@ -14,8 +14,8 @@ export function WhyUs() {
           ref={ref}
           className={`why-us__header ${isVisible ? "is-visible" : ""}`}
         >
-          <span className="why-us__eyebrow">Pourquoi YMS</span>
-          <h2 className="why-us__title">Pourquoi nous faire confiance</h2>
+          <span className="why-us__eyebrow">Notre engagement</span>
+          <h2 className="why-us__title">Pourquoi choisir YMS&nbsp;?</h2>
         </div>
 
         <div className="why-us__grid">
@@ -38,6 +38,7 @@ function WhyUsCard({ item, index }: { item: ValueItem; index: number }) {
       style={{ "--reveal-delay": `${index * 0.12}s` } as CSSProperties}
     >
       <span className="why-us-card__index">{String(index + 1).padStart(2, "0")}</span>
+      <span className="why-us-card__icon" aria-hidden="true">{item.icon}</span>
       <h3 className="why-us-card__title">{item.title}</h3>
       <p className="why-us-card__description">{item.description}</p>
     </div>

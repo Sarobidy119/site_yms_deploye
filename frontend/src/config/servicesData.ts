@@ -1,4 +1,4 @@
-import type { ServicePole, ProcessStep, ValueItem } from "@/interfaces/services.types";
+import type { ServicePole, ProcessStep, ValueItem } from "@/interfaces/service.types";
 
 /**
  * Les 14 services YMS regroupés en 4 pôles.
@@ -13,10 +13,10 @@ export const SERVICE_POLES: ServicePole[] = [
       "Repérage de talents, shootings et castings pour vos campagnes, films ou événements.",
     icon: "mode",
     services: [
-      { id: "agence-mannequinat", label: "Agence de mannequinat" },
-      { id: "modele-photo", label: "Modèle photo" },
-      { id: "acteur-actrice", label: "Acteur / Actrice" },
-      { id: "hote-hotesse", label: "Hôte / Hôtesse événementiel" },
+      { id: "agence-mannequinat", label: "Agence de mannequinat", description: "Nous révélons les profils qui incarnent votre marque. Du repérage au casting final, notre agence sélectionne et prépare des mannequins adaptés à l’univers de votre campagne.", image: "https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1200&q=85" },
+      { id: "modele-photo", label: "Modèle photo", description: "Des modèles expressifs et professionnels pour vos éditoriaux, catalogues, lookbooks et campagnes digitales. Chaque profil est choisi pour donner une image forte à votre projet.", image: "https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1200&q=85" },
+      { id: "acteur-actrice", label: "Acteur / Actrice", description: "Trouvez le visage et l’énergie justes pour vos films, publicités et contenus de marque. Notre accompagnement facilite le casting, les répétitions et le bon déroulement du tournage.", image: "https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1200&q=85" },
+      { id: "hote-hotesse", label: "Hôte / Hôtesse événementiel", description: "Une équipe élégante, accueillante et formée pour représenter votre événement. Accueil des invités, orientation, animation et attention aux détails : votre public est entre de bonnes mains.", image: "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1200&q=85" },
     ],
   },
   {
@@ -83,19 +83,33 @@ export const PROCESS_STEPS: ProcessStep[] = [
 
 export const WHY_US: ValueItem[] = [
   {
-    id: "equipe",
-    title: "Une équipe, tous les métiers",
-    description:
-      "Pas de sous-traitance à chaque étape : casting, tournage, montage, tout est géré en interne.",
+    id: "professionnalisme",
+    title: "Professionnalisme",
+    description: "Un service irréprochable à chaque étape de votre projet.",
+    icon: "🏆",
   },
   {
-    id: "ancres",
-    title: "Ancrés à Madagascar",
-    description: "Une équipe jeune et malgache, qui connaît le terrain et les codes locaux.",
+    id: "creativite",
+    title: "Créativité",
+    description: "Des idées fraîches et originales pour vous démarquer.",
+    icon: "✨",
   },
   {
-    id: "atoz",
-    title: "De A à Z",
-    description: "Du premier brief à la livraison finale, un seul interlocuteur.",
+    id: "elegance",
+    title: "Élégance",
+    description: "Un sens du détail et du raffinement dans chaque prestation.",
+    icon: "💎",
+  },
+  {
+    id: "equipe-dynamique",
+    title: "Équipe dynamique",
+    description: "Une équipe jeune, passionnée et toujours disponible pour vous.",
+    icon: "🌟",
+  },
+  {
+    id: "accompagnement",
+    title: "Accompagnement personnalisé",
+    description: "Chaque client est unique — nous adaptons chaque prestation à vos besoins.",
+    icon: "🤝",
   },
 ];

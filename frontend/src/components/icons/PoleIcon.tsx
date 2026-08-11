@@ -1,4 +1,4 @@
-import type { PoleIconName } from "@/interfaces/services.types";
+import type { PoleIconName } from "@/interfaces/service.types";
 
 interface PoleIconProps {
   icon: PoleIconName;

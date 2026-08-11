@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import type { ProcessStep } from "@/interfaces/services.types";
+import type { ProcessStep } from "@/interfaces/service.types";
 import { PROCESS_STEPS } from "@/config/servicesData";
 import { useRevealOnScroll } from "@/hooks/useRevealOnScroll";
 import "./ProcessSteps.css";
