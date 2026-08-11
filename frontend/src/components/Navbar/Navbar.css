@@ -10,10 +10,16 @@
 }
 
 .navbar {
+  /* Reste collée en haut tout en recouvrant le début de la première
+     section : son fond transparent affiche ainsi le hero. */
   position: sticky;
   top: 0;
+  width: 100%;
+  margin-bottom: -7.7rem;
   z-index: 50;
   font-family: var(--font-body);
+  /* Seule la pilule du menu est blanche et arrondie. */
+  background-color: transparent;
   animation: navbar-drop-in 1s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
