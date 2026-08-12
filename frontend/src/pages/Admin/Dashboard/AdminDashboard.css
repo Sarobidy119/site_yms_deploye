@@ -1,0 +1,172 @@
+/* Import de la police Serif élégante style Luxe (Cinzel / Playfair) et Sans-serif propre (Inter/Montserrat) */
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap');
+
+:root {
+  --bg-dark: #0a0a0a;
+  --card-bg: #141414;
+  --card-border: rgba(212, 175, 55, 0.2);
+  --gold-primary: #d4af37;
+  --gold-light: #f3e5ab;
+  --gold-gradient: linear-gradient(135deg, #f3e5ab 0%, #d4af37 50%, #aa7c11 100%);
+  --text-white: #ffffff;
+  --text-muted: #a0a0a0;
+  --font-title: 'Cinzel', serif;
+  --font-body: 'Plus Jakarta Sans', sans-serif;
+}
+
+body {
+  background-color: var(--bg-dark);
+  color: var(--text-white);
+  font-family: var(--font-body);
+}
+
+.admin-dashboard {
+  max-width: 1200px;
+  margin: 0 auto;
+  /* On réduit le padding du haut pour coller plus au navbar */
+  padding: 0.5rem 1.5rem 2.5rem 1.5rem; 
+  background-color: var(--bg-dark);
+}
+
+/* Titres Stylés Dorés */
+.admin-dashboard h1,
+.admin-dashboard h2 {
+  font-family: var(--font-title);
+  background: var(--gold-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  font-size: 2rem;
+  font-weight: 800;
+  margin-top: 0;
+  margin-bottom: 1.25rem; 
+  border-bottom: 1px solid var(--card-border);
+  padding-bottom: 0.75rem;
+}
+
+.admin-dashboard h1 {
+  font-size: 2.25rem;
+  font-weight: 800;
+  margin-bottom: 2rem;
+  border-bottom: 1px solid var(--card-border);
+  padding-bottom: 1rem;
+}
+
+.admin-dashboard h2 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin: 3rem 0 1.5rem;
+}
+
+/* Grille de Cartes */
+.admin-dashboard__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1.25rem;
+}
+
+/* Carte individuel avec effet de lumière dorée */
+.admin-dashboard__card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  padding: 1.5rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.admin-dashboard__card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(212, 175, 55, 0.5);
+  box-shadow: 0 12px 25px rgba(212, 175, 55, 0.12);
+}
+
+.admin-dashboard__card-value {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--text-white);
+  line-height: 1;
+}
+
+.admin-dashboard__card-label {
+  font-size: 0.85rem;
+  color: var(--gold-light);
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  text-transform: capitalize;
+}
+
+/* Liste des Activités / Dernières Modifications */
+.admin-dashboard__recent {
+  list-style: none;
+  padding: 0;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+}
+
+.admin-dashboard__recent li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  font-size: 0.95rem;
+  transition: background 0.2s ease;
+}
+
+.admin-dashboard__recent li:hover {
+  background: rgba(212, 175, 55, 0.03);
+}
+
+.admin-dashboard__recent li:last-child {
+  border-bottom: none;
+}
+
+/* Badge Doré Luxueux */
+.admin-dashboard__recent-type {
+  background: var(--gold-gradient);
+  color: #000000;
+  font-weight: 700;
+  font-size: 0.7rem;
+  letter-spacing: 0.5px;
+  padding: 0.3rem 0.8rem;
+  border-radius: 20px;
+  text-transform: uppercase;
+}
+
+.admin-dashboard__recent-title {
+  flex: 1;
+  margin: 0 1.5rem;
+  color: var(--text-white);
+  font-weight: 400;
+}
+
+.admin-dashboard__recent-date {
+  color: var(--text-muted);
+  font-size: 0.825rem;
+}
+
+/* États de chargement et d'erreur */
+.admin-dashboard__loading,
+.admin-dashboard__empty {
+  color: var(--text-muted);
+  font-size: 1rem;
+  padding: 1rem 0;
+}
+
+.admin-dashboard__error {
+  color: #ff6b6b;
+  background: rgba(255, 107, 107, 0.1);
+  padding: 1rem;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 107, 107, 0.3);
+}

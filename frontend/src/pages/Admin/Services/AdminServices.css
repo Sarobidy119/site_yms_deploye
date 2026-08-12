@@ -1,0 +1,344 @@
+.admin-services {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.admin-services__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+/* Titre stylé et doré */
+.admin-services__title {
+    font-family: 'Cinzel', serif;
+  color: #d4af37;
+  font-size: 2.3rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-top: 0;
+  margin-bottom: 0.25rem; /* Réduit pour rapprocher du sous-titre */
+  background: linear-gradient(135deg, #fef08a 0%, #d4af37 50%, #854d0e 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 2px 10px rgba(212, 175, 55, 0.15);
+}
+
+/* Ligne décorative dorée sous le titre */
+.admin-services__title::after {
+  content: "";
+  display: block;
+  width: 40px;
+  height: 3px;
+  background: linear-gradient(90deg, #d4af37, transparent);
+  border-radius: 2px;
+  margin-top: 4px;
+}
+
+.admin-services__subtitle {
+  color: #64748b;
+  font-size: 0.9rem;
+  margin-top: 0.5rem;
+}
+
+.admin-services__add-btn {
+  background: #d4af37;
+  color: #0f172a;
+  border: none;
+  padding: 0.625rem 1.25rem;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+.admin-services__add-btn:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+/* Grille de cartes */
+.admin-services__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+/* Structure de la carte avec bordure dorée */
+.admin-services__card {
+  background: #ffffff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #d4af37;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.admin-services__card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(212, 175, 55, 0.25);
+}
+
+/* Zone Image et Badge */
+.admin-services__card-media {
+  position: relative;
+  width: 100%;
+  height: 160px;
+  background: #f8fafc;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+}
+
+.admin-services__card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.admin-services__card-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #94a3b8;
+  font-size: 0.85rem;
+}
+
+.admin-services__badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.admin-services__badge--active {
+  background: #dcfce7;
+  color: #166534;
+  border: 1px solid #bbf7d0;
+}
+
+.admin-services__badge--inactive {
+  background: #fee2e2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
+}
+
+/* Contenu de la carte */
+.admin-services__card-content {
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.admin-services__card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.admin-services__type-tag {
+  background: #0f172a;
+  color: #d4af37;
+  padding: 0.2rem 0.6rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.admin-services__ordre-tag {
+  font-size: 0.75rem;
+  color: #64748b;
+  font-weight: 600;
+}
+
+.admin-services__card-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0.25rem 0 0.5rem 0;
+}
+
+.admin-services__card-description {
+  font-size: 0.875rem;
+  color: #64748b;
+  line-height: 1.4;
+  margin-bottom: 1.25rem;
+  flex: 1;
+}
+
+/* Actions de carte */
+.admin-services__card-actions {
+  display: flex;
+  gap: 0.5rem;
+  border-top: 1px solid #f1f5f9;
+  padding-top: 1rem;
+}
+
+.admin-services__card-actions button {
+  flex: 1;
+  padding: 0.5rem;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.admin-services__btn-edit {
+  background: #0f172a;
+  border: 1px solid #0f172a;
+  color: #ffffff;
+}
+
+.admin-services__btn-edit:hover {
+  background: #1e293b;
+  color: #d4af37;
+}
+
+.admin-services__btn-delete {
+  background: #ffffff;
+  border: 1px solid #fecaca;
+  color: #dc2626;
+}
+
+.admin-services__btn-delete:hover {
+  background: #fee2e2;
+}
+
+/* Modal & Formulaire */
+.admin-services__empty,
+.admin-services__loading {
+  padding: 2rem;
+  text-align: center;
+  color: #94a3b8;
+}
+
+.admin-services__error {
+  color: #991b1b;
+  background: #fee2e2;
+  padding: 0.75rem;
+  border-radius: 8px;
+}
+
+.admin-services__modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(2px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 900;
+  padding: 1rem;
+}
+
+.admin-services__form {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 1.75rem;
+  width: 100%;
+  max-width: 480px;
+  max-height: 90vh;
+  overflow-y: auto;
+  border: 1px solid #d4af37;
+}
+
+.admin-services__form h2 {
+  margin-bottom: 1rem;
+  font-size: 1.25rem;
+  color: #0f172a;
+}
+
+.admin-services__form label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  color: #334155;
+}
+
+.admin-services__form input[type="text"],
+.admin-services__form input[type="number"],
+.admin-services__form textarea {
+  display: block;
+  width: 100%;
+  margin-top: 0.375rem;
+  padding: 0.5rem 0.625rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-family: inherit;
+}
+
+.admin-services__form input:focus,
+.admin-services__form textarea:focus {
+  outline: none;
+  border-color: #d4af37;
+  box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.2);
+}
+
+.admin-services__checkbox {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.admin-services__checkbox input {
+  width: auto;
+}
+
+.admin-services__preview img {
+  max-width: 150px;
+  border-radius: 8px;
+  margin-top: 0.5rem;
+  border: 1px solid #d4af37;
+}
+
+.admin-services__uploading {
+  font-size: 0.8rem;
+  color: #64748b;
+}
+
+.admin-services__form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.admin-services__form-actions button {
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-size: 0.875rem;
+}
+
+.admin-services__form-actions button[type="submit"] {
+  background: #d4af37;
+  color: #0f172a;
+  font-weight: 700;
+}
+
+.admin-services__form-actions button[type="button"] {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.admin-services__form-error {
+  background: #fee2e2;
+  color: #991b1b;
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  margin-bottom: 1rem;
+}
