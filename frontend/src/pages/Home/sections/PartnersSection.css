@@ -1,0 +1,116 @@
+/* --- IMPORTS & POLICES --- */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap');
+
+/* --- CONTENEUR PRINCIPAL --- */
+.yms-partners {
+  width: 100%;
+  background-color: #f7f4ef; /* Nuance crème/ivoire encore plus douce */
+  color: #2b2623;
+  padding: 100px 0;
+  box-sizing: border-box;
+  border-top: 1px solid rgba(217, 163, 116, 0.15);
+}
+
+.yms-partners-container {
+  width: 90%;
+  max-width: 1300px;
+  margin: 0 auto;
+}
+
+/* En-tête */
+.yms-partners-header {
+  text-align: center;
+  margin-bottom: 70px;
+}
+
+.yms-partners-subtitle {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 3px;
+  color: #d9a374; /* Accents dorés/ocre */
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.yms-partners-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.5rem;
+  font-weight: 400;
+  letter-spacing: 4px;
+  color: #3a322c;
+  text-transform: uppercase;
+  margin: 0 0 18px 0;
+}
+
+.yms-partners-divider {
+  width: 40px;
+  height: 1px;
+  background-color: #d9a374;
+  margin: 0 auto;
+}
+
+/* Grille Partenaires */
+.yms-partners-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 30px;
+  align-items: center;
+}
+
+.yms-partner-card {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 30px 20px;
+  background-color: #ffffff;
+  border: 1px solid rgba(217, 163, 116, 0.2);
+  border-radius: 4px;
+  transition: all 0.4s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+}
+
+.yms-partner-card:hover {
+  transform: translateY(-5px);
+  border-color: #d9a374;
+  box-shadow: 0 10px 25px rgba(217, 163, 116, 0.12);
+}
+
+.yms-partner-logo-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.yms-partner-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #5c5249;
+  letter-spacing: 0.5px;
+  transition: color 0.3s ease;
+}
+
+.yms-partner-card:hover .yms-partner-name {
+  color: #d9a374;
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 1024px) {
+  .yms-partners-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+}
+
+@media (max-width: 600px) {
+  .yms-partners-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .yms-partners-title {
+    font-size: 2rem;
+  }
+}

@@ -1,0 +1,271 @@
+/* --- IMPORTS & POLICES --- */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap');
+
+/* ============================================================
+   Container Principal du Hero
+============================================================ */
+.yms-hero-glass {
+  position: relative;
+  width: 100%;
+  min-height: 80vh;
+  max-height: 780px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background-color: #120a05;
+  color: #ffffff;
+  /* Espacement suffisant pour décaler la carte sous la Navbar flottante */
+  padding-top: 130px;
+  padding-bottom: 50px;
+  box-sizing: border-box;
+}
+
+/* ============================================================
+   1. CARROUSEL D'IMAGES EN ARRIÈRE-PLAN
+============================================================ */
+.yms-hero-bg-carousel {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.hero-bg-slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  opacity: 0;
+  transition: opacity 1.5s ease-in-out, transform 6s ease-out;
+  transform: scale(1.08);
+}
+
+.hero-bg-slide.active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Voile sombre d'ambiance */
+.yms-hero-dark-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    135deg,
+    rgba(18, 10, 5, 0.8) 0%,
+    rgba(18, 10, 5, 0.5) 50%,
+    rgba(18, 10, 5, 0.75) 100%
+  );
+  z-index: 2;
+}
+
+/* ============================================================
+   2. DISPOSITION DU CONTENU
+============================================================ */
+.yms-hero-container {
+  position: relative;
+  z-index: 3;
+  width: 90%;
+  max-width: 1350px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 30px;
+  box-sizing: border-box;
+}
+
+/* --- CARTE GLASSMORPHISM --- */
+.yms-glass-card {
+  max-width: 520px;
+  width: 100%;
+  background: rgba(18, 14, 11, 0.65);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(217, 163, 116, 0.25);
+  border-radius: 20px;
+  padding: 2.2rem;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+  margin-top: 10px;
+}
+
+/* Badge dans la carte */
+.yms-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: #d9a374;
+  margin-bottom: 0.8rem;
+  font-weight: 600;
+}
+
+.badge-dot {
+  width: 6px;
+  height: 6px;
+  background-color: #d9a374;
+  border-radius: 50%;
+  box-shadow: 0 0 8px #d9a374;
+}
+
+/* Titre Principal */
+.yms-hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.3rem;
+  font-weight: 500;
+  line-height: 1.2;
+  margin: 0 0 0.8rem 0;
+  color: #f2ede4;
+}
+
+.text-highlight {
+  color: #d9a374;
+  font-style: italic;
+}
+
+/* Slogan */
+.yms-hero-motto {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #b3ad9f;
+  margin-bottom: 1.2rem;
+  font-weight: 500;
+}
+
+.yms-hero-motto .gold-text {
+  color: #d9a374;
+  font-weight: 600;
+}
+
+/* Description */
+.yms-hero-description {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: #e2ded9;
+  margin-bottom: 1.8rem;
+  font-weight: 300;
+}
+
+/* Boutons */
+.yms-hero-actions {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.btn-glass-primary {
+  background: #d9a374;
+  color: #1a1816;
+  padding: 0.8rem 1.5rem;
+  border-radius: 10px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  display: inline-block;
+  border: 1px solid #d9a374;
+}
+
+.btn-glass-primary:hover {
+  background: #c8935d;
+  border-color: #c8935d;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(217, 163, 116, 0.25);
+}
+
+.btn-glass-secondary {
+  background: rgba(255, 255, 255, 0.05);
+  color: #f2ede4;
+  border: 1px solid rgba(217, 163, 116, 0.3);
+  padding: 0.8rem 1.5rem;
+  border-radius: 10px;
+  font-size: 0.92rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  display: inline-block;
+}
+
+.btn-glass-secondary:hover {
+  background: rgba(217, 163, 116, 0.15);
+  border-color: #d9a374;
+}
+
+/* Bouton Explore flottant */
+.yms-bottom-explore {
+  margin-bottom: 0.5rem;
+}
+
+.btn-explore-floating {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(26, 24, 22, 0.75);
+  color: #f2ede4;
+  border: 1px solid rgba(217, 163, 116, 0.3);
+  backdrop-filter: blur(12px);
+  padding: 0.7rem 1.4rem;
+  border-radius: 50px;
+  font-weight: 500;
+  font-size: 0.85rem;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+.btn-explore-floating:hover {
+  background: rgba(217, 163, 116, 0.9);
+  color: #1a1816;
+}
+
+.btn-explore-floating:hover .arrow {
+  transform: translateX(4px);
+}
+
+.btn-explore-floating .arrow {
+  transition: transform 0.3s ease;
+}
+
+/* ============================================================
+   3. RESPONSIVE DESIGN (Mobile & Tablette)
+============================================================ */
+@media (max-width: 900px) {
+  .yms-hero-glass {
+    min-height: auto;
+    max-height: none;
+    padding-top: 140px;
+    padding-bottom: 40px;
+  }
+
+  .yms-hero-container {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.5rem;
+  }
+
+  .yms-glass-card {
+    max-width: 100%;
+    padding: 1.8rem 1.4rem;
+  }
+
+  .yms-hero-title {
+    font-size: 1.9rem;
+  }
+
+  .yms-bottom-explore {
+    align-self: flex-start;
+  }
+}
