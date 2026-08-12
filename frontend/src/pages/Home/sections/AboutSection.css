@@ -1,0 +1,244 @@
+/* --- IMPORTS & POLICES --- */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap');
+
+/* --- CONTENEUR PRINCIPAL (Pleine largeur de l'écran) --- */
+.yms-about {
+  width: 100%;
+  background-color: #1a1816;
+  color: #e8e3dd;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  padding: 90px 0;
+  box-sizing: border-box;
+}
+
+/* --- WRAPPER INTERNE --- */
+.yms-about-container {
+  width: 90%;
+  max-width: 1350px;
+  margin: 0 auto;
+}
+
+/* ==========================================
+   1. SECTION ÉQUIPE (BULLES CIRCULAIRES)
+   ========================================== */
+
+.yms-about-team {
+  margin-bottom: 90px;
+  text-align: center;
+}
+
+/* Titre ajusté à 2.2rem pour l'équilibre global */
+.yms-about-team-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.2rem;
+  font-weight: 400;
+  font-style: italic;
+  color: #f2ede4;
+  margin-bottom: 50px;
+  letter-spacing: 0.5px;
+}
+
+.yms-about-team-grid {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 35px;
+  flex-wrap: wrap;
+}
+
+/* Style de chaque bulle d'équipe */
+.yms-about-team-member {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.yms-about-team-image-container {
+  position: relative;
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 1px solid rgba(217, 163, 116, 0.25);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+  transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), border-color 0.4s ease;
+  cursor: pointer;
+}
+
+/* Bulle centrale mise en valeur */
+.yms-about-team-grid .yms-about-team-member:nth-child(3) .yms-about-team-image-container {
+  width: 210px;
+  height: 210px;
+  border-color: rgba(217, 163, 116, 0.55);
+}
+
+.yms-about-team-image-container:hover {
+  transform: translateY(-8px) scale(1.03);
+  border-color: #d9a374;
+}
+
+.yms-about-team-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: sepia(12%) contrast(105%);
+  transition: transform 0.5s ease;
+}
+
+.yms-about-team-image-container:hover .yms-about-team-image {
+  transform: scale(1.08);
+}
+
+/* Overlay au survol */
+.yms-about-team-info-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(26, 24, 22, 0.95) 15%, rgba(26, 24, 22, 0.35) 65%, transparent);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 16px 12px;
+  text-align: center;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.yms-about-team-image-container:hover .yms-about-team-info-overlay {
+  opacity: 1;
+}
+
+.yms-about-team-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  color: #ffffff;
+  margin: 0 0 4px 0;
+}
+
+.yms-about-team-role {
+  font-size: 0.72rem;
+  color: #d9a374;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin: 0;
+}
+
+/* ==========================================
+   2. SECTION PHILOSOPHIE (BI-PARTITE)
+   ========================================== */
+
+.yms-about-philosophy-content {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 70px;
+  align-items: center;
+}
+
+/* Image principale à gauche */
+.yms-about-philosophy-image-wrapper {
+  width: 100%;
+  height: 560px;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
+}
+
+.yms-about-philosophy-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: sepia(8%) contrast(102%);
+}
+
+/* Contenu texte à droite */
+.yms-about-philosophy-text-wrapper {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.yms-about-philosophy-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.6rem;
+  font-weight: 400;
+  color: #f2ede4;
+  margin-bottom: 40px;
+  letter-spacing: -0.5px;
+}
+
+/* Grille 2x2 des piliers */
+.yms-about-philosophy-pillars-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 35px 30px;
+}
+
+.yms-about-philosophy-pillar-item {
+  border-top: 1px solid rgba(232, 227, 221, 0.15);
+  padding-top: 18px;
+}
+
+.yms-about-philosophy-pillar-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: #d9a374;
+  margin-bottom: 10px;
+}
+
+.yms-about-philosophy-pillar-description {
+  font-size: 1rem;
+  line-height: 1.65;
+  color: #b3ad9f;
+  margin: 0;
+}
+
+/* ==========================================
+   3. RESPONSIVE
+   ========================================== */
+
+@media (max-width: 1024px) {
+  .yms-about-philosophy-content {
+    grid-template-columns: 1fr;
+    gap: 45px;
+  }
+
+  .yms-about-philosophy-image-wrapper {
+    height: 420px;
+  }
+
+  .yms-about-philosophy-title {
+    font-size: 2.2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .yms-about {
+    padding: 60px 0;
+  }
+
+  .yms-about-container {
+    width: 92%;
+  }
+
+  .yms-about-team-title {
+    font-size: 1.8rem;
+    margin-bottom: 35px;
+  }
+
+  .yms-about-philosophy-title {
+    font-size: 1.8rem;
+    margin-bottom: 25px;
+  }
+
+  .yms-about-team-image-container,
+  .yms-about-team-grid .yms-about-team-member:nth-child(3) .yms-about-team-image-container {
+    width: 130px;
+    height: 130px;
+  }
+
+  .yms-about-philosophy-pillars-grid {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+}

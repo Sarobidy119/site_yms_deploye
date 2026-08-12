@@ -1,0 +1,119 @@
+/* --- SECTION SERVICES (Style Clair & Doré) --- */
+.yms-services {
+  width: 100%;
+  background-color: #fcfaf7; /* Fond crème très doux */
+  color: #2b2623;
+  padding: 120px 0;
+  box-sizing: border-box;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Effet d'arrière-plan avec dégradé subtil et lueur dorée */
+.yms-services::before {
+  content: '';
+  position: absolute;
+  top: -100px;
+  right: -100px;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(217, 163, 116, 0.12) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.yms-services-container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Header */
+.yms-services-header {
+  text-align: center;
+  margin-bottom: 80px;
+}
+
+.yms-services-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.8rem;
+  font-weight: 400;
+  letter-spacing: 6px;
+  color: #3a322c;
+  text-transform: uppercase;
+  margin: 0 0 15px 0;
+}
+
+.yms-services-divider {
+  width: 40px;
+  height: 1px;
+  background-color: #d9a374; /* Ligne fine dorée */
+  margin: 0 auto;
+}
+
+/* Grille des services (3 colonnes) */
+.yms-services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 50px;
+  text-align: center;
+}
+
+.yms-service-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px 15px;
+  transition: transform 0.4s ease;
+}
+
+.yms-service-card:hover {
+  transform: translateY(-6px);
+}
+
+/* Icônes minimalistes dorées */
+.yms-service-icon-wrapper {
+  margin-bottom: 25px;
+  color: #c8935d; /* Teinte dorée élégante */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.yms-service-icon {
+  width: 32px;
+  height: 32px;
+  stroke-width: 1.2px; /* Lignes très fines comme sur l'image */
+}
+
+/* Titre de la carte */
+.yms-service-card-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.35rem;
+  font-weight: 500;
+  color: #2b2623;
+  margin-bottom: 18px;
+  letter-spacing: 0.5px;
+}
+
+/* Description */
+.yms-service-card-description {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.92rem;
+  line-height: 1.8;
+  color: #736b63; /* Gris chaud/marron doux */
+  margin: 0;
+  max-width: 300px;
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 992px) {
+  .yms-services-grid {
+    grid-template-columns: 1fr;
+    gap: 60px;
+  }
+
+  .yms-services {
+    padding: 80px 0;
+  }
+}
