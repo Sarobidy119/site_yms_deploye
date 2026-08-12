@@ -141,3 +141,44 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Sur les écrans étroits, le même parcours devient une frise verticale. */
+@media (max-width: 760px) {
+  .process__header { margin-bottom: 2.25rem; }
+  .process__title { font-size: clamp(2rem, 9vw, 2.7rem); }
+  .process__timeline {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    padding-left: 4.25rem;
+  }
+  .process__timeline::before {
+    display: block;
+    top: 1.6rem;
+    bottom: 1.6rem;
+    left: 1.6rem;
+    right: auto;
+    width: 2px;
+    height: auto;
+    transform: scaleY(0);
+    transform-origin: top center;
+  }
+  .process__timeline.is-visible::before { transform: scaleY(1); }
+  .process-step {
+    min-height: 112px;
+    padding: 1.15rem 1.15rem 1.15rem 1.3rem;
+    border: 1px solid var(--color-border);
+    border-radius: 16px;
+    background: color-mix(in srgb, var(--color-bg-elevated) 82%, transparent);
+    box-shadow: 0 15px 30px -24px rgba(0, 0, 0, .7);
+  }
+  .process-step__number {
+    position: absolute;
+    top: 1.05rem;
+    left: -3.95rem;
+    width: 3.15rem;
+    height: 3.15rem;
+    background: var(--color-bg-dark);
+  }
+  .process-step__title { font-size: 1.2rem; }
+  .process-step__description { font-size: .9rem; }
+}

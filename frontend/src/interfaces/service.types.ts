@@ -3,6 +3,8 @@ export type PoleIconName = "mode" | "event" | "production" | "formation";
 export interface ServiceItem {
   id: string;
   label: string;
+  description?: string;
+  image?: string;
 }
 
 export interface ServicePole {
@@ -24,4 +26,5 @@ export interface ValueItem {
   id: string;
   title: string;
   description: string;
+  icon: string;
 }
