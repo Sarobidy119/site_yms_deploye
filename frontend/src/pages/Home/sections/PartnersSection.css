@@ -1,14 +1,14 @@
 /* --- IMPORTS & POLICES --- */
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap');
 
 /* --- CONTENEUR PRINCIPAL --- */
 .yms-partners {
   width: 100%;
-  background-color: #f7f4ef; /* Nuance crème/ivoire encore plus douce */
-  color: #2b2623;
+  background-color: #0d0b08; /* Fond sombre chic pour révéler le doré */
+  color: #e5c185;
   padding: 100px 0;
   box-sizing: border-box;
-  border-top: 1px solid rgba(217, 163, 116, 0.15);
+  border-top: 1px solid rgba(197, 160, 89, 0.15);
 }
 
 .yms-partners-container {
@@ -23,31 +23,41 @@
   margin-bottom: 70px;
 }
 
+/* Style Sous-Titre Doré */
 .yms-partners-subtitle {
   font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: 0.75rem;
+  font-size: 0.8rem;
   font-weight: 600;
-  letter-spacing: 3px;
-  color: #d9a374; /* Accents dorés/ocre */
+  letter-spacing: 4px;
   text-transform: uppercase;
   display: block;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
+
+  /* Effet Texte Doré Lumineux */
+  color: #c5a059;
+  text-shadow: 0 0 10px rgba(197, 160, 89, 0.3);
 }
 
+/* Style Titre Principal Doré Métallisé */
 .yms-partners-title {
-  font-family: 'Playfair Display', serif;
-  font-size: 2.5rem;
-  font-weight: 400;
-  letter-spacing: 4px;
-  color: #3a322c;
+  font-family: 'Cinzel', 'Playfair Display', serif; /* Style de police vintage / luxe */
+  font-size: 2.8rem;
+  font-weight: 600;
+  letter-spacing: 5px;
   text-transform: uppercase;
-  margin: 0 0 18px 0;
+  margin: 0 0 20px 0;
+
+  /* Dégradé Doré sur le Texte */
+  background: linear-gradient(135deg, #fff3d1 0%, #e5c185 40%, #c5a059 70%, #8a6d3b 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0px 2px 8px rgba(0, 0, 0, 0.5));
 }
 
 .yms-partners-divider {
-  width: 40px;
-  height: 1px;
-  background-color: #d9a374;
+  width: 60px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #c5a059, transparent);
   margin: 0 auto;
 }
 
@@ -55,7 +65,7 @@
 .yms-partners-grid {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
-  gap: 30px;
+  gap: 25px;
   align-items: center;
 }
 
@@ -64,17 +74,19 @@
   justify-content: center;
   align-items: center;
   padding: 30px 20px;
-  background-color: #ffffff;
-  border: 1px solid rgba(217, 163, 116, 0.2);
-  border-radius: 4px;
+  background: rgba(22, 18, 14, 0.7); /* Effet sombre translucide */
+  border: 1px solid rgba(197, 160, 89, 0.25);
+  border-radius: 8px;
   transition: all 0.4s ease;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(5px);
 }
 
 .yms-partner-card:hover {
   transform: translateY(-5px);
-  border-color: #d9a374;
-  box-shadow: 0 10px 25px rgba(217, 163, 116, 0.12);
+  border-color: #e5c185;
+  background: rgba(30, 24, 18, 0.9);
+  box-shadow: 0 10px 30px rgba(197, 160, 89, 0.25);
 }
 
 .yms-partner-logo-placeholder {
@@ -84,17 +96,24 @@
   text-align: center;
 }
 
+/* Noms des Partenaires Dorés */
 .yms-partner-name {
-  font-family: 'Playfair Display', serif;
-  font-size: 1rem;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.05rem;
   font-weight: 600;
-  color: #5c5249;
-  letter-spacing: 0.5px;
-  transition: color 0.3s ease;
+  font-style: italic;
+  letter-spacing: 1px;
+  
+  /* Couleur dorée avec dégradé subtil */
+  background: linear-gradient(135deg, #fceabb 0%, #f8b500 50%, #c5a059 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  transition: all 0.3s ease;
 }
 
 .yms-partner-card:hover .yms-partner-name {
-  color: #d9a374;
+  filter: drop-shadow(0 0 8px rgba(229, 193, 133, 0.8));
+  transform: scale(1.05);
 }
 
 /* --- RESPONSIVE --- */

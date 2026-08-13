@@ -2,14 +2,12 @@ import { useState, useEffect } from 'react';
 import './HomeHero.css';
 
 const HERO_IMAGES = [
-  // Défilé de mode avec podium et projecteurs dorés
-  'https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=1280&h=720&q=80',
-
-  // Pose mannequinat haute couture dans une ambiance sombre
-  'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=1280&h=720&q=80',
-
-  // Portrait éditorial mannequinat avec tons dorés chaleureux
+  // 1. Mannequin sur le podium / Défilé de mode haute couture
+  'https://images.unsplash.com/photo-1469334031218-e382a71b716b?auto=format&fit=crop&w=1280&h=720&q=80',
+  // 2. Pose mannequinat élégante dans une ambiance sombre & dorée
   'https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1280&h=720&q=80',
+  // 3. Défilé Fashion Week & vêtements structurés sur podium
+  'https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1280&h=720&q=80',
 ];
 
 export function HomeHero() {

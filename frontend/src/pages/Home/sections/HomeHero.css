@@ -1,5 +1,5 @@
-/* --- IMPORTS & POLICES --- */
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap');
+/* --- IMPORTS & POLICES (Haute Couture & Luxe) --- */
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap');
 
 /* ============================================================
    Container Principal du Hero
@@ -7,16 +7,14 @@
 .yms-hero-glass {
   position: relative;
   width: 100%;
-  min-height: 80vh;
-  max-height: 780px;
+  min-height: 100vh;
   display: flex;
   align-items: center;
   overflow: hidden;
-  background-color: #120a05;
+  background-color: #0d0b08; /* Fond sombre luxe */
   color: #ffffff;
-  /* Espacement suffisant pour décaler la carte sous la Navbar flottante */
   padding-top: 130px;
-  padding-bottom: 50px;
+  padding-bottom: 60px;
   box-sizing: border-box;
 }
 
@@ -39,7 +37,7 @@
   width: 100%;
   height: 100%;
   background-size: cover;
-  background-position: center center;
+  background-position: center top;
   background-repeat: no-repeat;
   opacity: 0;
   transition: opacity 1.5s ease-in-out, transform 6s ease-out;
@@ -51,7 +49,7 @@
   transform: scale(1);
 }
 
-/* Voile sombre d'ambiance */
+/* Overlay sombre avec dégradé d'ambiance */
 .yms-hero-dark-overlay {
   position: absolute;
   top: 0;
@@ -59,10 +57,10 @@
   width: 100%;
   height: 100%;
   background: linear-gradient(
-    135deg,
-    rgba(18, 10, 5, 0.8) 0%,
-    rgba(18, 10, 5, 0.5) 50%,
-    rgba(18, 10, 5, 0.75) 100%
+    180deg,
+    rgba(13, 11, 8, 0.5) 0%,
+    rgba(13, 11, 8, 0.3) 60%,
+    rgba(13, 11, 8, 0.95) 100%
   );
   z-index: 2;
 }
@@ -74,7 +72,7 @@
   position: relative;
   z-index: 3;
   width: 90%;
-  max-width: 1350px;
+  max-width: 1400px;
   margin: 0 auto;
   display: flex;
   justify-content: space-between;
@@ -83,125 +81,134 @@
   box-sizing: border-box;
 }
 
-/* --- CARTE GLASSMORPHISM --- */
-.yms-glass-card {
-  max-width: 520px;
-  width: 100%;
-  background: rgba(18, 14, 11, 0.65);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(217, 163, 116, 0.25);
-  border-radius: 20px;
-  padding: 2.2rem;
-  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
-  margin-top: 10px;
-}
-
-/* Badge dans la carte */
+/* Badge Doré Lumineux */
 .yms-hero-badge {
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
   font-size: 0.75rem;
   text-transform: uppercase;
-  letter-spacing: 1.5px;
-  color: #d9a374;
+  letter-spacing: 2px;
+  color: #e5c185;
   margin-bottom: 0.8rem;
   font-weight: 600;
+  text-shadow: 0 0 10px rgba(197, 160, 89, 0.4);
 }
 
 .badge-dot {
   width: 6px;
   height: 6px;
-  background-color: #d9a374;
+  background-color: #e5c185;
   border-radius: 50%;
-  box-shadow: 0 0 8px #d9a374;
+  box-shadow: 0 0 10px #e5c185;
 }
 
-/* Titre Principal */
+/* Titre Principal Doré Métallisé */
 .yms-hero-title {
-  font-family: 'Playfair Display', serif;
-  font-size: 2.3rem;
-  font-weight: 500;
-  line-height: 1.2;
-  margin: 0 0 0.8rem 0;
-  color: #f2ede4;
+  font-family: 'Cinzel', serif; /* Police Haute Couture */
+  font-size: 3rem;
+  font-weight: 700;
+  line-height: 1.25;
+  margin: 0 0 1rem 0;
+  letter-spacing: 2px;
+
+  /* Effet Or Métallisé */
+  background: linear-gradient(135deg, #ffffff 0%, #fff3d1 25%, #e5c185 55%, #c5a059 80%, #8a6d3b 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0px 3px 12px rgba(0, 0, 0, 0.7));
 }
 
 .text-highlight {
-  color: #d9a374;
+  font-family: 'Cormorant Garamond', serif;
   font-style: italic;
+  font-weight: 600;
+  background: linear-gradient(135deg, #ffe29f 0%, #ffa929 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
-/* Slogan */
+/* Slogan en Or Doux */
 .yms-hero-motto {
   font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: 0.82rem;
+  font-size: 0.85rem;
   text-transform: uppercase;
-  letter-spacing: 2px;
-  color: #b3ad9f;
+  letter-spacing: 3px;
+  color: #c5a059;
   margin-bottom: 1.2rem;
-  font-weight: 500;
-}
-
-.yms-hero-motto .gold-text {
-  color: #d9a374;
   font-weight: 600;
 }
 
-/* Description */
+.yms-hero-motto .gold-text {
+  color: #f2ede4;
+  font-weight: 600;
+  text-shadow: 0 0 8px rgba(229, 193, 133, 0.5);
+}
+
+/* Description en couleur Or Éteint / Champagne */
 .yms-hero-description {
   font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: 1.05rem;
-  line-height: 1.65;
-  color: #e2ded9;
-  margin-bottom: 1.8rem;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: #d1c2a5; /* Teinte beige/or très douce et lisible */
+  margin-bottom: 2rem;
   font-weight: 300;
+  max-width: 620px;
 }
 
 /* Boutons */
 .yms-hero-actions {
   display: flex;
-  gap: 1rem;
+  gap: 1.2rem;
+  align-items: center;
   flex-wrap: wrap;
 }
 
 .btn-glass-primary {
-  background: #d9a374;
-  color: #1a1816;
-  padding: 0.8rem 1.5rem;
-  border-radius: 10px;
-  font-size: 0.92rem;
-  font-weight: 600;
+  background: linear-gradient(135deg, #e5c185 0%, #c5a059 100%);
+  color: #0d0b08;
+  padding: 0.9rem 1.8rem;
+  border-radius: 30px;
+  font-family: 'Cinzel', serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 1px;
   text-decoration: none;
   transition: all 0.3s ease;
   display: inline-block;
-  border: 1px solid #d9a374;
+  border: 1px solid #e5c185;
+  box-shadow: 0 4px 15px rgba(197, 160, 89, 0.25);
 }
 
 .btn-glass-primary:hover {
-  background: #c8935d;
-  border-color: #c8935d;
-  transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(217, 163, 116, 0.25);
+  background: linear-gradient(135deg, #fff3d1 0%, #e5c185 100%);
+  border-color: #fff3d1;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(229, 193, 133, 0.5);
 }
 
 .btn-glass-secondary {
-  background: rgba(255, 255, 255, 0.05);
-  color: #f2ede4;
-  border: 1px solid rgba(217, 163, 116, 0.3);
-  padding: 0.8rem 1.5rem;
-  border-radius: 10px;
-  font-size: 0.92rem;
-  font-weight: 500;
+  background: rgba(13, 11, 8, 0.4);
+  color: #e5c185;
+  border: 1px solid rgba(197, 160, 89, 0.5);
+  padding: 0.9rem 1.8rem;
+  border-radius: 30px;
+  font-family: 'Cinzel', serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 1px;
   text-decoration: none;
   transition: all 0.3s ease;
   display: inline-block;
+  backdrop-filter: blur(5px);
 }
 
 .btn-glass-secondary:hover {
-  background: rgba(217, 163, 116, 0.15);
-  border-color: #d9a374;
+  background: rgba(197, 160, 89, 0.2);
+  border-color: #e5c185;
+  color: #ffffff;
+  box-shadow: 0 0 15px rgba(197, 160, 89, 0.3);
 }
 
 /* Bouton Explore flottant */
@@ -212,23 +219,27 @@
 .btn-explore-floating {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  background: rgba(26, 24, 22, 0.75);
-  color: #f2ede4;
-  border: 1px solid rgba(217, 163, 116, 0.3);
+  gap: 12px;
+  background: rgba(13, 11, 8, 0.7);
+  color: #e5c185;
+  border: 1px solid rgba(197, 160, 89, 0.4);
   backdrop-filter: blur(12px);
-  padding: 0.7rem 1.4rem;
+  padding: 0.8rem 1.6rem;
   border-radius: 50px;
-  font-weight: 500;
-  font-size: 0.85rem;
+  font-family: 'Cinzel', serif;
+  font-weight: 600;
+  font-size: 0.8rem;
+  letter-spacing: 1px;
   text-decoration: none;
   transition: all 0.3s ease;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
 }
 
 .btn-explore-floating:hover {
-  background: rgba(217, 163, 116, 0.9);
-  color: #1a1816;
+  background: #c5a059;
+  color: #0d0b08;
+  border-color: #c5a059;
+  box-shadow: 0 0 20px rgba(197, 160, 89, 0.5);
 }
 
 .btn-explore-floating:hover .arrow {
@@ -244,9 +255,8 @@
 ============================================================ */
 @media (max-width: 900px) {
   .yms-hero-glass {
-    min-height: auto;
-    max-height: none;
-    padding-top: 140px;
+    min-height: 100vh;
+    padding-top: 120px;
     padding-bottom: 40px;
   }
 
@@ -256,13 +266,8 @@
     gap: 1.5rem;
   }
 
-  .yms-glass-card {
-    max-width: 100%;
-    padding: 1.8rem 1.4rem;
-  }
-
   .yms-hero-title {
-    font-size: 1.9rem;
+    font-size: 2.2rem;
   }
 
   .yms-bottom-explore {
