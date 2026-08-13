@@ -1,0 +1,121 @@
+.formation-page {
+  padding: 0 0 5rem;
+}
+
+.formation-page__content {
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: 3rem var(--container-padding) 0;
+}
+
+.formation-page__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.8rem;
+}
+
+.formation-page__empty {
+  text-align: center;
+  padding: 3.5rem 1rem;
+  color: var(--color-text-muted);
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+/* ---------- Fiche détaillée (modale) ---------- */
+.formation-modal__image {
+  width: 100%;
+  aspect-ratio: 16 / 8;
+  object-fit: cover;
+}
+
+.formation-modal__body {
+  padding: 1.8rem 2rem 2.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.formation-modal__categorie {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+}
+
+.formation-modal__title {
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  margin: 0;
+  color: var(--color-text-primary);
+}
+
+.formation-modal__description {
+  color: var(--color-text-muted);
+  line-height: 1.65;
+  margin: 0.2rem 0 0.4rem;
+}
+
+.formation-modal__points {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  margin: 0.2rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.formation-modal__points li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.95rem;
+  color: var(--color-text-primary);
+}
+
+.formation-modal__points svg {
+  color: var(--color-gold);
+  flex-shrink: 0;
+}
+
+.formation-modal__facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 1rem 1.5rem;
+  margin: 0.4rem 0;
+  padding: 1.1rem 0;
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.formation-modal__facts dt {
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  margin-bottom: 0.25rem;
+}
+
+.formation-modal__facts dd {
+  margin: 0;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.formation-modal__cta {
+  align-self: flex-start;
+  margin-top: 0.4rem;
+  background: linear-gradient(135deg, var(--color-gold-light), var(--color-gold));
+  color: var(--color-bg-darker);
+  font-weight: 700;
+  padding: 0.8rem 1.7rem;
+  border-radius: var(--radius-sm);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.formation-modal__cta:hover,
+.formation-modal__cta:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px -10px rgba(201, 162, 39, 0.55);
+}

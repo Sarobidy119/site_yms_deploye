@@ -1,0 +1,89 @@
+@keyframes cta-panel-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.services-cta__panel {
+  position: relative;
+  text-align: center;
+  border-radius: calc(var(--radius-sm) * 2);
+  padding: clamp(2.5rem, 6vw, 4rem) clamp(1.5rem, 6vw, 4rem);
+  background: linear-gradient(
+    135deg,
+    var(--color-gold) 0%,
+    var(--color-gold-light) 100%
+  );
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(24px) scale(0.98);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.services-cta__panel.is-visible {
+  animation: cta-panel-reveal 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.services-cta__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3.2vw, 2.2rem);
+  color: var(--color-bg-darker);
+}
+
+.services-cta__text {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: color-mix(in srgb, var(--color-bg-darker) 85%, transparent);
+  max-width: 520px;
+}
+
+.services-cta__actions {
+  margin-top: 0.6rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.services-cta__button {
+  background-color: var(--color-bg-darker);
+  color: var(--color-gold-light);
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 0.85rem 2.2rem;
+  border-radius: 999px;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+}
+
+.services-cta__button:hover,
+.services-cta__button:focus-visible {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 16px 30px -12px rgba(18, 8, 3, 0.55);
+}
+
+.services-cta__contact {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.2rem;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  color: var(--color-bg-darker);
+}
+
+.services-cta__contact a {
+  transition: opacity var(--transition-fast);
+}
+
+.services-cta__contact a:hover,
+.services-cta__contact a:focus-visible {
+  opacity: 0.7;
+}

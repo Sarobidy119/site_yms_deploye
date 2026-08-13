@@ -1,0 +1,142 @@
+/* ============================================================
+   THÈME NOIR, OR & BLANC - ÉPURÉ
+============================================================ */
+.yms-act-v3 {
+  background: #000000;
+  padding: 6rem 1.5rem;
+  color: #ffffff;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.yms-act-v3-container {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.yms-act-v3-header {
+  text-align: center;
+  margin-bottom: 5rem;
+}
+
+.yms-partners-badge {
+  display: inline-block;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 4px;
+  color: #c5a059;
+  text-transform: uppercase;
+  background: rgba(197, 160, 89, 0.08);
+  border: 1px solid rgba(197, 160, 89, 0.25);
+  padding: 0.35rem 1rem;
+  border-radius: 50px;
+  margin-bottom: 1rem;
+}
+
+.yms-partners-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 2.5rem;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: #ffffff;
+  margin: 0 0 1rem 0;
+}
+
+.yms-partners-gold-line {
+  width: 50px;
+  height: 2px;
+  background: #c5a059;
+  margin: 0 auto;
+  border-radius: 2px;
+  box-shadow: 0 0 10px rgba(197, 160, 89, 0.5);
+}
+
+.yms-act-v3-tag {
+  color: #c5a059;
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+}
+
+.yms-act-v3-title {
+  font-size: 3rem;
+  font-weight: 700;
+  margin-top: 1rem;
+}
+
+.yms-act-v3-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+/* Carte Épurée */
+.yms-act-v3-card {
+  background: #0a0a0a;
+  border: 1px solid #222;
+  padding: 3rem;
+  transition: all 0.4s ease;
+}
+
+.yms-act-v3-card:hover {
+  border-color: #c5a059;
+  transform: translateY(-10px);
+}
+
+.yms-act-v3-asterisk {
+  font-size: 2.5rem;
+  color: #c5a059;
+  margin-bottom: 1.5rem;
+}
+
+.yms-act-v3-card-title {
+  font-size: 1.6rem;
+  margin-bottom: 1.5rem;
+  color: #ffffff;
+}
+
+.yms-act-v3-card-desc {
+  color: #888;
+  line-height: 1.8;
+  margin-bottom: 2rem;
+}
+
+.yms-act-v3-meta {
+  color: #c5a059;
+  font-size: 0.85rem;
+  margin-bottom: 2rem;
+  border-top: 1px solid #1a1a1a;
+  padding-top: 1.5rem;
+}
+
+/* Boutons */
+.yms-act-v3-btn {
+  display: inline-block;
+  padding: 1rem 2rem;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+  border: 1px solid #c5a059;
+  transition: all 0.3s;
+}
+
+.yms-act-v3-btn.primary {
+  background: #c5a059;
+  color: #000;
+}
+
+.yms-act-v3-btn.primary:hover {
+  background: #fff;
+}
+
+.yms-act-v3-btn.secondary {
+  background: transparent;
+  color: #ffffff;
+}
+
+.yms-act-v3-btn.secondary:hover {
+  background: #c5a059;
+  color: #000;
+}

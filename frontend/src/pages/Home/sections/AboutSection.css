@@ -1,0 +1,131 @@
+/* ============================================================
+    ABOUT SECTION - DESIGN ÉDITORIAL ALTERNATIF
+============================================================ */
+.yms-about-container {
+  background: #0a0a0a;
+  padding: 6rem 2rem;
+  color: #ffffff;
+}
+
+.yms-about-max-width {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* En-tête centré en haut */
+.yms-partners-header {
+  text-align: center;
+  margin-bottom: 5rem;
+}
+
+.yms-partners-badge {
+  display: inline-block;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 5px;
+  color: #c5a059;
+  text-transform: uppercase;
+  background: rgba(197, 160, 89, 0.05);
+  border: 1px solid rgba(197, 160, 89, 0.2);
+  padding: 0.4rem 1.2rem;
+  border-radius: 4px;
+  margin-bottom: 1.2rem;
+}
+
+.yms-partners-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 2.8rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  color: #ffffff;
+  margin: 0 0 1rem 0;
+}
+
+.yms-partners-gold-line {
+  width: 60px;
+  height: 2px;
+  background: #c5a059;
+  margin: 0 auto;
+  border-radius: 2px;
+}
+
+/* Grille principale (Image à gauche / Texte à droite inversé) */
+.yms-about-wrapper {
+  display: flex;
+  gap: 5rem;
+  align-items: center;
+}
+
+/* Colonne Gauche : Image avec coins arrondis inversés */
+.yms-about-left {
+  flex: 1;
+}
+
+.yms-about-image {
+  width: 100%;
+  height: 500px;
+  object-fit: cover;
+  border-top-right-radius: 100px;
+  border-bottom-left-radius: 100px;
+  display: block;
+  box-shadow: 20px 20px 0px rgba(197, 160, 89, 0.1);
+}
+
+/* Colonne Droite : Contenu texte */
+.yms-about-right {
+  flex: 1;
+}
+
+.yms-about-big-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 3rem;
+  line-height: 1.15;
+  font-weight: 600;
+  color: #ffffff;
+  margin: 0 0 1.5rem 0;
+  letter-spacing: -0.5px;
+}
+
+.yms-about-intro {
+  font-size: 1.05rem;
+  line-height: 1.9;
+  color: #b0b0b0;
+  margin-bottom: 2.5rem;
+  border-left: 2px solid #c5a059;
+  padding-left: 1.5rem;
+}
+
+.yms-about-btn {
+  display: inline-block;
+  background: #c5a059;
+  color: #000000;
+  padding: 1rem 2.5rem;
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+}
+
+.yms-about-btn:hover {
+  background: #ffffff;
+  transform: translateY(-2px);
+}
+
+/* Responsive mobile */
+@media (max-width: 768px) {
+  .yms-about-wrapper {
+    flex-direction: column-reverse; /* L'image passe sous le texte en mobile si souhaité, ou changez en column normale */
+    gap: 3rem;
+  }
+  
+  .yms-about-big-title {
+    font-size: 2.2rem;
+  }
+  
+  .yms-about-image {
+    height: 380px;
+  }
+}
