@@ -4,6 +4,7 @@ import {
   getEventById,
   createEvent,
   updateEvent,
+  togglePublishEvent,
   deleteEvent,
 } from "../controllers/eventController";
 import { authMiddleware } from "../middlewares/authMiddleware";
@@ -16,4 +17,5 @@ eventRoutes.get("/", getAllEvents);
 eventRoutes.get("/:id", getEventById);
 eventRoutes.post("/", createEvent);
 eventRoutes.put("/:id", updateEvent);
+eventRoutes.patch("/:id/publish", togglePublishEvent);
 eventRoutes.delete("/:id", deleteEvent);

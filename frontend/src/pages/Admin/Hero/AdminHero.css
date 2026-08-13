@@ -19,18 +19,15 @@
 
 /* --- Titres Stylés (Position Haute) --- */
 .admin-hero h1 {
-  font-family: 'Cinzel', serif;
-  color: #d4af37;
-  font-size: 2.3rem;
+  font-family: var(--am-font-title);
+  font-size: 1.85rem;
   font-weight: 700;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  margin-top: 0;
-  margin-bottom: 0.25rem;
-  background: linear-gradient(135deg, #fef08a 0%, #d4af37 50%, #854d0e 100%);
+  letter-spacing: 0.08em;
+  background: var(--am-gold-gradient);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   text-shadow: 0 2px 10px rgba(212, 175, 55, 0.15);
+  margin: 0;
 }
 
 .admin-hero__subtitle {

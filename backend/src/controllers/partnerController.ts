@@ -1,9 +1,12 @@
 import { Request, Response } from "express";
 import { prisma } from "../config/prisma";
 
-export async function getAllPartners(_req: Request, res: Response) {
+export async function getAllPartners(req: Request, res: Response) {
   try {
+    const { categorie } = req.query;
+
     const partners = await prisma.partner.findMany({
+      where: categorie ? { categorie: categorie as any } : undefined,
       orderBy: { ordre: "asc" },
     });
     res.json(partners);
@@ -31,14 +34,14 @@ export async function getPartnerById(req: Request, res: Response) {
 
 export async function createPartner(req: Request, res: Response) {
   try {
-    const { nom, description, logo, siteWeb, ordre, statut } = req.body;
+    const { nom, categorie, description, logo, siteWeb, ordre, statut } = req.body;
 
-    if (!nom) {
-      return res.status(400).json({ message: "Le nom du partenaire est obligatoire." });
+    if (!nom || !categorie) {
+      return res.status(400).json({ message: "Le nom et la catégorie sont obligatoires." });
     }
 
     const partner = await prisma.partner.create({
-      data: { nom, description, logo, siteWeb, ordre, statut },
+      data: { nom, categorie, description, logo, siteWeb, ordre, statut },
     });
 
     res.status(201).json(partner);
@@ -51,11 +54,11 @@ export async function createPartner(req: Request, res: Response) {
 export async function updatePartner(req: Request, res: Response) {
   try {
     const id = Number(req.params.id);
-    const { nom, description, logo, siteWeb, ordre, statut } = req.body;
+    const { nom, categorie, description, logo, siteWeb, ordre, statut } = req.body;
 
     const partner = await prisma.partner.update({
       where: { id },
-      data: { nom, description, logo, siteWeb, ordre, statut },
+      data: { nom, categorie, description, logo, siteWeb, ordre, statut },
     });
 
     res.json(partner);

@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAdminAuth } from "@/context/AdminAuthContext";
+import logoYMS from "@/assets/logo.png";
 import "./AdminLogin.css";
 
 export function AdminLogin() {
@@ -29,38 +30,52 @@ export function AdminLogin() {
 
   return (
     <div className="admin-login">
-      <form className="admin-login__form" onSubmit={handleSubmit}>
-        <h1>Connexion Admin</h1>
-        <p>Youth Malagasy Service — Espace d'administration</p>
+      {/* Halo lumineux d'ambiance responsive */}
+      <div className="admin-login__bg-glow" />
 
-        {error && <div className="admin-login__error">{error}</div>}
+      <div className="admin-login__container">
+        <form className="admin-login__form" onSubmit={handleSubmit}>
+          {/* Logo YMS en haut */}
+          <div className="admin-login__brand">
+            <img src={logoYMS} alt="YMS Model Agency Logo" className="admin-login__logo" />
+          </div>
 
-        <label>
-          Email
-          <input
-            type="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            required
-            autoComplete="username"
-          />
-        </label>
+          <h1 className="admin-login__title">Connexion Admin</h1>
+          <p className="admin-login__subtitle">Youth Malagasy Service — Model Agency</p>
 
-        <label>
-          Mot de passe
-          <input
-            type="password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            required
-            autoComplete="current-password"
-          />
-        </label>
+          {error && <div className="admin-login__error" role="alert">{error}</div>}
 
-        <button type="submit" disabled={isLoading}>
-          {isLoading ? "Connexion..." : "Se connecter"}
-        </button>
-      </form>
+          <div className="admin-login__group">
+            <label htmlFor="email">Email</label>
+            <input
+              id="email"
+              type="email"
+              placeholder="admin@yms-agency.com"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              required
+              autoComplete="username"
+            />
+          </div>
+
+          <div className="admin-login__group">
+            <label htmlFor="password">Mot de passe</label>
+            <input
+              id="password"
+              type="password"
+              placeholder="••••••••••••"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              required
+              autoComplete="current-password"
+            />
+          </div>
+
+          <button type="submit" className="admin-login__btn" disabled={isLoading}>
+            {isLoading ? "Connexion en cours..." : "Accéder au studio"}
+          </button>
+        </form>
+      </div>
     </div>
   );
 }

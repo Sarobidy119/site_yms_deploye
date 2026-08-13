@@ -1,26 +1,58 @@
+/* --- Import des polices --- */
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+/* --- Conteneur Principal & Cadre Responsive --- */
 .admin-services {
+  --gold-primary: #d4af37;
+  --gold-light: #f3e5ab;
+  --gold-gradient: linear-gradient(135deg, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
+  --gold-gradient-hover: linear-gradient(135deg, #aa771c, #fbf5b7, #b38728, #fcf6ba, #bf953f);
+
+  --bg-dark: #09090b;
+  --card-dark: #121215;
+  --card-border: rgba(212, 175, 55, 0.25);
+
+  --text-light: #f8fafc;
+  --text-muted: #a1a1aa;
+  --input-bg: #09090b;
+
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  color: var(--text-light);
+  background-color: var(--bg-dark);
+  
+  border: 1px solid var(--card-border);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  
+  padding: clamp(1rem, 2.5vw, 2rem);
+  border-radius: 16px;
+  box-sizing: border-box;
 }
 
+/* --- En-tête --- */
 .admin-services__header {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
+  gap: 1rem;
 }
 
 /* Titre stylé et doré */
 .admin-services__title {
-    font-family: 'Cinzel', serif;
-  color: #d4af37;
-  font-size: 2.3rem;
+  font-family: 'Cinzel', serif;
+  color: var(--gold-primary);
+  font-size: 2.1rem;
   font-weight: 700;
   letter-spacing: 0.05em;
   text-transform: uppercase;
   margin-top: 0;
-  margin-bottom: 0.25rem; /* Réduit pour rapprocher du sous-titre */
-  background: linear-gradient(135deg, #fef08a 0%, #d4af37 50%, #854d0e 100%);
+  margin-bottom: 0.25rem;
+  background: var(--gold-gradient);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   text-shadow: 0 2px 10px rgba(212, 175, 55, 0.15);
@@ -32,34 +64,42 @@
   display: block;
   width: 40px;
   height: 3px;
-  background: linear-gradient(90deg, #d4af37, transparent);
+  background: linear-gradient(90deg, var(--gold-primary), transparent);
   border-radius: 2px;
-  margin-top: 4px;
+  margin-top: 6px;
 }
 
 .admin-services__subtitle {
-  color: #64748b;
+  color: var(--text-muted);
   font-size: 0.9rem;
   margin-top: 0.5rem;
 }
 
 .admin-services__add-btn {
-  background: #d4af37;
-  color: #0f172a;
+  background: var(--gold-gradient);
+  color: #0b0f17;
   border: none;
-  padding: 0.625rem 1.25rem;
-  border-radius: 8px;
+  padding: 0.7rem 1.35rem;
+  border-radius: 10px;
   font-weight: 700;
+  font-size: 0.9rem;
   cursor: pointer;
-  transition: opacity 0.2s, transform 0.2s;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(212, 175, 55, 0.25);
+  white-space: nowrap;
 }
 
 .admin-services__add-btn:hover {
-  opacity: 0.9;
-  transform: translateY(-1px);
+  background: var(--gold-gradient-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4);
 }
 
-/* Grille de cartes */
+/* --- Grille de Cartes Responsive --- */
 .admin-services__grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
@@ -68,19 +108,20 @@
 
 /* Structure de la carte avec bordure dorée */
 .admin-services__card {
-  background: #ffffff;
-  border-radius: 12px;
+  background: var(--card-dark);
+  border-radius: 14px;
   overflow: hidden;
-  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
   display: flex;
   flex-direction: column;
-  border: 1px solid #d4af37;
-  transition: transform 0.2s, box-shadow 0.2s;
+  border: 1px solid var(--card-border);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .admin-services__card:hover {
   transform: translateY(-3px);
-  box-shadow: 0 6px 16px rgba(212, 175, 55, 0.25);
+  box-shadow: 0 6px 20px rgba(212, 175, 55, 0.2);
+  border-color: rgba(212, 175, 55, 0.4);
 }
 
 /* Zone Image et Badge */
@@ -88,8 +129,8 @@
   position: relative;
   width: 100%;
   height: 160px;
-  background: #f8fafc;
-  border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+  background: #000000;
+  border-bottom: 1px solid var(--card-border);
 }
 
 .admin-services__card-img {
@@ -104,7 +145,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #94a3b8;
+  color: var(--text-muted);
   font-size: 0.85rem;
 }
 
@@ -112,22 +153,22 @@
   position: absolute;
   top: 10px;
   right: 10px;
-  padding: 0.25rem 0.6rem;
+  padding: 0.25rem 0.65rem;
   border-radius: 999px;
   font-size: 0.75rem;
   font-weight: 700;
 }
 
 .admin-services__badge--active {
-  background: #dcfce7;
-  color: #166534;
-  border: 1px solid #bbf7d0;
+  background: rgba(34, 197, 94, 0.15);
+  color: #4ade80;
+  border: 1px solid rgba(34, 197, 94, 0.3);
 }
 
 .admin-services__badge--inactive {
-  background: #fee2e2;
-  color: #991b1b;
-  border: 1px solid #fecaca;
+  background: rgba(239, 68, 68, 0.15);
+  color: #fca5a5;
+  border: 1px solid rgba(239, 68, 68, 0.3);
 }
 
 /* Contenu de la carte */
@@ -146,31 +187,32 @@
 }
 
 .admin-services__type-tag {
-  background: #0f172a;
-  color: #d4af37;
-  padding: 0.2rem 0.6rem;
-  border-radius: 4px;
+  background: rgba(212, 175, 55, 0.15);
+  color: var(--gold-light);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  padding: 0.25rem 0.6rem;
+  border-radius: 6px;
   font-size: 0.75rem;
   font-weight: 600;
 }
 
 .admin-services__ordre-tag {
   font-size: 0.75rem;
-  color: #64748b;
+  color: var(--text-muted);
   font-weight: 600;
 }
 
 .admin-services__card-title {
   font-size: 1.1rem;
   font-weight: 700;
-  color: #0f172a;
-  margin: 0.25rem 0 0.5rem 0;
+  color: var(--text-light);
+  margin: 0.4rem 0 0.5rem 0;
 }
 
 .admin-services__card-description {
   font-size: 0.875rem;
-  color: #64748b;
-  line-height: 1.4;
+  color: var(--text-muted);
+  line-height: 1.5;
   margin-bottom: 1.25rem;
   flex: 1;
 }
@@ -179,91 +221,99 @@
 .admin-services__card-actions {
   display: flex;
   gap: 0.5rem;
-  border-top: 1px solid #f1f5f9;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
   padding-top: 1rem;
 }
 
 .admin-services__card-actions button {
   flex: 1;
   padding: 0.5rem;
-  border-radius: 6px;
+  border-radius: 8px;
   font-size: 0.85rem;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all 0.2s ease;
 }
 
 .admin-services__btn-edit {
-  background: #0f172a;
-  border: 1px solid #0f172a;
-  color: #ffffff;
+  background: var(--input-bg);
+  color: var(--gold-light);
+  border: 1px solid rgba(212, 175, 55, 0.4);
 }
 
 .admin-services__btn-edit:hover {
-  background: #1e293b;
-  color: #d4af37;
+  background: rgba(212, 175, 55, 0.15);
+  border-color: var(--gold-primary);
 }
 
 .admin-services__btn-delete {
-  background: #ffffff;
-  border: 1px solid #fecaca;
-  color: #dc2626;
+  background: var(--input-bg);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  color: #f87171;
 }
 
 .admin-services__btn-delete:hover {
-  background: #fee2e2;
+  background: rgba(239, 68, 68, 0.15);
+  border-color: #ef4444;
 }
 
-/* Modal & Formulaire */
+/* Chargement et Erreurs */
 .admin-services__empty,
 .admin-services__loading {
-  padding: 2rem;
+  padding: 3rem;
   text-align: center;
-  color: #94a3b8;
+  color: var(--text-muted);
 }
 
 .admin-services__error {
-  color: #991b1b;
-  background: #fee2e2;
-  padding: 0.75rem;
+  background: rgba(239, 68, 68, 0.15);
+  color: #fca5a5;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  padding: 0.75rem 1rem;
   border-radius: 8px;
+  font-size: 0.875rem;
 }
 
+/* Modale & Formulaire */
 .admin-services__modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(15, 23, 42, 0.6);
-  backdrop-filter: blur(2px);
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(6px);
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 900;
+  z-index: 1000;
   padding: 1rem;
 }
 
 .admin-services__form {
-  background: #ffffff;
-  border-radius: 12px;
+  background: var(--card-dark);
+  border-radius: 16px;
   padding: 1.75rem;
   width: 100%;
-  max-width: 480px;
+  max-width: 520px;
   max-height: 90vh;
   overflow-y: auto;
-  border: 1px solid #d4af37;
+  border: 1px solid var(--gold-primary);
+  box-shadow: 0 0 35px rgba(212, 175, 55, 0.2);
+  box-sizing: border-box;
 }
 
 .admin-services__form h2 {
-  margin-bottom: 1rem;
-  font-size: 1.25rem;
-  color: #0f172a;
+  margin-top: 0;
+  margin-bottom: 1.25rem;
+  font-size: 1.35rem;
+  color: var(--gold-light);
+  font-family: 'Cinzel', serif;
 }
 
 .admin-services__form label {
   display: block;
-  font-size: 0.875rem;
+  font-size: 0.85rem;
   font-weight: 600;
   margin-bottom: 1rem;
-  color: #334155;
+  color: var(--gold-light);
 }
 
 .admin-services__form input[type="text"],
@@ -271,74 +321,151 @@
 .admin-services__form textarea {
   display: block;
   width: 100%;
-  margin-top: 0.375rem;
-  padding: 0.5rem 0.625rem;
-  border: 1px solid #cbd5e1;
+  margin-top: 0.4rem;
+  padding: 0.625rem 0.85rem;
+  background-color: var(--input-bg);
+  border: 1px solid var(--card-border);
   border-radius: 8px;
   font-size: 0.9rem;
+  color: var(--text-light);
   font-family: inherit;
+  box-sizing: border-box;
+  transition: all 0.2s ease;
 }
 
 .admin-services__form input:focus,
 .admin-services__form textarea:focus {
   outline: none;
-  border-color: #d4af37;
-  box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.2);
+  border-color: var(--gold-primary);
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
 }
 
 .admin-services__checkbox {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.6rem;
+  cursor: pointer;
 }
 
 .admin-services__checkbox input {
-  width: auto;
+  width: 1.1rem;
+  height: 1.1rem;
+  accent-color: var(--gold-primary);
+  cursor: pointer;
 }
 
 .admin-services__preview img {
   max-width: 150px;
+  max-height: 120px;
   border-radius: 8px;
   margin-top: 0.5rem;
-  border: 1px solid #d4af37;
+  border: 1px solid var(--gold-primary);
+  object-fit: cover;
 }
 
 .admin-services__uploading {
   font-size: 0.8rem;
-  color: #64748b;
+  color: var(--gold-light);
 }
 
 .admin-services__form-actions {
   display: flex;
   justify-content: flex-end;
-  gap: 0.5rem;
-  margin-top: 1rem;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--card-border);
 }
 
 .admin-services__form-actions button {
-  padding: 0.5rem 1rem;
+  padding: 0.65rem 1.35rem;
   border-radius: 8px;
   border: none;
   cursor: pointer;
   font-size: 0.875rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
 }
 
 .admin-services__form-actions button[type="submit"] {
-  background: #d4af37;
-  color: #0f172a;
+  background: var(--gold-gradient);
+  color: #0b0f17;
   font-weight: 700;
+  box-shadow: 0 4px 12px rgba(212, 175, 55, 0.2);
+}
+
+.admin-services__form-actions button[type="submit"]:hover {
+  background: var(--gold-gradient-hover);
+  transform: translateY(-1px);
 }
 
 .admin-services__form-actions button[type="button"] {
-  background: #f1f5f9;
-  color: #475569;
+  background: transparent;
+  color: var(--text-muted);
+  border: 1px solid var(--card-border);
+}
+
+.admin-services__form-actions button[type="button"]:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-light);
 }
 
 .admin-services__form-error {
-  background: #fee2e2;
-  color: #991b1b;
-  padding: 0.5rem 0.75rem;
+  background: rgba(239, 68, 68, 0.15);
+  color: #fca5a5;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  padding: 0.625rem 0.875rem;
   border-radius: 8px;
   font-size: 0.85rem;
   margin-bottom: 1rem;
+}
+
+/* ==========================================================================
+   BREAKPOINTS RESPONSIVE
+   ========================================================================== */
+
+/* --- Tablettes (<= 768px) --- */
+@media (max-width: 768px) {
+  .admin-services {
+    border-radius: 12px;
+  }
+
+  .admin-services__header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .admin-services__add-btn {
+    width: 100%;
+  }
+
+  .admin-services__title {
+    font-size: 1.7rem;
+  }
+}
+
+/* --- Mobiles (<= 576px) --- */
+@media (max-width: 576px) {
+  .admin-services {
+    padding: 0.85rem;
+    border-radius: 8px;
+    border-left: none;
+    border-right: none;
+  }
+
+  .admin-services__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-services__form {
+    padding: 1.25rem;
+  }
+
+  .admin-services__form-actions {
+    flex-direction: column-reverse;
+  }
+
+  .admin-services__form-actions button {
+    width: 100%;
+  }
 }

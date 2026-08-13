@@ -13,6 +13,7 @@ import { mediaRoutes } from "./routes/mediaRoutes";
 import { heroRoutes } from "./routes/heroRoutes"; // AJOUT
 import { aboutRoutes } from "./routes/aboutRoutes";
 // AJOUT
+import { becomePartnerRoutes } from "./routes/becomePartnerRoutes";
 
 export const app = express();
 
@@ -37,3 +38,4 @@ app.use("/api/contact", contactRoutes);
 app.use("/api/admin/media", mediaRoutes); // AJOUT
 app.use("/api/admin/hero", heroRoutes); // AJOUT
 app.use("/api/admin/about", aboutRoutes)
+app.use("/api/admin/become-partner", becomePartnerRoutes);
