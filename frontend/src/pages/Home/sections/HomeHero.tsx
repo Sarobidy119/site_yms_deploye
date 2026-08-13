@@ -1,85 +1,196 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import './HomeHero.css';
 
-const HERO_IMAGES = [
-  // 1. Mannequin sur le podium / Défilé de mode haute couture
+// URL du serveur backend API
+const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:4000';
+
+export type HeroMediaType = 'IMAGE' | 'VIDEO_UPLOAD' | 'VIDEO_YOUTUBE';
+
+export interface HeroData {
+  id?: number;
+  titre: string;
+  sousTitre: string | null;
+  mediaType: HeroMediaType;
+  mediaUrl: string | null;
+  boutonTexte: string | null;
+  boutonLien: string | null;
+  actif: boolean;
+}
+
+// Images par défaut
+const DEFAULT_IMAGES = [
   'https://images.unsplash.com/photo-1469334031218-e382a71b716b?auto=format&fit=crop&w=1280&h=720&q=80',
-  // 2. Pose mannequinat élégante dans une ambiance sombre & dorée
   'https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1280&h=720&q=80',
-  // 3. Défilé Fashion Week & vêtements structurés sur podium
   'https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1280&h=720&q=80',
 ];
 
-export function HomeHero() {
-  const [currentImageIndex, setCurrentImageIndex] = useState(0);
+function formatMediaUrl(url: string): string {
+  if (url.startsWith('http://') || url.startsWith('https://')) {
+    return url;
+  }
+  return `${API_BASE_URL}${url.startsWith('/') ? '' : '/'}${url}`;
+}
 
-  // Rotation automatique toutes les 5 secondes (identique)
+function getYoutubeEmbedUrl(url: string | null): string | null {
+  if (!url) return null;
+  const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|&v=)([^#&?]*).*/;
+  const match = url.match(regExp);
+  return match && match[2].length === 11
+    ? `https://www.youtube.com/embed/${match[2]}?autoplay=1&mute=1&loop=1&playlist=${match[2]}`
+    : url;
+}
+
+export function HomeHero() {
+  const [hero, setHero] = useState<HeroData | null>(null);
+  const [loading, setLoading] = useState<boolean>(true);
+  const [currentImageIndex, setCurrentImageIndex] = useState<number>(0);
+
   useEffect(() => {
+    const fetchHero = async () => {
+      try {
+        const response = await fetch(`${API_BASE_URL}/api/admin/hero`);
+        if (response.ok) {
+          const data: HeroData = await response.json();
+          setHero(data);
+        }
+      } catch (error) {
+        console.error('Erreur lors de la récupération du Hero:', error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchHero();
+  }, []);
+
+  const bgImages = useMemo<string[]>(() => {
+    if (!hero?.mediaUrl || hero.mediaType !== 'IMAGE') {
+      return DEFAULT_IMAGES;
+    }
+
+    try {
+      const parsed = JSON.parse(hero.mediaUrl);
+      if (Array.isArray(parsed) && parsed.length > 0) {
+        return parsed.map(formatMediaUrl);
+      }
+    } catch {
+      if (hero.mediaUrl.includes(',')) {
+        return hero.mediaUrl
+          .split(',')
+          .map((url) => formatMediaUrl(url.trim()))
+          .filter((url) => url.length > 0);
+      }
+    }
+
+    return [formatMediaUrl(hero.mediaUrl)];
+  }, [hero?.mediaUrl, hero?.mediaType]);
+
+  useEffect(() => {
+    if (bgImages.length <= 1 || hero?.mediaType === 'VIDEO_UPLOAD' || hero?.mediaType === 'VIDEO_YOUTUBE') {
+      return;
+    }
+
     const timer = setInterval(() => {
-      setCurrentImageIndex((prevIndex) => (prevIndex + 1) % HERO_IMAGES.length);
+      setCurrentImageIndex((prev) => (prev + 1) % bgImages.length);
     }, 5000);
 
     return () => clearInterval(timer);
-  }, []);
+  }, [bgImages, hero?.mediaType]);
+
+  if (loading) {
+    return (
+      <section className="yms-hero-glass d-flex justify-content-center align-items-center">
+        <div className="spinner-border text-light me-2" role="status" />
+        <span className="text-white">Chargement...</span>
+      </section>
+    );
+  }
+
+  if (hero && !hero.actif) {
+    return null;
+  }
+
+  const youtubeEmbedUrl =
+    hero?.mediaType === 'VIDEO_YOUTUBE'
+      ? getYoutubeEmbedUrl(hero.mediaUrl)
+      : null;
 
   return (
     <section className="yms-hero-glass">
-      {/* 1. ARRIÈRE-PLAN ANIMÉ AVEC IMAGES (Le mécanisme reste identique) */}
+      {/* 1. ARRIÈRE-PLAN DYNAMIQUE */}
       <div className="yms-hero-bg-carousel">
-        {HERO_IMAGES.map((image, index) => (
-          <div
-            key={index}
-            className={`hero-bg-slide ${index === currentImageIndex ? 'active' : ''}`}
-            style={{ backgroundImage: `url(${image})` }}
-            role="img" 
-            aria-label={`Slide d'arrière-plan ${index + 1}`}
+        {hero?.mediaType === 'VIDEO_YOUTUBE' && youtubeEmbedUrl ? (
+          <iframe
+            src={youtubeEmbedUrl}
+            title="Vidéo d'arrière-plan Hero"
+            className="hero-bg-video"
+            allow="autoplay; encrypted-media"
+            style={{ width: '100%', height: '100%', border: 'none', pointerEvents: 'none' }}
           />
-        ))}
-        {/* Voile sombre pour garantir la lisibilité du texte */}
+        ) : hero?.mediaType === 'VIDEO_UPLOAD' && hero.mediaUrl ? (
+          <video
+            src={formatMediaUrl(hero.mediaUrl)}
+            autoPlay
+            loop
+            muted
+            playsInline
+            className="hero-bg-video"
+            style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+          />
+        ) : (
+          bgImages.map((image, index) => (
+            <div
+              key={index}
+              className={`hero-bg-slide ${index === currentImageIndex ? 'active' : ''}`}
+              style={{ backgroundImage: `url(${image})` }}
+              role="img"
+              aria-label={`Slide ${index + 1}`}
+            />
+          ))
+        )}
+
         <div className="yms-hero-dark-overlay" />
       </div>
 
-      {/* 2. CONTENU DU HERO - Zone de texte et actions */}
+      {/* 2. CONTENU DU HERO */}
       <div className="yms-hero-container">
-        
-        {/* Carte principale en Glassmorphism */}
         <div className="yms-glass-card">
-          
-          
-
-          {/* ZONE DE TITRE : Présentation et Slogan */}
           <div className="yms-hero-header">
-            {/* Titre de section pour la présentation (accessibilité) */}
-            <h1 className="yms-section-title">Présentation YMS</h1>
-            
-            {/* Sous-titre d'introduction */}
-            <h2 className="yms-card-intro">Qui sommes-nous ?</h2>
+            <h1 className="yms-hero-title">
+              {hero?.titre || 'Bienvenue chez Youth Malagasy Service'}
+            </h1>
 
-           
+            {hero?.sousTitre && (
+              <h2 className="yms-hero-motto">
+                <span className="gold-text">{hero.sousTitre}</span>
+              </h2>
+            )}
           </div>
 
-          {/* TEXTE DE DESCRIPTION / PRÉSENTATION DETAILLÉE */}
           <p className="yms-hero-description">
-            <span className="fw-bold">Youth Malagasy Service (YMS)</span> est une plateforme d'opportunités et de formation dédiée à la jeunesse de Madagascar. Inspirés par la richesse des talents locaux, nous agissons comme un tremplin pour développer vos compétences, vous offrir un accompagnement de qualité et concrétiser vos ambitions professionnelles et entrepreneuriales dès aujourd'hui.
+            <span className="fw-bold">Youth Malagasy Service (YMS)</span> est une
+            plateforme d'opportunités et de formation dédiée à la jeunesse de
+            Madagascar. Inspirés par la richesse des talents locaux, nous agissons
+            comme un tremplin pour développer vos compétences, vous offrir un
+            accompagnement de qualité et concrétiser vos ambitions
+            professionnelles et entrepreneuriales dès aujourd'hui.
           </p>
 
-          {/* ZONE D'ACTIONS : Boutons arrondis */}
+          {/* 3. BOUTONS AMÉLIORÉS */}
           <div className="yms-hero-actions">
-            <a href="#opportunites" className="btn-rounded-primary">
-              Explorer les opportunités
-            </a>
-            <a href="#inscription" className="btn-rounded-secondary">
-              Rejoindre la communauté
-            </a>
-          </div>
-        </div>
+            {hero?.boutonTexte && hero?.boutonLien ? (
+              <a href={hero.boutonLien} className="btn-glass-primary">
+                <span>{hero.boutonTexte}</span>
+                <i className="fas fa-arrow-right btn-icon" aria-hidden="true"></i>
+              </a>
+            ) : (
+              <a href="#opportunites" className="btn-glass-primary">
+                <span>Explorer les opportunités</span>
+                <i className="fas fa-arrow-right btn-icon" aria-hidden="true"></i>
+              </a>
+            )}
 
-        {/* Bouton 'Découvrir' flottant (Navigation vers la section suivante) */}
-        <div className="yms-bottom-explore">
-          <a href="#decouvrir" className="btn-explore-floating">
-            <span>Découvrir YMS</span>
-            <span className="arrow" aria-hidden="true">→</span>
-          </a>
+          </div>
         </div>
 
       </div>

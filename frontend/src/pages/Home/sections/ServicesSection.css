@@ -26,6 +26,7 @@
   pointer-events: none;
 }
 
+
 .yms-services::after {
   content: '';
   position: absolute;
@@ -46,7 +47,42 @@
   z-index: 2;
 }
 
+
+
 /* Header de Section */
+.yms-partners-badge {
+  display: inline-block;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 4px;
+  color: #c5a059;
+  text-transform: uppercase;
+  background: rgba(197, 160, 89, 0.08);
+  border: 1px solid rgba(197, 160, 89, 0.25);
+  padding: 0.35rem 1rem;
+  border-radius: 50px;
+  margin-bottom: 1rem;
+}
+
+.yms-partners-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 2.5rem;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: #ffffff;
+  margin: 0 0 1rem 0;
+}
+
+.yms-partners-gold-line {
+  width: 50px;
+  height: 2px;
+  background: #c5a059;
+  margin: 0 auto;
+  border-radius: 2px;
+  box-shadow: 0 0 10px rgba(197, 160, 89, 0.5);
+}
+
 .yms-services-header {
   text-align: center;
   margin-bottom: 80px;
