@@ -5,7 +5,7 @@ import { Services } from "@/pages/Services/Services";
 import { Opportunity } from "@/pages/Opportunity/Opportunity";
 import { Formation } from "@/pages/Formation/Formation";
 import { Event } from "@/pages/Event/Event";
-import { Partners } from "@/pages/Partners/Partners";
+import  Partners  from "@/pages/Partners/Partners";
 import { Contact } from "@/pages/Contact/Contact";
 
 import { AdminLogin } from "@/pages/Admin/Login/AdminLogin";
