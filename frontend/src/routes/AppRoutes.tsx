@@ -5,7 +5,7 @@ import { Services } from "@/pages/Services/Services";
 import { Opportunity } from "@/pages/Opportunity/Opportunity";
 import { Formation } from "@/pages/Formation/Formation";
 import { Event } from "@/pages/Event/Event";
-import { Partners } from "@/pages/Partners/Partners";
+import  Partners  from "@/pages/Partners/Partners";
 import { Contact } from "@/pages/Contact/Contact";
 
 import { AdminLogin } from "@/pages/Admin/Login/AdminLogin";
@@ -17,6 +17,9 @@ import { AdminOpportunities } from "@/pages/Admin/Opportunities/AdminOpportuniti
 import { AdminFormations } from "@/pages/Admin/Formations/AdminFormations";
 import { AdminHero } from "@/pages/Admin/Hero/AdminHero"; // AJOUT
 import { AdminAbout } from "@/pages/Admin/About/AdminAbout";
+import { AdminPartners } from "@/pages/Admin/Partners/AdminPartners"; 
+import { AdminEvents } from "@/pages/Admin/Events/AdminEvents";
+import { AdminMedia } from "@/pages/Admin/Media/AdminMedia";
 
 /**
  * Table de routage de l'application.
@@ -53,6 +56,9 @@ export function AppRoutes() {
         <Route path="formations" element={<AdminFormations />} />
         <Route path="hero" element={<AdminHero />} /> {/* AJOUT */}
         <Route path="about" element={<AdminAbout />} /> {/* AJOUT */} 
+        <Route path="partners" element={<AdminPartners />} />
+        <Route path="events" element={<AdminEvents />} />
+        <Route path="media" element={<AdminMedia />} />
         {/* Les autres pages (hero, about, services...) seront ajoutées ici au fur et à mesure */}
       </Route>
     </Routes>

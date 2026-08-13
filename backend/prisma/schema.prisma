@@ -57,6 +57,7 @@ enum ContentStatus {
 }
 
 enum EventStatus {
+  DRAFT
   UPCOMING
   ONGOING
   COMPLETED
@@ -111,34 +112,58 @@ model Formation {
 }
 
 model Event {
-  id          Int         @id @default(autoincrement())
-  titre       String
-  description String
-  date        DateTime
-  heure       String?
-  lieu        String?
-  image       String?
-  statut      EventStatus @default(UPCOMING)
-  createdAt   DateTime    @default(now())
-  updatedAt   DateTime    @updatedAt
+  id              Int         @id @default(autoincrement())
+  titre           String
+  description     String
+  date            DateTime
+  heure           String?
+  lieu            String?
+  organisateur    String?
+  categorie       String?
+  nombrePlaces    Int?
+  lienInscription String?
+  image           String?
+  statut          EventStatus @default(DRAFT)
+  publie          Boolean     @default(false)
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
 
-  medias      Media[]
+  medias          Media[]
 
   @@map("events")
 }
 
+enum PartnerCategory {
+  ENTREPRISE
+  INSTITUTIONNEL
+  EDUCATIF
+}
+
 model Partner {
-  id          Int      @id @default(autoincrement())
+  id          Int             @id @default(autoincrement())
   nom         String
+  categorie   PartnerCategory @default(ENTREPRISE)
   description String?
   logo        String?
   siteWeb     String?
-  ordre       Int      @default(0)
-  statut      Boolean  @default(true)
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  ordre       Int             @default(0)
+  statut      Boolean         @default(true)
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
 
   @@map("partners")
+}
+
+model BecomePartner {
+  id          Int      @id @default(autoincrement())
+  titre       String
+  description String?
+  boutonTexte String?
+  boutonLien  String?
+  actif       Boolean  @default(true)
+  updatedAt   DateTime @updatedAt
+
+  @@map("become_partner")
 }
 
 model Media {

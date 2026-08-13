@@ -35,7 +35,20 @@ export async function getEventById(req: Request, res: Response) {
 
 export async function createEvent(req: Request, res: Response) {
   try {
-    const { titre, description, date, heure, lieu, image, statut } = req.body;
+    const {
+      titre,
+      description,
+      date,
+      heure,
+      lieu,
+      organisateur,
+      categorie,
+      nombrePlaces,
+      lienInscription,
+      image,
+      statut,
+      publie,
+    } = req.body;
 
     if (!titre || !description || !date) {
       return res.status(400).json({ message: "Le titre, la description et la date sont obligatoires." });
@@ -48,8 +61,13 @@ export async function createEvent(req: Request, res: Response) {
         date: new Date(date),
         heure,
         lieu,
+        organisateur,
+        categorie,
+        nombrePlaces: nombrePlaces ? Number(nombrePlaces) : null,
+        lienInscription,
         image,
         statut,
+        publie,
       },
     });
 
@@ -63,7 +81,20 @@ export async function createEvent(req: Request, res: Response) {
 export async function updateEvent(req: Request, res: Response) {
   try {
     const id = Number(req.params.id);
-    const { titre, description, date, heure, lieu, image, statut } = req.body;
+    const {
+      titre,
+      description,
+      date,
+      heure,
+      lieu,
+      organisateur,
+      categorie,
+      nombrePlaces,
+      lienInscription,
+      image,
+      statut,
+      publie,
+    } = req.body;
 
     const event = await prisma.event.update({
       where: { id },
@@ -73,8 +104,13 @@ export async function updateEvent(req: Request, res: Response) {
         date: date ? new Date(date) : undefined,
         heure,
         lieu,
+        organisateur,
+        categorie,
+        nombrePlaces: nombrePlaces !== undefined ? (nombrePlaces ? Number(nombrePlaces) : null) : undefined,
+        lienInscription,
         image,
         statut,
+        publie,
       },
     });
 
@@ -82,6 +118,27 @@ export async function updateEvent(req: Request, res: Response) {
   } catch (error) {
     console.error(error);
     res.status(500).json({ message: "Erreur lors de la mise à jour de l'événement." });
+  }
+}
+
+/**
+ * PATCH /api/admin/events/:id/publish
+ * Bascule rapidement le statut publié/dépublié sans passer par le formulaire complet.
+ */
+export async function togglePublishEvent(req: Request, res: Response) {
+  try {
+    const id = Number(req.params.id);
+    const { publie } = req.body;
+
+    const event = await prisma.event.update({
+      where: { id },
+      data: { publie },
+    });
+
+    res.json(event);
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ message: "Erreur lors de la mise à jour de la publication." });
   }
 }
 
