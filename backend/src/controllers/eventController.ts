@@ -1,0 +1,97 @@
+import { Request, Response } from "express";
+import { prisma } from "../config/prisma";
+
+export async function getAllEvents(_req: Request, res: Response) {
+  try {
+    const events = await prisma.event.findMany({
+      orderBy: { date: "desc" },
+      include: { medias: true },
+    });
+    res.json(events);
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ message: "Erreur lors de la récupération des événements." });
+  }
+}
+
+export async function getEventById(req: Request, res: Response) {
+  try {
+    const id = Number(req.params.id);
+    const event = await prisma.event.findUnique({
+      where: { id },
+      include: { medias: true },
+    });
+
+    if (!event) {
+      return res.status(404).json({ message: "Événement introuvable." });
+    }
+
+    res.json(event);
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ message: "Erreur lors de la récupération de l'événement." });
+  }
+}
+
+export async function createEvent(req: Request, res: Response) {
+  try {
+    const { titre, description, date, heure, lieu, image, statut } = req.body;
+
+    if (!titre || !description || !date) {
+      return res.status(400).json({ message: "Le titre, la description et la date sont obligatoires." });
+    }
+
+    const event = await prisma.event.create({
+      data: {
+        titre,
+        description,
+        date: new Date(date),
+        heure,
+        lieu,
+        image,
+        statut,
+      },
+    });
+
+    res.status(201).json(event);
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ message: "Erreur lors de la création de l'événement." });
+  }
+}
+
+export async function updateEvent(req: Request, res: Response) {
+  try {
+    const id = Number(req.params.id);
+    const { titre, description, date, heure, lieu, image, statut } = req.body;
+
+    const event = await prisma.event.update({
+      where: { id },
+      data: {
+        titre,
+        description,
+        date: date ? new Date(date) : undefined,
+        heure,
+        lieu,
+        image,
+        statut,
+      },
+    });
+
+    res.json(event);
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ message: "Erreur lors de la mise à jour de l'événement." });
+  }
+}
+
+export async function deleteEvent(req: Request, res: Response) {
+  try {
+    const id = Number(req.params.id);
+    await prisma.event.delete({ where: { id } });
+    res.status(204).send();
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ message: "Erreur lors de la suppression de l'événement." });
+  }
+}

@@ -1,0 +1,188 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Service {
+  id           Int      @id @default(autoincrement())
+  titre        String
+  type         String
+  description  String   // Grande description
+  description1 String?
+  description2 String?
+  description3 String?
+  image        String?
+  icone        String?
+  ordre        Int      @default(0)
+  statut       Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@map("services")
+}
+
+model Admin {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  password  String
+  nom       String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("admins")
+}
+
+enum OpportunityType {
+  EMPLOI
+  STAGE
+  VOLONTARIAT
+  CONCOURS
+  BOURSE
+  PROGRAMME
+}
+
+enum ContentStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+enum EventStatus {
+  UPCOMING
+  ONGOING
+  COMPLETED
+  CANCELLED
+}
+
+enum VideoSource {
+  UPLOAD
+  YOUTUBE
+}
+
+enum MediaType {
+  PHOTO
+  VIDEO_UPLOAD
+  VIDEO_YOUTUBE
+}
+
+model Opportunity {
+  id                Int             @id @default(autoincrement())
+  titre             String
+  description       String
+  type              OpportunityType
+  organisation      String?
+  lieu              String?
+  dateLimite        DateTime?
+  lienCandidature   String?
+  image             String?
+  statut            ContentStatus   @default(DRAFT)
+  createdAt         DateTime        @default(now())
+  updatedAt         DateTime        @updatedAt
+
+  @@map("opportunities")
+}
+
+model Formation {
+  id               Int           @id @default(autoincrement())
+  titre            String
+  description      String
+  formateur        String?
+  date             DateTime?
+  duree            String?
+  lieu             String?
+  image            String?
+  lienInscription  String?
+  videoUrl         String?
+  videoSource      VideoSource?
+  statut           ContentStatus @default(DRAFT)
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
+
+  @@map("formations")
+}
+
+model Event {
+  id          Int         @id @default(autoincrement())
+  titre       String
+  description String
+  date        DateTime
+  heure       String?
+  lieu        String?
+  image       String?
+  statut      EventStatus @default(UPCOMING)
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+
+  medias      Media[]
+
+  @@map("events")
+}
+
+model Partner {
+  id          Int      @id @default(autoincrement())
+  nom         String
+  description String?
+  logo        String?
+  siteWeb     String?
+  ordre       Int      @default(0)
+  statut      Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("partners")
+}
+
+model Media {
+  id        Int       @id @default(autoincrement())
+  type      MediaType
+  url       String
+  taille    Int?
+  format    String?
+  eventId   Int?
+  event     Event?    @relation(fields: [eventId], references: [id], onDelete: SetNull)
+  createdAt DateTime  @default(now())
+
+  @@map("media")
+}
+
+enum HeroMediaType {
+  IMAGE
+  VIDEO_UPLOAD
+  VIDEO_YOUTUBE
+}
+
+model Hero {
+  id          Int           @id @default(autoincrement())
+  titre       String
+  sousTitre   String?
+  mediaType   HeroMediaType @default(IMAGE)
+  mediaUrl    String?
+  boutonTexte String?
+  boutonLien  String?
+  actif       Boolean       @default(true)
+  updatedAt   DateTime      @updatedAt
+
+  @@map("hero")
+}
+
+model About {
+  id          Int      @id @default(autoincrement())
+  titre       String
+  description String
+  mission     String?
+  vision      String?
+  valeurs     String?
+  image       String?
+  updatedAt   DateTime @updatedAt
+
+  @@map("about")
+}
