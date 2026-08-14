@@ -13,12 +13,33 @@ export interface PartnerData {
   statut?: string;
 }
 
-const DEFAULT_PARTNERS: PartnerData[] = [
-  { id: 1, nom: 'Ministère de la Jeunesse', siteWeb: 'https://www.jeunesse-sports.gov.mg' },
-  { id: 2, nom: 'Tech Madagascar' },
-  { id: 3, nom: 'Alliance Entrepreneur' },
-  { id: 4, nom: 'Impact Lab' },
-  { id: 5, nom: "Innov' Madagascar" },
+// Vrais partenaires institutionnels et locaux de Youth Malagasy Service (YMS) à Fianarantsoa
+const REAL_YMS_PARTNERS: PartnerData[] = [
+  { 
+    id: 1, 
+    nom: 'Ministère de la Jeunesse et des Sports (MJS)', 
+    siteWeb: 'https://www.mjs.gov.mg' 
+  },
+  { 
+    id: 2, 
+    nom: 'Direction Régionale de la Jeunesse - Haute Matsiatra', 
+    siteWeb: null 
+  },
+  { 
+    id: 3, 
+    nom: 'Alliance Française de Fianarantsoa', 
+    siteWeb: 'https://www.alliancefr.mg' 
+  },
+  { 
+    id: 4, 
+    nom: 'Maison de la Culture Fianarantsoa', 
+    siteWeb: null 
+  },
+  { 
+    id: 5, 
+    nom: 'Office Régional du Tourisme (ORTNY)', 
+    siteWeb: null 
+  },
 ];
 
 function formatMediaUrl(url: string): string {
@@ -29,7 +50,7 @@ function formatMediaUrl(url: string): string {
 }
 
 export const PartnersSection: React.FC = () => {
-  const [partners, setPartners] = useState<PartnerData[]>(DEFAULT_PARTNERS);
+  const [partners, setPartners] = useState<PartnerData[]>(REAL_YMS_PARTNERS);
 
   useEffect(() => {
     const fetchPartners = async () => {
@@ -56,7 +77,7 @@ export const PartnersSection: React.FC = () => {
           }
         }
       } catch (error) {
-        console.error("Erreur de récupération des partenaires :", error);
+        console.error("Erreur de récupération des partenaires YMS :", error);
       }
     };
 
@@ -74,7 +95,7 @@ export const PartnersSection: React.FC = () => {
           <div className="yms-partners-gold-line"></div>
         </div>
 
-        {/* Grille des Cartes */}
+        {/* Grille des Cartes Partenaires */}
         <div className="yms-partners-grid">
           {partners.map((partner, index) => {
             const cardContent = (

@@ -1,146 +1,146 @@
 import { useState, useEffect } from 'react';
 import './HomeHero.css';
 
-const HERO_IMAGES = [
-  // Défilé de mode avec podium et projecteurs dorés
-  'https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=1280&h=720&q=80',
+const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:4000';
 
-  // Pose mannequinat haute couture dans une ambiance sombre
-  'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=1280&h=720&q=80',
-
-  // Portrait éditorial mannequinat avec tons dorés chaleureux
-  'https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1280&h=720&q=80',
-];
-
-const ORGANISATION_NAME = 'Youth Malagasy Service (YMS)';
-
-interface HeroContent {
-  titre?: string;
-  introTitre?: string | null;
-  sectionTitre?: string | null;
-  description?: string | null;
-  images?: unknown;
+export interface HeroData {
+  id?: number;
+  titre: string;
+  sousTitre?: string | null;
+  mediaType: 'IMAGE' | 'VIDEO_UPLOAD' | 'VIDEO_YOUTUBE';
+  mediaUrl?: string | null;
   boutonTexte?: string | null;
   boutonLien?: string | null;
-  boutonSecondaireTexte?: string | null;
-  boutonSecondaireLien?: string | null;
-  decouvrirTexte?: string | null;
-  decouvrirLien?: string | null;
+  actif: boolean;
 }
 
-const DEFAULT_HERO = {
-  titre: 'Qui sommes-nous ?', introTitre: 'Qui sommes-nous ?', sectionTitre: 'Présentation YMS',
-  description: `${ORGANISATION_NAME} est une plateforme d'opportunités et de formation dédiée à la jeunesse de Madagascar. Inspirés par la richesse des talents locaux, nous agissons comme un tremplin pour développer vos compétences, vous offrir un accompagnement de qualité et concrétiser vos ambitions professionnelles et entrepreneuriales dès aujourd'hui.`,
-  images: HERO_IMAGES, boutonTexte: 'Explorer les opportunités', boutonLien: '#opportunites',
-  boutonSecondaireTexte: 'Rejoindre la communauté', boutonSecondaireLien: '#inscription',
-  decouvrirTexte: 'Découvrir YMS', decouvrirLien: '#decouvrir',
-};
+function buildMediaUrl(url: string | null | undefined): string {
+  if (!url) return '';
+  if (url.startsWith('http://') || url.startsWith('https://') || url.startsWith('data:')) {
+    return url;
+  }
+  const cleanPath = url.replace(/\\/g, '/');
+  const leadingSlash = cleanPath.startsWith('/') ? '' : '/';
+  return `${API_BASE_URL}${leadingSlash}${cleanPath}`;
+}
 
-function normaliseHero(data: HeroContent): typeof DEFAULT_HERO {
-  const images = Array.isArray(data.images) && data.images.every((image) => typeof image === 'string')
-    ? data.images : HERO_IMAGES;
-  return {
-    titre: data.introTitre || DEFAULT_HERO.titre,
-    introTitre: data.introTitre || DEFAULT_HERO.introTitre,
-    sectionTitre: data.sectionTitre || DEFAULT_HERO.sectionTitre,
-    description: data.description || DEFAULT_HERO.description,
-    images: images.length ? images : HERO_IMAGES,
-    boutonTexte: data.boutonTexte || DEFAULT_HERO.boutonTexte,
-    boutonLien: data.boutonLien || DEFAULT_HERO.boutonLien,
-    boutonSecondaireTexte: data.boutonSecondaireTexte || DEFAULT_HERO.boutonSecondaireTexte,
-    boutonSecondaireLien: data.boutonSecondaireLien || DEFAULT_HERO.boutonSecondaireLien,
-    decouvrirTexte: data.decouvrirTexte || DEFAULT_HERO.decouvrirTexte,
-    decouvrirLien: data.decouvrirLien || DEFAULT_HERO.decouvrirLien,
-  };
+function getYoutubeEmbedUrl(url: string | null | undefined): string | null {
+  if (!url) return null;
+  const match = url.match(/^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|&v=)([^#&?]*).*/);
+  return match && match[2].length === 11
+    ? `https://www.youtube.com/embed/${match[2]}?autoplay=1&mute=1&loop=1&playlist=${match[2]}&controls=0`
+    : url;
 }
 
 export function HomeHero() {
-  const [currentImageIndex, setCurrentImageIndex] = useState(0);
-  const [hero, setHero] = useState<typeof DEFAULT_HERO>(DEFAULT_HERO);
+  const [hero, setHero] = useState<HeroData | null>(null);
+  const [loading, setLoading] = useState<boolean>(true);
 
   useEffect(() => {
     const controller = new AbortController();
-    const apiUrl = import.meta.env.VITE_API_URL ?? 'http://localhost:4000';
-    fetch(`${apiUrl}/api/hero`, { signal: controller.signal })
-      .then((response) => response.ok ? response.json() : Promise.reject(new Error('Hero indisponible')))
-      .then((data: HeroContent) => setHero(normaliseHero(data)))
-      .catch((error: unknown) => {
-        if (!(error instanceof DOMException && error.name === 'AbortError')) console.warn('Hero dynamique indisponible.', error);
-      });
+
+    fetch(`${API_BASE_URL}/api/hero`, { signal: controller.signal })
+      .then((res) => (res.ok ? res.json() : Promise.reject(new Error('Erreur chargement Hero'))))
+      .then((data: HeroData | HeroData[]) => {
+        const item = Array.isArray(data) ? data[0] : data;
+        setHero(item);
+      })
+      .catch((err) => {
+        if (err.name !== 'AbortError') {
+          console.warn('Hero dynamique indisponible:', err);
+        }
+      })
+      .finally(() => setLoading(false));
+
     return () => controller.abort();
   }, []);
 
-  // Rotation automatique toutes les 5 secondes (identique)
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setCurrentImageIndex((prevIndex) => (prevIndex + 1) % hero.images.length);
-    }, 5000);
+  if (loading) {
+    return (
+      <section className="yms-hero-glass d-flex justify-content-center align-items-center" style={{ minHeight: '400px' }}>
+        <div className="spinner-border text-light me-2" role="status" />
+        <span className="text-white">Chargement...</span>
+      </section>
+    );
+  }
 
-    return () => clearInterval(timer);
-  }, [hero.images.length]);
+  if (!hero || hero.actif === false) {
+    return null;
+  }
+
+  const isYoutube = hero.mediaType === 'VIDEO_YOUTUBE';
+  const isVideoUpload = hero.mediaType === 'VIDEO_UPLOAD';
+  const isImage = hero.mediaType === 'IMAGE';
+
+  const youtubeEmbedUrl = isYoutube ? getYoutubeEmbedUrl(hero.mediaUrl) : null;
+  const fullMediaUrl = buildMediaUrl(hero.mediaUrl);
 
   return (
     <section className="yms-hero-glass">
-      {/* 1. ARRIÈRE-PLAN ANIMÉ AVEC IMAGES (Le mécanisme reste identique) */}
+      {/* 1. ARRIÈRE-PLAN MÉDIA */}
       <div className="yms-hero-bg-carousel">
-        {hero.images.map((image, index) => (
-          <div
-            key={index}
-            className={`hero-bg-slide ${index === currentImageIndex ? 'active' : ''}`}
-            style={{ backgroundImage: `url(${image})` }}
-            role="img" 
-            aria-label={`Slide d'arrière-plan ${index + 1}`}
+        {isYoutube && youtubeEmbedUrl && (
+          <iframe
+            src={youtubeEmbedUrl}
+            title="Vidéo YouTube Hero"
+            className="hero-bg-video"
+            allow="autoplay; encrypted-media"
+            style={{ width: '100%', height: '100%', border: 'none', pointerEvents: 'none' }}
           />
-        ))}
-        {/* Voile sombre pour garantir la lisibilité du texte */}
+        )}
+
+        {isVideoUpload && fullMediaUrl && (
+          <video
+            key={fullMediaUrl}
+            src={fullMediaUrl}
+            autoPlay
+            loop
+            muted
+            playsInline
+            className="hero-bg-video"
+            style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+          />
+        )}
+
+        {isImage && fullMediaUrl && (
+          <div
+            className="hero-bg-slide active"
+            style={{ backgroundImage: `url("${fullMediaUrl}")` }}
+            role="img"
+            aria-label="Image d'arrière-plan Hero"
+          />
+        )}
+
         <div className="yms-hero-dark-overlay" />
       </div>
 
-      {/* 2. CONTENU DU HERO - Zone de texte et actions */}
+      {/* 2. CONTENU DU HERO (TITRE + SOUS-TITRE + UNIQUE BOUTON) */}
       <div className="yms-hero-container">
-        
-        {/* Carte principale en Glassmorphism */}
         <div className="yms-glass-card">
           
-          
-
-          {/* ZONE DE TITRE : Présentation et Slogan */}
+          {/* Titre */}
           <div className="yms-hero-header">
-            {/* Titre de section pour la présentation (accessibilité) */}
-            <h1 className="yms-section-title">{hero.sectionTitre}</h1>
-            
-            {/* Sous-titre d'introduction */}
-            <h2 className="yms-card-intro">{hero.titre}</h2>
-
-           
+            <h1 className="yms-hero-title">{hero.titre}</h1>
           </div>
 
-          {/* TEXTE DE DESCRIPTION / PRÉSENTATION DETAILLÉE */}
-          <p className="yms-hero-description">
-            {hero.description.startsWith(ORGANISATION_NAME) ? (
-              <><span className="fw-bold">{ORGANISATION_NAME}</span>{hero.description.slice(ORGANISATION_NAME.length)}</>
-            ) : hero.description}
-          </p>
+          {/* Sous-titre / Description */}
+          {hero.sousTitre?.trim() && (
+            <p className="yms-hero-description">
+              {hero.sousTitre}
+            </p>
+          )}
 
-          {/* ZONE D'ACTIONS : Boutons arrondis */}
-          <div className="yms-hero-actions">
-            <a href={hero.boutonLien} className="btn-rounded-primary">
-              {hero.boutonTexte}
-            </a>
-            <a href={hero.boutonSecondaireLien} className="btn-rounded-secondary">
-              {hero.boutonSecondaireTexte}
-            </a>
-          </div>
+          {/* UN UNIQUE BOUTON D'ACTION */}
+          {hero.boutonTexte?.trim() && hero.boutonLien && (
+            <div className="yms-hero-actions">
+              <a href={hero.boutonLien} className="btn-glass-primary">
+                <span>{hero.boutonTexte}</span>
+                <i className="fas fa-arrow-right btn-icon" aria-hidden="true" />
+              </a>
+            </div>
+          )}
+
         </div>
-
-        {/* Bouton 'Découvrir' flottant (Navigation vers la section suivante) */}
-        <div className="yms-bottom-explore">
-          <a href={hero.decouvrirLien} className="btn-explore-floating">
-            <span>{hero.decouvrirTexte}</span>
-            <span className="arrow" aria-hidden="true">→</span>
-          </a>
-        </div>
-
       </div>
     </section>
   );

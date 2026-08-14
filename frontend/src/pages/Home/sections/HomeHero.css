@@ -20,13 +20,14 @@
   position: relative;
   width: 100%;
   min-height: 100vh;
+  min-height: 100dvh; /* Adaptation mobile (iOS / Android address bar) */
   display: flex;
   align-items: center;
   overflow: hidden;
   background-color: #080604;
   color: #ffffff;
-  padding-top: 130px;
-  padding-bottom: 60px;
+  padding-top: clamp(90px, 12vh, 140px);
+  padding-bottom: clamp(40px, 6vh, 80px);
   box-sizing: border-box;
 }
 
@@ -55,13 +56,12 @@
   transition: opacity 1.2s ease-in-out;
 }
 
-/* Affiche directement le premier slide même si le JS charge en retard */
 .hero-bg-slide:first-child,
 .hero-bg-slide.active {
   opacity: 1;
 }
 
-/* Overlay adouci : sombre à gauche pour la lisibilité, transparent à droite */
+/* Overlay adaptatif */
 .yms-hero-dark-overlay {
   position: absolute;
   top: 0;
@@ -70,9 +70,9 @@
   height: 100%;
   background: linear-gradient(
     90deg, 
-    rgba(8, 6, 4, 0.85) 0%, 
-    rgba(8, 6, 4, 0.5) 50%, 
-    rgba(8, 6, 4, 0.15) 100%
+    rgba(8, 6, 4, 0.88) 0%, 
+    rgba(8, 6, 4, 0.6) 55%, 
+    rgba(8, 6, 4, 0.25) 100%
   );
   z-index: 2;
 }
@@ -90,19 +90,19 @@
   flex-direction: column;
   justify-content: center;
   align-items: flex-start;
-  gap: 1.5rem;
+  gap: clamp(1rem, 2.5vh, 1.8rem);
   box-sizing: border-box;
 }
 
-/* Titre Principal */
+/* Titre Principal fluide */
 .yms-hero-title {
   font-family: 'Playfair Display', Georgia, serif;
-  font-size: 3.8rem;
+  font-size: clamp(2.2rem, 5vw + 1rem, 4rem);
   font-weight: 800;
   line-height: 1.15;
   margin: 0;
   letter-spacing: -0.5px;
-  max-width: 750px;
+  max-width: 780px;
   text-align: left;
   background: linear-gradient(
     120deg, 
@@ -120,12 +120,12 @@
   filter: drop-shadow(0px 4px 18px rgba(0, 0, 0, 0.9));
 }
 
-/* Slogan */
+/* Slogan fluide */
 .yms-hero-motto {
   font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: 0.9rem;
+  font-size: clamp(0.75rem, 1.2vw, 0.95rem);
   text-transform: uppercase;
-  letter-spacing: 5px;
+  letter-spacing: clamp(2px, 0.5vw, 5px);
   color: #c5a059;
   font-weight: 600;
   margin: 0;
@@ -137,27 +137,28 @@
   text-shadow: 0 0 12px rgba(245, 215, 158, 0.6);
 }
 
-/* Description */
+/* Description fluide */
 .yms-hero-description {
   font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: 1.05rem;
-  line-height: 1.8;
+  font-size: clamp(0.9rem, 1.1vw, 1.1rem);
+  line-height: 1.75;
   color: #d1c7b7;
   font-weight: 300;
-  max-width: 620px;
+  max-width: 640px;
   text-align: left;
   margin: 0 0 0.5rem 0;
   text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
 }
 
 /* ============================================================
-   3. BOUTONS MINIMALISTES (Style Contour Doré Épuré)
+   3. BOUTONS & ACTIONS
 ============================================================ */
 .yms-hero-actions {
   display: flex;
   align-items: center;
   gap: 1.2rem;
   flex-wrap: wrap;
+  width: 100%;
 }
 
 .btn-glass-primary,
@@ -174,13 +175,11 @@
   font-weight: 500;
   letter-spacing: 0.5px;
   text-decoration: none;
-  
-  /* Fond transparent, bordure bronze/dorée subtile */
   color: #e5c185;
   background: transparent;
   border: 1px solid #a37f48;
-  
   transition: all 0.3s ease;
+  box-sizing: border-box;
 }
 
 .btn-glass-primary:hover,
@@ -205,7 +204,7 @@
 
 /* Bouton Explore Flottant */
 .yms-bottom-explore {
-  margin-top: 1rem;
+  margin-top: 0.5rem;
 }
 
 .btn-explore-floating {
@@ -216,12 +215,12 @@
   color: #e5c185;
   border: 1px solid rgba(197, 160, 89, 0.35);
   backdrop-filter: blur(16px);
-  padding: 0.95rem 1.9rem;
+  padding: 0.85rem 1.8rem;
   border-radius: 50px;
   font-family: 'Plus Jakarta Sans', sans-serif;
   font-weight: 600;
   font-size: 0.8rem;
-  letter-spacing: 2.5px;
+  letter-spacing: 2px;
   text-transform: uppercase;
   text-decoration: none;
   transition: all 0.4s ease;
@@ -245,35 +244,88 @@
 }
 
 /* ============================================================
-   4. RESPONSIVE DESIGN (Mobile & Tablette)
+   4. MEDIA QUERIES (BREAKPOINTS RESPONSIFS)
 ============================================================ */
-@media (max-width: 900px) {
+
+/* --- TABLETTES ET PETITS LAPTOPS (max-width: 1024px) --- */
+@media (max-width: 1024px) {
+  .yms-hero-dark-overlay {
+    background: linear-gradient(
+      180deg, 
+      rgba(8, 6, 4, 0.85) 0%, 
+      rgba(8, 6, 4, 0.65) 60%, 
+      rgba(8, 6, 4, 0.85) 100%
+    );
+  }
+
+  .hero-bg-slide {
+    background-position: center center;
+  }
+}
+
+/* --- MOBILES LARGES & TABLETTES PORTRAIT (max-width: 768px) --- */
+@media (max-width: 768px) {
   .yms-hero-glass {
-    min-height: 100vh;
-    padding-top: 110px;
+    padding-top: 100px;
     padding-bottom: 40px;
   }
 
   .yms-hero-container {
-    gap: 1.2rem;
+    width: 92%;
+    align-items: center;
+    text-align: center;
   }
 
-  .yms-hero-title {
-    font-size: 2.4rem;
-  }
-
+  .yms-hero-title,
   .yms-hero-description {
-    font-size: 0.95rem;
+    text-align: center;
   }
 
   .yms-hero-actions {
-    width: 100%;
     flex-direction: column;
+    gap: 0.9rem;
   }
 
   .btn-glass-primary, 
   .btn-glass-secondary {
     width: 100%;
+    max-width: 360px;
+    padding: 0.85rem 1.5rem;
+  }
+
+  .yms-bottom-explore {
+    display: flex;
     justify-content: center;
+    width: 100%;
+  }
+
+  .btn-explore-floating {
+    width: 100%;
+    max-width: 360px;
+    justify-content: center;
+    padding: 0.8rem 1.2rem;
+    font-size: 0.75rem;
+  }
+}
+
+/* --- PETITS MOBILES (max-width: 480px) --- */
+@media (max-width: 480px) {
+  .yms-hero-glass {
+    padding-top: 90px;
+    padding-bottom: 30px;
+  }
+
+  .yms-hero-container {
+    gap: 1rem;
+  }
+
+  .yms-hero-motto {
+    letter-spacing: 2px;
+  }
+
+  .btn-glass-primary, 
+  .btn-glass-secondary,
+  .btn-explore-floating {
+    max-width: 100%;
   }
 }

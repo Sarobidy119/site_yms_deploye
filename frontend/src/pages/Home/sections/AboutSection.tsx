@@ -2,9 +2,13 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { fetchAbout } from '@/services/aboutService';
 import type { AboutFormData } from '@/interfaces/about.types';
+
+// Importation du logo par défaut
+import logoYms from '@/assets/logo.png';
+
 import './AboutSection.css';
 
-const DEFAULT_IMAGE = "https://images.unsplash.com/photo-1509631179647-0177331693ae?w=800&q=90&auto=format&fit=crop";
+const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:4000';
 
 export const AboutSection: React.FC = () => {
   const [aboutData, setAboutData] = useState<AboutFormData | null>(null);
@@ -18,15 +22,26 @@ export const AboutSection: React.FC = () => {
   }, []);
 
   const title = aboutData?.titre || "L'Essence de YMS";
-  const imageSrc = aboutData?.image 
-    ? `http://localhost:4000${aboutData.image}` 
-    : DEFAULT_IMAGE;
+
+  // Construction sécurisée de l'URL de l'image
+  const getInitialImageSrc = () => {
+    if (!aboutData?.image) return logoYms;
+
+    // Si l'URL renvoyée par l'API est déjà absolue (http/https)
+    if (aboutData.image.startsWith('http://') || aboutData.image.startsWith('https://')) {
+      return aboutData.image;
+    }
+
+    // Si c'est un chemin relatif (ex: /uploads/image.png)
+    const cleanPath = aboutData.image.startsWith('/') ? aboutData.image : `/${aboutData.image}`;
+    return `${API_BASE_URL}${cleanPath}`;
+  };
 
   if (isLoading) {
     return (
       <section className="yms-about-container">
         <div className="yms-about-max-width">
-          <p style={{ color: '#fff', textAlign: 'center', width: '100%' }}>Chargement...</p>
+          <p style={{ color: '#ffffff', textAlign: 'center', width: '100%' }}>Chargement...</p>
         </div>
       </section>
     );
@@ -36,29 +51,36 @@ export const AboutSection: React.FC = () => {
     <section className="yms-about-container">
       <div className="yms-about-max-width">
         
-        {/* En-tête centré en haut */}
+        {/* En-tête centré */}
         <div className="yms-partners-header">
           <span className="yms-partners-badge">COLLABORATIONS</span>
           <h2 className="yms-partners-title">A Propos</h2>
           <div className="yms-partners-gold-line"></div>
         </div>
 
-        {/* Contenu principal : Image à gauche, Texte à droite */}
+        {/* Contenu principal */}
         <div className="yms-about-wrapper">
           
-          {/* Colonne Gauche : Image avec coins arrondis inversés */}
+          {/* Colonne Gauche : Image avec secours automatique sur le logo */}
           <div className="yms-about-left">
             <div className="yms-image-frame">
               <img 
-                src={imageSrc} 
+                src={getInitialImageSrc()} 
                 alt={title} 
                 className="yms-about-image" 
                 loading="lazy"
+                onError={(e) => {
+                  // Si l'image backend est introuvable (404), charge le logo local
+                  const target = e.target as HTMLImageElement;
+                  if (target.src !== logoYms) {
+                    target.src = logoYms;
+                  }
+                }}
               />
             </div>
           </div>
 
-          {/* Colonne Droite : Titre dynamique, description et bouton */}
+          {/* Colonne Droite : Textes et Bouton */}
           <div className="yms-about-right">
             <h3 className="yms-about-big-title">{title}</h3>
             

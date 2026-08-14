@@ -11,32 +11,48 @@ export interface FormationData {
   date?: string | Date | null;
   duree?: string | null;
   lieu?: string | null;
-  image?: string | null;
   lienInscription?: string | null;
   statut?: string | null;
 }
 
-// Données par défaut épurées
-const DEFAULT_ACTIVITIES: FormationData[] = [
+// Vraies activités & formations de Youth Malagasy Service (YMS)
+const REAL_YMS_ACTIVITIES: FormationData[] = [
   {
     id: 1,
-    titre: "Ateliers & Hackathons",
-    description: "Des sessions intensives de codage, de design et de gestion de projet pour résoudre des défis locaux réels."
+    titre: "Casting & Shooting Modèle Photo",
+    description: "Session de recrutement, tests de photogénie et création de book photo professionnel pour intégrer l'agence YMS.",
+    formateur: "Équipe Photo YMS",
+    duree: "1 Journée",
+    lieu: "Fianarantsoa"
   },
   {
     id: 2,
-    titre: "Programmes de Mentorat",
-    description: "Mise en relation directe entre étudiants, jeunes diplômés et professionnels expérimentés du secteur tech."
+    titre: "Formation Hôte & Hôtesse d'Événement",
+    description: "Apprentissage des techniques d'accueil haut de gamme, du protocole VIP, de la communication et de la posture événementielle.",
+    formateur: "Staff Événementiel YMS",
+    duree: "1 Semaine",
+    lieu: "En présentiel"
   },
   {
     id: 3,
-    titre: "Projets d'Impact Communautaire",
-    description: "Développement d'applications et de solutions numériques à fort impact environnemental et social."
+    titre: "Atelier Runway Walking & Presta Scénique",
+    description: "Entraînement intensif à la marche sur podium, la gestion du stress, le maintien du corps et l'expression scénique pour défilés.",
+    formateur: "Coaches YMS",
+    duree: "2 Semaines",
+    lieu: "Studio YMS"
+  },
+  {
+    id: 4,
+    titre: "Cours de Danse & Expression Corporelle",
+    description: "Perfectionnement du rythme, de la chorégraphie et de la présence sur scène pour la création de spectacles et prestations.",
+    formateur: "Chorégraphe YMS",
+    duree: "Session continue",
+    lieu: "Fianarantsoa"
   }
 ];
 
 export const ActivitiesSection: React.FC = () => {
-  const [activities, setActivities] = useState<FormationData[]>(DEFAULT_ACTIVITIES);
+  const [activities, setActivities] = useState<FormationData[]>(REAL_YMS_ACTIVITIES);
 
   useEffect(() => {
     const fetchActivities = async () => {
@@ -58,50 +74,74 @@ export const ActivitiesSection: React.FC = () => {
           }
         }
       } catch (error) {
-        console.error("Erreur de récupération des activités :", error);
+        console.error("Erreur de récupération des activités YMS :", error);
       }
     };
     fetchActivities();
   }, []);
 
   return (
-    <section className="yms-act-v3">
-      <div className="yms-act-v3-container">
-         {/* En-tête de section */}
+    <section className="yms-act-text">
+      <div className="yms-act-text-container">
+        
+        {/* En-tête centré */}
         <div className="yms-partners-header">
-          <span className="yms-partners-badge">Nos Initiatives</span>
+          <span className="yms-partners-badge">NOS PROGRAMMES</span>
           <h2 className="yms-partners-title">Activités & Formations</h2>
           <div className="yms-partners-gold-line"></div>
         </div>
-        
 
-        <div className="yms-act-v3-grid">
+        {/* Grille de cartes épurées */}
+        <div className="yms-act-text-grid">
           {activities.map((item) => (
-            <article key={item.id} className="yms-act-v3-card">
-              <div className="yms-act-v3-asterisk">*</div>
-              <div className="yms-act-v3-content">
-                <h3 className="yms-act-v3-card-title">{item.titre}</h3>
-                <p className="yms-act-v3-card-desc">{item.description}</p>
-                
-                {item.formateur && (
-                  <div className="yms-act-v3-meta">
-                    <span><strong>Formateur :</strong> {item.formateur}</span>
-                  </div>
+            <article key={item.id} className="yms-act-text-card">
+              
+              <div className="yms-act-text-header">
+                <span className="yms-act-text-accent">/ YMS PROGRAM</span>
+                {item.duree && (
+                  <span className="yms-act-text-badge">{item.duree}</span>
                 )}
-
-                <div className="yms-act-v3-action">
-                  {item.lienInscription ? (
-                    <a href={item.lienInscription} target="_blank" rel="noopener noreferrer" className="yms-act-v3-btn primary">
-                      S'inscrire ➔
-                    </a>
-                  ) : (
-                    <button className="yms-act-v3-btn secondary">En savoir plus ➔</button>
-                  )}
-                </div>
               </div>
+
+              <h3 className="yms-act-text-title">{item.titre}</h3>
+              <p className="yms-act-text-desc">{item.description}</p>
+              
+              {/* Informations complémentaires */}
+              <div className="yms-act-text-meta">
+                {item.formateur && (
+                  <span>
+                    <i className="fas fa-user-tie yms-gold-icon" aria-hidden="true" /> {item.formateur}
+                  </span>
+                )}
+                {item.lieu && (
+                  <span>
+                    <i className="fas fa-map-marker-alt yms-gold-icon" aria-hidden="true" /> {item.lieu}
+                  </span>
+                )}
+              </div>
+
+              {/* Bouton d'action */}
+              <div className="yms-act-text-action">
+                {item.lienInscription ? (
+                  <a 
+                    href={item.lienInscription} 
+                    target="_blank" 
+                    rel="noopener noreferrer" 
+                    className="yms-act-text-btn"
+                  >
+                    S'inscrire ➔
+                  </a>
+                ) : (
+                  <a href="#contact" className="yms-act-text-btn-outline">
+                    En savoir plus ➔
+                  </a>
+                )}
+              </div>
+
             </article>
           ))}
         </div>
+
       </div>
     </section>
   );
