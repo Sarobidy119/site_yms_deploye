@@ -23,8 +23,12 @@ export function App() {
           />
         </div>
       )}
-      <ScrollProgress />
-      <Navbar />
+      {!isIntroVisible && (
+        <>
+          <ScrollProgress />
+          <Navbar />
+        </>
+      )}
       <AppRoutes />
       <Footer />
     </div>
