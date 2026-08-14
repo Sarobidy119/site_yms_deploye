@@ -1,3 +1,45 @@
+/* --- ANIMATION D'ENTRÉE --- */
+@keyframes navbar-entrance {
+  0% {
+    transform: translateY(-160%) scale(0.86);
+    opacity: 0;
+  }
+  65% {
+    transform: translateY(18px) scale(1.025);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes navbar-logo-pop {
+  0% {
+    transform: scale(0.3) rotate(-15deg);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(1.1) rotate(5deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+@keyframes navbar-link-fade {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 /* --- REGLES DE BASE D'EN-TÊTE --- */
 .yms-navbar {
   position: fixed;
@@ -9,6 +51,7 @@
   background: transparent;
   transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
   font-family: 'Playfair Display', Georgia, serif;
+  animation: navbar-entrance 1.25s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 /* Effet au défilement (Glassmorphism Sombre) */
@@ -22,14 +65,16 @@
 }
 
 .yms-navbar__inner {
-  max-width: 1200px;
+  width: 100%;
+  max-width: 1500px;
   margin: 0 auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 24px;
 }
 
-/* --- LOGO & MARQUE (ROND ET HAUTEMENT VISIBLE) --- */
+/* --- LOGO & MARQUE --- */
 .yms-navbar__brand {
   display: flex;
   align-items: center;
@@ -38,18 +83,18 @@
   color: #e5c185;
 }
 
-/* Image du logo directement forcée en cercle parfait */
 .yms-navbar__logo {
-  width: 60px;                  
-  height: 60px;                
-  border-radius: 50%;           
-  object-fit: cover;            
-  background-color: #ffffff;    
-  border: 2px solid #c5a059;    
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  object-fit: cover;
+  background-color: #ffffff;
+  border: 2px solid #c5a059;
   box-shadow: 0 0 12px rgba(197, 160, 89, 0.35);
-  padding: 2px;                 
-  flex-shrink: 0;              
+  padding: 2px;
+  flex-shrink: 0;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
+  animation: navbar-logo-pop 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both;
 }
 
 .yms-navbar__brand:hover .yms-navbar__logo {
@@ -60,6 +105,7 @@
 .yms-navbar__brand-text {
   display: flex;
   flex-direction: column;
+  animation: navbar-link-fade 0.7s ease 0.3s both;
 }
 
 .yms-navbar__brand-text span {
@@ -83,14 +129,30 @@
 .yms-navbar__links ul {
   display: flex;
   align-items: center;
-  gap: 32px;
+  flex-wrap: nowrap;
+  gap: clamp(18px, 1.55vw, 32px);
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
+.yms-navbar__links ul li {
+  flex: 0 0 auto;
+  animation: navbar-link-fade 0.6s ease both;
+}
+
+.yms-navbar__links ul li:nth-child(1) { animation-delay: 0.35s; }
+.yms-navbar__links ul li:nth-child(2) { animation-delay: 0.4s; }
+.yms-navbar__links ul li:nth-child(3) { animation-delay: 0.45s; }
+.yms-navbar__links ul li:nth-child(4) { animation-delay: 0.5s; }
+.yms-navbar__links ul li:nth-child(5) { animation-delay: 0.55s; }
+.yms-navbar__links ul li:nth-child(6) { animation-delay: 0.6s; }
+
 .yms-navbar__link {
   position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
   font-family: system-ui, -apple-system, sans-serif;
   font-size: 0.9rem;
   font-weight: 400;
@@ -98,14 +160,26 @@
   text-decoration: none;
   letter-spacing: 0.5px;
   padding: 6px 0;
+  white-space: nowrap;
   transition: color 0.3s ease;
+}
+
+.yms-navbar__link-icon {
+  flex: 0 0 auto;
+  color: #d8ad5a;
+  opacity: 0.85;
+  transition: opacity 0.3s ease, transform 0.3s ease;
 }
 
 .yms-navbar__link:hover {
   color: #e5c185;
 }
 
-/* Indicateur d'onglet actif (Soulignement doré) */
+.yms-navbar__link:hover .yms-navbar__link-icon {
+  opacity: 1;
+  transform: translateY(-2px);
+}
+
 .yms-navbar__link--active {
   color: #ffffff;
   font-weight: 500;
@@ -128,10 +202,13 @@
   display: flex;
   align-items: center;
   gap: 16px;
+  animation: navbar-link-fade 0.7s ease 0.6s both;
 }
 
 .yms-navbar__cta {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   padding: 8px 24px;
   border: 1px solid rgba(197, 160, 89, 0.6);
   border-radius: 30px;
@@ -153,69 +230,198 @@
 /* --- BOUTON HAMBURGER (MOBILE) --- */
 .yms-navbar__toggle {
   display: none;
-  flex-direction: column;
-  justify-content: space-between;
-  width: 26px;
-  height: 18px;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
   background: transparent;
   border: none;
   cursor: pointer;
   padding: 0;
   z-index: 1001;
+  color: #e5c185;
+  border: 1px solid rgba(197, 160, 89, 0.42);
+  border-radius: 12px;
+  background: rgba(13, 11, 8, 0.58);
+  transition: transform 0.3s ease;
 }
 
-.yms-navbar__toggle span {
-  width: 100%;
-  height: 2px;
-  background-color: #e5c185;
-  border-radius: 2px;
-  transition: all 0.3s ease;
+.yms-navbar__toggle:active {
+  transform: scale(0.9);
+}
+
+.yms-navbar__toggle:hover {
+  color: #fff4d9;
+  border-color: #e5c185;
+  background: rgba(197, 160, 89, 0.18);
+  box-shadow: 0 0 16px rgba(197, 160, 89, 0.22);
+}
+
+/* --- OVERLAY MOBILE --- */
+.yms-navbar__overlay {
+  position: fixed;
+  top: 58px;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: 999;
+  animation: navbar-link-fade 0.3s ease both;
 }
 
 /* --- RESPONSIVE MOBILE & TABLETTE --- */
-@media (max-width: 900px) {
+@media (max-width: 1100px) {
+  .yms-navbar {
+    padding: 7px 4%;
+    background: rgba(13, 11, 8, 0.78);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .yms-navbar__inner {
+    gap: 12px;
+  }
+
+  .yms-navbar__logo {
+    width: 44px;
+    height: 44px;
+  }
+
+  .yms-navbar__brand {
+    gap: 9px;
+  }
+
+  .yms-navbar__brand-text span {
+    font-size: 1.1rem;
+  }
+
+  .yms-navbar__brand-text small {
+    font-size: 0.56rem;
+  }
+
   .yms-navbar__toggle {
     display: flex;
+    width: 38px;
+    height: 38px;
   }
 
   .yms-navbar__links {
     position: fixed;
-    top: 0;
-    right: -100%;
-    width: 80%;
-    max-width: 300px;
-    height: 100vh;
-    background: #0d0b08;
-    border-left: 1px solid rgba(197, 160, 89, 0.2);
-    padding: 100px 30px 40px;
-    transition: right 0.4s ease;
-    box-shadow: -10px 0 30px rgba(0, 0, 0, 0.8);
+    top: 58px;
+    left: 0;
+    width: 100%;
+    max-height: calc(100dvh - 58px);
+    padding: 18px 4% 24px;
+    background: rgba(13, 11, 8, 0.98);
+    border-top: 1px solid rgba(197, 160, 89, 0.25);
+    border-bottom: 1px solid rgba(197, 160, 89, 0.2);
+    box-shadow: 0 20px 38px rgba(0, 0, 0, 0.7);
+    transform: translateY(-125%) scaleY(0.7);
+    transform-origin: top;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+      transform 0.72s cubic-bezier(0.16, 1, 0.3, 1),
+      opacity 0.35s ease,
+      visibility 0s linear 0.72s;
+    z-index: 1000;
+    overflow-y: auto;
   }
 
   .yms-navbar__links--open {
-    right: 0;
+    transform: translateY(0) scaleY(1);
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition-delay: 0s;
   }
 
   .yms-navbar__links ul {
     flex-direction: column;
     align-items: flex-start;
-    gap: 24px;
+    gap: 6px;
   }
 
   .yms-navbar__link {
-    font-size: 1.1rem;
+    width: 100%;
+    min-height: 52px;
+    gap: 13px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    font-size: 1.05rem;
+    transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
   }
 
-  /* Transformation en Croix du menu mobile */
-  .yms-navbar__toggle--active span:nth-child(1) {
-    transform: translateY(8px) rotate(45deg);
+  .yms-navbar__link--active::after {
+    display: block;
+    width: 100%;
   }
 
-  .yms-navbar__toggle--active span:nth-child(2) {
+  .yms-navbar__actions {
+    gap: 10px;
+  }
+
+  .yms-navbar__cta {
+    min-height: 38px;
+    padding: 7px 13px;
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .yms-navbar {
+    padding: 6px 4%;
+  }
+
+  .yms-navbar__links--open li {
+    animation: navbar-menu-item-in 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .yms-navbar__links--open li:nth-child(1) { animation-delay: 0.12s; }
+  .yms-navbar__links--open li:nth-child(2) { animation-delay: 0.18s; }
+  .yms-navbar__links--open li:nth-child(3) { animation-delay: 0.24s; }
+  .yms-navbar__links--open li:nth-child(4) { animation-delay: 0.30s; }
+  .yms-navbar__links--open li:nth-child(5) { animation-delay: 0.36s; }
+  .yms-navbar__links--open li:nth-child(6) { animation-delay: 0.42s; }
+  .yms-navbar__links--open li:nth-child(7) { animation-delay: 0.48s; }
+  .yms-navbar__links--open li:nth-child(8) { animation-delay: 0.54s; }
+
+  .yms-navbar__logo {
+    width: 40px;
+    height: 40px;
+  }
+
+  .yms-navbar__brand-text span {
+    font-size: 1.05rem;
+  }
+
+  .yms-navbar__cta {
+    width: 38px;
+    height: 38px;
+    justify-content: center;
+    padding: 0;
+    border-radius: 12px;
+  }
+
+  .yms-navbar__cta span,
+  .yms-navbar__brand-text small {
+    display: none;
+  }
+
+  .yms-navbar__actions {
+    gap: 8px;
+  }
+
+}
+
+@keyframes navbar-menu-item-in {
+  from {
     opacity: 0;
+    transform: translateY(-22px) scale(0.96);
   }
-
-  .yms-navbar__toggle--active span:nth-child(3) {
-    transform: translateY(-8px) rotate(-45deg);
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
   }
 }
