@@ -70,11 +70,6 @@ export type Event = Prisma.EventModel
  */
 export type Partner = Prisma.PartnerModel
 /**
- * Model BecomePartner
- * 
- */
-export type BecomePartner = Prisma.BecomePartnerModel
-/**
  * Model Media
  * 
  */

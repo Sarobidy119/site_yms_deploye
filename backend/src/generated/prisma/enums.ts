@@ -15,7 +15,8 @@ export const OpportunityType = {
   VOLONTARIAT: 'VOLONTARIAT',
   CONCOURS: 'CONCOURS',
   BOURSE: 'BOURSE',
-  PROGRAMME: 'PROGRAMME'
+  PROGRAMME: 'PROGRAMME',
+  PARTENARIAT: 'PARTENARIAT'
 } as const
 
 export type OpportunityType = (typeof OpportunityType)[keyof typeof OpportunityType]
@@ -31,7 +32,6 @@ export type ContentStatus = (typeof ContentStatus)[keyof typeof ContentStatus]
 
 
 export const EventStatus = {
-  DRAFT: 'DRAFT',
   UPCOMING: 'UPCOMING',
   ONGOING: 'ONGOING',
   COMPLETED: 'COMPLETED',
@@ -56,15 +56,6 @@ export const MediaType = {
 } as const
 
 export type MediaType = (typeof MediaType)[keyof typeof MediaType]
-
-
-export const PartnerCategory = {
-  ENTREPRISE: 'ENTREPRISE',
-  INSTITUTIONNEL: 'INSTITUTIONNEL',
-  EDUCATIF: 'EDUCATIF'
-} as const
-
-export type PartnerCategory = (typeof PartnerCategory)[keyof typeof PartnerCategory]
 
 
 export const HeroMediaType = {

@@ -403,7 +403,6 @@ export const ModelName = {
   Formation: 'Formation',
   Event: 'Event',
   Partner: 'Partner',
-  BecomePartner: 'BecomePartner',
   Media: 'Media',
   Hero: 'Hero',
   About: 'About'
@@ -422,7 +421,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "service" | "admin" | "opportunity" | "formation" | "event" | "partner" | "becomePartner" | "media" | "hero" | "about"
+    modelProps: "service" | "admin" | "opportunity" | "formation" | "event" | "partner" | "media" | "hero" | "about"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -870,80 +869,6 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
-    BecomePartner: {
-      payload: Prisma.$BecomePartnerPayload<ExtArgs>
-      fields: Prisma.BecomePartnerFieldRefs
-      operations: {
-        findUnique: {
-          args: Prisma.BecomePartnerFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$BecomePartnerPayload> | null
-        }
-        findUniqueOrThrow: {
-          args: Prisma.BecomePartnerFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$BecomePartnerPayload>
-        }
-        findFirst: {
-          args: Prisma.BecomePartnerFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$BecomePartnerPayload> | null
-        }
-        findFirstOrThrow: {
-          args: Prisma.BecomePartnerFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$BecomePartnerPayload>
-        }
-        findMany: {
-          args: Prisma.BecomePartnerFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$BecomePartnerPayload>[]
-        }
-        create: {
-          args: Prisma.BecomePartnerCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$BecomePartnerPayload>
-        }
-        createMany: {
-          args: Prisma.BecomePartnerCreateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        createManyAndReturn: {
-          args: Prisma.BecomePartnerCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$BecomePartnerPayload>[]
-        }
-        delete: {
-          args: Prisma.BecomePartnerDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$BecomePartnerPayload>
-        }
-        update: {
-          args: Prisma.BecomePartnerUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$BecomePartnerPayload>
-        }
-        deleteMany: {
-          args: Prisma.BecomePartnerDeleteManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateMany: {
-          args: Prisma.BecomePartnerUpdateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateManyAndReturn: {
-          args: Prisma.BecomePartnerUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$BecomePartnerPayload>[]
-        }
-        upsert: {
-          args: Prisma.BecomePartnerUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$BecomePartnerPayload>
-        }
-        aggregate: {
-          args: Prisma.BecomePartnerAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateBecomePartner>
-        }
-        groupBy: {
-          args: Prisma.BecomePartnerGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.BecomePartnerGroupByOutputType>[]
-        }
-        count: {
-          args: Prisma.BecomePartnerCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.BecomePartnerCountAggregateOutputType> | number
-        }
-      }
-    }
     Media: {
       payload: Prisma.$MediaPayload<ExtArgs>
       fields: Prisma.MediaFieldRefs
@@ -1281,13 +1206,8 @@ export const EventScalarFieldEnum = {
   date: 'date',
   heure: 'heure',
   lieu: 'lieu',
-  organisateur: 'organisateur',
-  categorie: 'categorie',
-  nombrePlaces: 'nombrePlaces',
-  lienInscription: 'lienInscription',
   image: 'image',
   statut: 'statut',
-  publie: 'publie',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -1298,7 +1218,6 @@ export type EventScalarFieldEnum = (typeof EventScalarFieldEnum)[keyof typeof Ev
 export const PartnerScalarFieldEnum = {
   id: 'id',
   nom: 'nom',
-  categorie: 'categorie',
   description: 'description',
   logo: 'logo',
   siteWeb: 'siteWeb',
@@ -1309,19 +1228,6 @@ export const PartnerScalarFieldEnum = {
 } as const
 
 export type PartnerScalarFieldEnum = (typeof PartnerScalarFieldEnum)[keyof typeof PartnerScalarFieldEnum]
-
-
-export const BecomePartnerScalarFieldEnum = {
-  id: 'id',
-  titre: 'titre',
-  description: 'description',
-  boutonTexte: 'boutonTexte',
-  boutonLien: 'boutonLien',
-  actif: 'actif',
-  updatedAt: 'updatedAt'
-} as const
-
-export type BecomePartnerScalarFieldEnum = (typeof BecomePartnerScalarFieldEnum)[keyof typeof BecomePartnerScalarFieldEnum]
 
 
 export const MediaScalarFieldEnum = {
@@ -1341,18 +1247,10 @@ export const HeroScalarFieldEnum = {
   id: 'id',
   titre: 'titre',
   sousTitre: 'sousTitre',
-  introTitre: 'introTitre',
-  sectionTitre: 'sectionTitre',
-  description: 'description',
-  images: 'images',
   mediaType: 'mediaType',
   mediaUrl: 'mediaUrl',
   boutonTexte: 'boutonTexte',
   boutonLien: 'boutonLien',
-  boutonSecondaireTexte: 'boutonSecondaireTexte',
-  boutonSecondaireLien: 'boutonSecondaireLien',
-  decouvrirTexte: 'decouvrirTexte',
-  decouvrirLien: 'decouvrirLien',
   actif: 'actif',
   updatedAt: 'updatedAt'
 } as const
@@ -1382,14 +1280,6 @@ export const SortOrder = {
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
 
 
-export const NullableJsonNullValueInput = {
-  DbNull: DbNull,
-  JsonNull: JsonNull
-} as const
-
-export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
-
-
 export const QueryMode = {
   default: 'default',
   insensitive: 'insensitive'
@@ -1404,15 +1294,6 @@ export const NullsOrder = {
 } as const
 
 export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
-
-
-export const JsonNullValueFilter = {
-  DbNull: DbNull,
-  JsonNull: JsonNull,
-  AnyNull: AnyNull
-} as const
-
-export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
 
 
 
@@ -1527,20 +1408,6 @@ export type ListEnumEventStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$
 
 
 /**
- * Reference to a field of type 'PartnerCategory'
- */
-export type EnumPartnerCategoryFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PartnerCategory'>
-    
-
-
-/**
- * Reference to a field of type 'PartnerCategory[]'
- */
-export type ListEnumPartnerCategoryFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PartnerCategory[]'>
-    
-
-
-/**
  * Reference to a field of type 'MediaType'
  */
 export type EnumMediaTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MediaType'>
@@ -1551,20 +1418,6 @@ export type EnumMediaTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$Prisma
  * Reference to a field of type 'MediaType[]'
  */
 export type ListEnumMediaTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MediaType[]'>
-    
-
-
-/**
- * Reference to a field of type 'Json'
- */
-export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
-    
-
-
-/**
- * Reference to a field of type 'QueryMode'
- */
-export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
     
 
 
@@ -1752,7 +1605,6 @@ export type GlobalOmitConfig = {
   formation?: Prisma.FormationOmit
   event?: Prisma.EventOmit
   partner?: Prisma.PartnerOmit
-  becomePartner?: Prisma.BecomePartnerOmit
   media?: Prisma.MediaOmit
   hero?: Prisma.HeroOmit
   about?: Prisma.AboutOmit
