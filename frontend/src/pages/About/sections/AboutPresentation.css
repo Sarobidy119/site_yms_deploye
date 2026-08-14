@@ -1,0 +1,153 @@
+/* ==========================================================================
+   YOUTH MALAGASY SERVICE - ABOUT PRESENTATION (ÉPURÉ)
+   ========================================================================== */
+
+.yms-about-presentation {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  /* Espacement réduit en haut pour coller proprement sous la Navbar */
+  padding: 2.5rem 1.5rem 4rem 1.5rem; 
+  position: relative;
+  z-index: 10;
+}
+
+/* Grille principale */
+.yms-about-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3.5rem;
+  align-items: center;
+}
+
+@media (min-width: 1024px) {
+  .yms-about-grid {
+    grid-template-columns: 1.1fr 0.9fr;
+  }
+}
+
+/* --- COLONNE GAUCHE --- */
+.yms-about-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.yms-about-title {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin: 0 0 0.5rem 0;
+}
+
+@media (min-width: 640px) {
+  .yms-about-title {
+    font-size: 3.25rem;
+  }
+}
+
+.text-gold {
+  color: var(--accent-gold, #c5983a);
+}
+
+.text-white {
+  color: #ffffff;
+}
+
+/* Devise / Motto */
+.yms-about-motto {
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--text-muted, #a39990);
+  margin-bottom: 1.25rem;
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.yms-about-lead {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: #f9f3e6;
+  margin-bottom: 0.85rem;
+}
+
+.yms-about-description {
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--text-muted, #a39990);
+  margin-bottom: 1.5rem;
+}
+
+/* --- COLONNE DROITE : IMAGE --- */
+.yms-about-visual-wrapper {
+  position: relative;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.visual-frame {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  height: 380px;
+  border-radius: var(--radius-lg, 20px);
+  overflow: hidden;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+  border: 1px solid rgba(197, 152, 58, 0.25);
+}
+
+.visual-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.visual-frame:hover .visual-img {
+  transform: scale(1.04);
+}
+
+.visual-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    180deg,
+    rgba(22, 10, 3, 0.05) 0%,
+    rgba(22, 10, 3, 0.4) 100%
+  );
+  pointer-events: none;
+}
+
+.gold-accent-border {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-lg, 20px);
+  border: 1px solid var(--accent-gold, #c5983a);
+  opacity: 0.3;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.visual-frame:hover .gold-accent-border {
+  opacity: 0.8;
+  box-shadow: 0 0 15px rgba(197, 152, 58, 0.25);
+}
+
+@media (max-width: 640px) {
+  .yms-about-presentation {
+    padding-top: 1.5rem;
+  }
+
+  .visual-frame {
+    height: 280px;
+  }
+}
