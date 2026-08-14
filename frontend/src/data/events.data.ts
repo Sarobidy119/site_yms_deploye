@@ -1,4 +1,4 @@
-import type { EventItem } from "@/interfaces/event.types";
+import type { PublicEventItem } from "@/interfaces/event.types";
 
 /**
  * Contenu de démonstration pour la page Événement.
@@ -8,7 +8,7 @@ import type { EventItem } from "@/interfaces/event.types";
  * (voir `src/services/event.service.ts` à créer). La page ne consomme
  * que `getEvents()` pour que ce remplacement reste isolé ici.
  */
-export const EVENTS: EventItem[] = [
+export const EVENTS: PublicEventItem[] = [
   {
     id: "evt-01",
     nom: "Forum des Métiers & de l'Emploi",
@@ -121,6 +121,6 @@ export const EVENTS: EventItem[] = [
 ];
 
 /** Point d'accès unique aux événements — futur remplacement par un fetch API. */
-export function getEvents(): EventItem[] {
+export function getEvents(): PublicEventItem[] {
   return EVENTS.filter((event) => event.publie);
 }
