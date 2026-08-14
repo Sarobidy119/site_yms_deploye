@@ -1,72 +1,107 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import './ActivitiesSection.css';
 
-const activitiesData = [
+const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:4000';
+
+export interface FormationData {
+  id: number;
+  titre: string;
+  description: string;
+  formateur?: string | null;
+  date?: string | Date | null;
+  duree?: string | null;
+  lieu?: string | null;
+  image?: string | null;
+  lienInscription?: string | null;
+  statut?: string | null;
+}
+
+// Données par défaut épurées
+const DEFAULT_ACTIVITIES: FormationData[] = [
   {
     id: 1,
-    title: "Ateliers & Hackathons",
-    category: "FORMATION PRATIQUE",
-    description: "Des sessions intensives de codage, de design et de gestion de projet pour résoudre des défis locaux réels.",
-    image: "https://images.unsplash.com/photo-1531482615713-2afd69097998?w=800&q=80&auto=format&fit=crop",
-    date: "Reconnexion mensuelle"
+    titre: "Ateliers & Hackathons",
+    description: "Des sessions intensives de codage, de design et de gestion de projet pour résoudre des défis locaux réels."
   },
   {
     id: 2,
-    title: "Programmes de Mentorat",
-    category: "ACCOMPAGNEMENT",
-    description: "Mise en relation directe entre étudiants, jeunes diplômés et professionnels expérimentés du secteur tech.",
-    image: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&q=80&auto=format&fit=crop",
-    date: "Suivi continu"
+    titre: "Programmes de Mentorat",
+    description: "Mise en relation directe entre étudiants, jeunes diplômés et professionnels expérimentés du secteur tech."
   },
   {
     id: 3,
-    title: "Projets d'Impact Communautaire",
-    category: "INNOVATION SOCIALE",
-    description: "Développement d'applications et de solutions numériques à fort impact environnemental et social.",
-    image: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=800&q=80&auto=format&fit=crop",
-    date: "Projets annuels"
+    titre: "Projets d'Impact Communautaire",
+    description: "Développement d'applications et de solutions numériques à fort impact environnemental et social."
   }
 ];
 
 export const ActivitiesSection: React.FC = () => {
-  return (
-    <section className="yms-activities">
-      <div className="yms-activities-container">
-        
-        {/* En-tête */}
-        <div className="yms-activities-header">
-          <span className="yms-activities-subtitle">SUR LE TERRAIN</span>
-          <h2 className="yms-activities-title">NOS ACTIVITÉS</h2>
-          <div className="yms-activities-divider"></div>
-        </div>
+  const [activities, setActivities] = useState<FormationData[]>(DEFAULT_ACTIVITIES);
 
-        {/* Grille des Cartes d'Activités */}
-        <div className="yms-activities-grid">
-          {activitiesData.map((activity) => (
-            <article key={activity.id} className="yms-activity-card">
-              <div className="yms-activity-image-wrapper">
-                <img 
-                  src={activity.image} 
-                  alt={activity.title} 
-                  className="yms-activity-image" 
-                  loading="lazy"
-                />
-                <span className="yms-activity-badge">{activity.category}</span>
-              </div>
-              
-              <div className="yms-activity-content">
-                <span className="yms-activity-date">{activity.date}</span>
-                <h3 className="yms-activity-card-title">{activity.title}</h3>
-                <p className="yms-activity-description">{activity.description}</p>
+  useEffect(() => {
+    const fetchActivities = async () => {
+      try {
+        const token = localStorage.getItem('token') || sessionStorage.getItem('token');
+        const headers: HeadersInit = { 'Content-Type': 'application/json' };
+        if (token) headers['Authorization'] = `Bearer ${token}`;
+
+        const response = await fetch(`${API_BASE_URL}/api/admin/formations`, {
+          method: 'GET',
+          headers,
+        });
+
+        if (response.ok) {
+          const data: FormationData[] = await response.json();
+          if (Array.isArray(data) && data.length > 0) {
+            const activeFormations = data.filter((f) => !f.statut || f.statut === 'ACTIF' || f.statut === 'PUBLIE');
+            if (activeFormations.length > 0) setActivities(activeFormations);
+          }
+        }
+      } catch (error) {
+        console.error("Erreur de récupération des activités :", error);
+      }
+    };
+    fetchActivities();
+  }, []);
+
+  return (
+    <section className="yms-act-v3">
+      <div className="yms-act-v3-container">
+         {/* En-tête de section */}
+        <div className="yms-partners-header">
+          <span className="yms-partners-badge">Nos Initiatives</span>
+          <h2 className="yms-partners-title">Activités & Formations</h2>
+          <div className="yms-partners-gold-line"></div>
+        </div>
+        
+
+        <div className="yms-act-v3-grid">
+          {activities.map((item) => (
+            <article key={item.id} className="yms-act-v3-card">
+              <div className="yms-act-v3-asterisk">*</div>
+              <div className="yms-act-v3-content">
+                <h3 className="yms-act-v3-card-title">{item.titre}</h3>
+                <p className="yms-act-v3-card-desc">{item.description}</p>
                 
-                <div className="yms-activity-footer">
-                  <span className="yms-activity-link">En savoir plus &rarr;</span>
+                {item.formateur && (
+                  <div className="yms-act-v3-meta">
+                    <span><strong>Formateur :</strong> {item.formateur}</span>
+                  </div>
+                )}
+
+                <div className="yms-act-v3-action">
+                  {item.lienInscription ? (
+                    <a href={item.lienInscription} target="_blank" rel="noopener noreferrer" className="yms-act-v3-btn primary">
+                      S'inscrire ➔
+                    </a>
+                  ) : (
+                    <button className="yms-act-v3-btn secondary">En savoir plus ➔</button>
+                  )}
                 </div>
               </div>
             </article>
           ))}
         </div>
-
       </div>
     </section>
   );

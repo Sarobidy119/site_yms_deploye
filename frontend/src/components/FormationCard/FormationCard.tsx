@@ -11,7 +11,7 @@ export function FormationCard({ formation, onOpenDetail }: FormationCardProps) {
   return (
     <article className="formation-card">
       <div className="formation-card__media">
-        <img src={formation.image} alt={formation.titre} loading="lazy" />
+        <img src={formation.image ?? ""} alt={formation.titre} loading="lazy" />
         {formation.niveau && <span className="formation-card__niveau">{formation.niveau}</span>}
       </div>
 

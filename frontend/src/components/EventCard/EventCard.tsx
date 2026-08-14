@@ -15,7 +15,7 @@ export function EventCard({ event, isPast, onOpenDetail }: EventCardProps) {
   return (
     <article className={`event-card ${isPast ? "event-card--past" : ""}`}>
       <div className="event-card__media">
-        <img src={event.image} alt={event.nom} loading="lazy" />
+        <img src={event.image ?? ""} alt={event.nom ?? event.titre ?? ""} loading="lazy" />
         <div className="event-card__date-badge">
           <span className="event-card__date-day">{badge.day}</span>
           <span className="event-card__date-month">{badge.month}</span>

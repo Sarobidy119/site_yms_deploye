@@ -1,177 +1,142 @@
-/* --- IMPORTS & POLICES --- */
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap');
-
-/* --- CONTENEUR PRINCIPAL --- */
-.yms-activities {
-  width: 100%;
-  background-color: #141211; /* Fond sombre aux reflets dorés/terre */
-  color: #e8e3dd;
-  padding: 110px 0;
-  box-sizing: border-box;
+/* ============================================================
+   THÈME NOIR, OR & BLANC - ÉPURÉ
+============================================================ */
+.yms-act-v3 {
+  background: #000000;
+  padding: 6rem 1.5rem;
+  color: #ffffff;
   font-family: 'Plus Jakarta Sans', sans-serif;
 }
 
-.yms-activities-container {
-  width: 90%;
-  max-width: 1350px;
+.yms-act-v3-container {
+  max-width: 1000px;
   margin: 0 auto;
 }
 
-/* En-tête */
-.yms-activities-header {
+.yms-act-v3-header {
   text-align: center;
-  margin-bottom: 75px;
+  margin-bottom: 5rem;
 }
 
-.yms-activities-subtitle {
+.yms-partners-badge {
+  display: inline-block;
+  font-family: 'Plus Jakarta Sans', sans-serif;
   font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 3px;
-  color: #d9a374;
-  text-transform: uppercase;
-  display: block;
-  margin-bottom: 10px;
-}
-
-.yms-activities-title {
-  font-family: 'Playfair Display', serif;
-  font-size: 2.8rem;
-  font-weight: 400;
+  font-weight: 700;
   letter-spacing: 4px;
-  color: #f2ede4;
+  color: #c5a059;
   text-transform: uppercase;
-  margin: 0 0 18px 0;
+  background: rgba(197, 160, 89, 0.08);
+  border: 1px solid rgba(197, 160, 89, 0.25);
+  padding: 0.35rem 1rem;
+  border-radius: 50px;
+  margin-bottom: 1rem;
 }
 
-.yms-activities-divider {
-  width: 45px;
-  height: 1px;
-  background-color: #d9a374;
+.yms-partners-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 2.5rem;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: #ffffff;
+  margin: 0 0 1rem 0;
+}
+
+.yms-partners-gold-line {
+  width: 50px;
+  height: 2px;
+  background: #c5a059;
   margin: 0 auto;
+  border-radius: 2px;
+  box-shadow: 0 0 10px rgba(197, 160, 89, 0.5);
 }
 
-/* Grille des Activités */
-.yms-activities-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 35px;
-}
-
-/* Style de Carte */
-.yms-activity-card {
-  background-color: #1e1b18;
-  border: 1px solid rgba(217, 163, 116, 0.15);
-  border-radius: 6px;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  transition: transform 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
-  cursor: pointer;
-}
-
-.yms-activity-card:hover {
-  transform: translateY(-8px);
-  border-color: rgba(217, 163, 116, 0.4);
-  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
-}
-
-/* Image et Badge */
-.yms-activity-image-wrapper {
-  position: relative;
-  width: 100%;
-  height: 240px;
-  overflow: hidden;
-}
-
-.yms-activity-image {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  filter: sepia(15%) contrast(105%);
-  transition: transform 0.6s ease;
-}
-
-.yms-activity-card:hover .yms-activity-image {
-  transform: scale(1.08);
-}
-
-.yms-activity-badge {
-  position: absolute;
-  top: 15px;
-  left: 15px;
-  background-color: rgba(20, 18, 17, 0.85);
-  backdrop-filter: blur(4px);
-  color: #d9a374;
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 1.5px;
-  padding: 6px 12px;
-  border-radius: 20px;
-  border: 1px solid rgba(217, 163, 116, 0.3);
+.yms-act-v3-tag {
+  color: #c5a059;
+  font-size: 0.75rem;
+  font-weight: 800;
   text-transform: uppercase;
+  letter-spacing: 4px;
 }
 
-/* Contenu */
-.yms-activity-content {
-  padding: 28px 24px;
-  display: flex;
-  flex-direction: column;
-  flex-grow: 1;
+.yms-act-v3-title {
+  font-size: 3rem;
+  font-weight: 700;
+  margin-top: 1rem;
 }
 
-.yms-activity-date {
-  font-size: 0.8rem;
-  color: #8c827a;
-  margin-bottom: 10px;
-  display: block;
+.yms-act-v3-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
 }
 
-.yms-activity-card-title {
-  font-family: 'Playfair Display', serif;
-  font-size: 1.4rem;
-  font-weight: 500;
-  color: #f2ede4;
-  margin: 0 0 14px 0;
-  line-height: 1.35;
+/* Carte Épurée */
+.yms-act-v3-card {
+  background: #0a0a0a;
+  border: 1px solid #222;
+  padding: 3rem;
+  transition: all 0.4s ease;
 }
 
-.yms-activity-description {
-  font-size: 0.92rem;
-  line-height: 1.65;
-  color: #b3ad9f;
-  margin: 0 0 25px 0;
-  flex-grow: 1;
+.yms-act-v3-card:hover {
+  border-color: #c5a059;
+  transform: translateY(-10px);
 }
 
-.yms-activity-footer {
-  border-top: 1px solid rgba(232, 227, 221, 0.08);
-  padding-top: 15px;
+.yms-act-v3-asterisk {
+  font-size: 2.5rem;
+  color: #c5a059;
+  margin-bottom: 1.5rem;
 }
 
-.yms-activity-link {
+.yms-act-v3-card-title {
+  font-size: 1.6rem;
+  margin-bottom: 1.5rem;
+  color: #ffffff;
+}
+
+.yms-act-v3-card-desc {
+  color: #888;
+  line-height: 1.8;
+  margin-bottom: 2rem;
+}
+
+.yms-act-v3-meta {
+  color: #c5a059;
   font-size: 0.85rem;
-  font-weight: 500;
-  color: #d9a374;
-  transition: letter-spacing 0.3s ease;
+  margin-bottom: 2rem;
+  border-top: 1px solid #1a1a1a;
+  padding-top: 1.5rem;
 }
 
-.yms-activity-card:hover .yms-activity-link {
-  letter-spacing: 1px;
+/* Boutons */
+.yms-act-v3-btn {
+  display: inline-block;
+  padding: 1rem 2rem;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+  border: 1px solid #c5a059;
+  transition: all 0.3s;
 }
 
-/* --- RESPONSIVE --- */
-@media (max-width: 1024px) {
-  .yms-activities-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
+.yms-act-v3-btn.primary {
+  background: #c5a059;
+  color: #000;
 }
 
-@media (max-width: 650px) {
-  .yms-activities-grid {
-    grid-template-columns: 1fr;
-  }
-  
-  .yms-activities-title {
-    font-size: 2.2rem;
-  }
+.yms-act-v3-btn.primary:hover {
+  background: #fff;
+}
+
+.yms-act-v3-btn.secondary {
+  background: transparent;
+  color: #ffffff;
+}
+
+.yms-act-v3-btn.secondary:hover {
+  background: #c5a059;
+  color: #000;
 }

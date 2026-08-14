@@ -26,7 +26,7 @@ export function Formation() {
   const [activeFormation, setActiveFormation] = useState<Formation | null>(null);
 
   const categories = useMemo(() => {
-    const unique = Array.from(new Set(formations.map((formation) => formation.categorie)));
+    const unique = Array.from(new Set(formations.map((formation) => formation.categorie ?? ""))).filter(Boolean);
     return unique.sort((a, b) => a.localeCompare(b));
   }, [formations]);
 
@@ -125,7 +125,7 @@ export function Formation() {
         {activeFormation && (
           <div className="formation-modal">
             <img
-              src={activeFormation.image}
+              src={activeFormation.image ?? ""}
               alt={activeFormation.titre}
               className="formation-modal__image"
             />

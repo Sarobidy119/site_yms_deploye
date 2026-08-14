@@ -1,0 +1,232 @@
+/* Import des polices */
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --bg-dark: #09090b;
+  --card-bg: #121215;
+  --card-border: rgba(212, 175, 55, 0.25);
+  --gold-primary: #d4af37;
+  --gold-light: #f3e5ab;
+  --gold-gradient: linear-gradient(135deg, #f3e5ab 0%, #d4af37 50%, #aa7c11 100%);
+  --text-white: #ffffff;
+  --text-muted: #a1a1aa;
+  --font-title: 'Cinzel', serif;
+  --font-body: 'Plus Jakarta Sans', sans-serif;
+}
+
+body {
+  background-color: var(--bg-dark);
+  color: var(--text-white);
+  font-family: var(--font-body);
+  margin: 0;
+}
+
+/* --- Cadre Global Responsive --- */
+.admin-dashboard {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: clamp(0.75rem, 2vw, 1.5rem) clamp(1rem, 2.5vw, 2rem) clamp(1.5rem, 3vw, 2.5rem); 
+  background-color: var(--bg-dark);
+  box-sizing: border-box;
+}
+
+/* --- Titres Stylés Dorés --- */
+.admin-dashboard h1,
+.admin-dashboard h2 {
+  font-family: var(--font-title);
+  background: var(--gold-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-top: 0;
+  border-bottom: 1px solid var(--card-border);
+}
+
+.admin-dashboard h1 {
+  font-size: clamp(1.5rem, 4vw, 2.25rem);
+  font-weight: 800;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.85rem;
+}
+
+.admin-dashboard h2 {
+  font-size: clamp(1.15rem, 3vw, 1.4rem);
+  font-weight: 700;
+  margin: 2.5rem 0 1.25rem;
+  padding-bottom: 0.65rem;
+}
+
+/* --- Grille de Cartes Responsive --- */
+.admin-dashboard__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.25rem;
+}
+
+/* Carte individuelle avec effet de lumière dorée */
+.admin-dashboard__card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  padding: 1.5rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.admin-dashboard__card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(212, 175, 55, 0.5);
+  box-shadow: 0 12px 25px rgba(212, 175, 55, 0.15);
+}
+
+.admin-dashboard__card-value {
+  font-size: clamp(2rem, 5vw, 2.5rem);
+  font-weight: 700;
+  color: var(--text-white);
+  line-height: 1;
+}
+
+.admin-dashboard__card-label {
+  font-size: 0.85rem;
+  color: var(--gold-light);
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  text-transform: capitalize;
+}
+
+/* --- Liste des Activités / Dernières Modifications --- */
+.admin-dashboard__recent {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+}
+
+.admin-dashboard__recent li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  font-size: 0.95rem;
+  gap: 1rem;
+  transition: background 0.2s ease;
+}
+
+.admin-dashboard__recent li:hover {
+  background: rgba(212, 175, 55, 0.04);
+}
+
+.admin-dashboard__recent li:last-child {
+  border-bottom: none;
+}
+
+/* Badge Doré Luxueux */
+.admin-dashboard__recent-type {
+  background: var(--gold-gradient);
+  color: #000000;
+  font-weight: 700;
+  font-size: 0.7rem;
+  letter-spacing: 0.5px;
+  padding: 0.3rem 0.8rem;
+  border-radius: 20px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  display: inline-block;
+}
+
+.admin-dashboard__recent-title {
+  flex: 1;
+  margin: 0;
+  color: var(--text-white);
+  font-weight: 400;
+  word-break: break-word;
+}
+
+.admin-dashboard__recent-date {
+  color: var(--text-muted);
+  font-size: 0.825rem;
+  white-space: nowrap;
+}
+
+/* --- États de chargement et d'erreur --- */
+.admin-dashboard__loading,
+.admin-dashboard__empty {
+  color: var(--text-muted);
+  font-size: 1rem;
+  padding: 1.5rem 0;
+  text-align: center;
+}
+
+.admin-dashboard__error {
+  color: #fca5a5;
+  background: rgba(239, 68, 68, 0.15);
+  padding: 1rem;
+  border-radius: 10px;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  font-size: 0.9rem;
+}
+
+/* ==========================================================================
+   BREAKPOINTS RESPONSIVE
+   ========================================================================== */
+
+/* --- Tablettes (<= 768px) --- */
+@media (max-width: 768px) {
+  .admin-dashboard__grid {
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 1rem;
+  }
+
+  .admin-dashboard__card {
+    padding: 1.25rem 1rem;
+  }
+}
+
+/* --- Mobiles (<= 576px) --- */
+@media (max-width: 576px) {
+  .admin-dashboard {
+    padding: 0.75rem 0.75rem 1.5rem 0.75rem;
+  }
+
+  .admin-dashboard__grid {
+    grid-template-columns: repeat(2, 1fr); /* 2 cartes par ligne sur mobile */
+    gap: 0.75rem;
+  }
+
+  /* Disposition verticale des éléments récents */
+  .admin-dashboard__recent li {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+    padding: 0.85rem 1rem;
+  }
+
+  .admin-dashboard__recent-title {
+    font-size: 0.9rem;
+  }
+
+  .admin-dashboard__recent-date {
+    font-size: 0.775rem;
+    align-self: flex-end;
+  }
+}
+
+/* --- Petits Mobiles (<= 380px) --- */
+@media (max-width: 380px) {
+  .admin-dashboard__grid {
+    grid-template-columns: 1fr; /* 1 carte par ligne sur très petit écran */
+  }
+}

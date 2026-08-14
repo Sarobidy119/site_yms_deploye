@@ -1,23 +1,40 @@
-/* --- SECTION SERVICES (Style Clair & Doré) --- */
+/* --- IMPORTS & POLICES --- */
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap');
+
+/* --- SECTION SERVICES (Style Dark Luxury & Doré) --- */
 .yms-services {
   width: 100%;
-  background-color: #fcfaf7; /* Fond crème très doux */
-  color: #2b2623;
+  background-color: #0d0b08; /* Fond noir profond d'ambiance */
+  color: #f2ede4;
   padding: 120px 0;
   box-sizing: border-box;
   position: relative;
   overflow: hidden;
+  border-top: 1px solid rgba(197, 160, 89, 0.15);
 }
 
-/* Effet d'arrière-plan avec dégradé subtil et lueur dorée */
+/* Halos dorés d'ambiance en arrière-plan */
 .yms-services::before {
   content: '';
   position: absolute;
-  top: -100px;
-  right: -100px;
-  width: 400px;
-  height: 400px;
-  background: radial-gradient(circle, rgba(217, 163, 116, 0.12) 0%, transparent 70%);
+  top: -150px;
+  right: -150px;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(197, 160, 89, 0.08) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+
+.yms-services::after {
+  content: '';
+  position: absolute;
+  bottom: -150px;
+  left: -150px;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(197, 160, 89, 0.05) 0%, transparent 70%);
   border-radius: 50%;
   pointer-events: none;
 }
@@ -26,28 +43,71 @@
   width: 90%;
   max-width: 1200px;
   margin: 0 auto;
+  position: relative;
+  z-index: 2;
 }
 
-/* Header */
+
+
+/* Header de Section */
+.yms-partners-badge {
+  display: inline-block;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 4px;
+  color: #c5a059;
+  text-transform: uppercase;
+  background: rgba(197, 160, 89, 0.08);
+  border: 1px solid rgba(197, 160, 89, 0.25);
+  padding: 0.35rem 1rem;
+  border-radius: 50px;
+  margin-bottom: 1rem;
+}
+
+.yms-partners-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 2.5rem;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: #ffffff;
+  margin: 0 0 1rem 0;
+}
+
+.yms-partners-gold-line {
+  width: 50px;
+  height: 2px;
+  background: #c5a059;
+  margin: 0 auto;
+  border-radius: 2px;
+  box-shadow: 0 0 10px rgba(197, 160, 89, 0.5);
+}
+
 .yms-services-header {
   text-align: center;
   margin-bottom: 80px;
 }
 
+/* Titre Principal avec effet Texte Doré Métallisé */
 .yms-services-title {
-  font-family: 'Playfair Display', serif;
+  font-family: 'Cinzel', 'Playfair Display', serif;
   font-size: 2.8rem;
-  font-weight: 400;
+  font-weight: 600;
   letter-spacing: 6px;
-  color: #3a322c;
   text-transform: uppercase;
-  margin: 0 0 15px 0;
+  margin: 0 0 18px 0;
+
+  /* Dégradé Doré Lumineux */
+  background: linear-gradient(135deg, #fff3d1 0%, #e5c185 40%, #c5a059 70%, #8a6d3b 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0px 2px 10px rgba(0, 0, 0, 0.6));
 }
 
 .yms-services-divider {
-  width: 40px;
-  height: 1px;
-  background-color: #d9a374; /* Ligne fine dorée */
+  width: 60px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #c5a059, transparent);
   margin: 0 auto;
 }
 
@@ -55,65 +115,102 @@
 .yms-services-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 50px;
+  gap: 40px;
   text-align: center;
 }
 
+/* Carte Service avec Effet Verre Sombre */
 .yms-service-card {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 20px 15px;
-  transition: transform 0.4s ease;
+  padding: 40px 25px;
+  background: rgba(22, 18, 14, 0.6);
+  border: 1px solid rgba(197, 160, 89, 0.2);
+  border-radius: 8px;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
 }
 
 .yms-service-card:hover {
-  transform: translateY(-6px);
+  transform: translateY(-8px);
+  border-color: #e5c185;
+  background: rgba(30, 24, 18, 0.85);
+  box-shadow: 0 15px 35px rgba(197, 160, 89, 0.2);
 }
 
-/* Icônes minimalistes dorées */
+/* Conteneur d'icône avec Halo Doré au survol */
 .yms-service-icon-wrapper {
   margin-bottom: 25px;
-  color: #c8935d; /* Teinte dorée élégante */
+  color: #e5c185;
   display: flex;
   justify-content: center;
   align-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: rgba(197, 160, 89, 0.08);
+  border: 1px solid rgba(197, 160, 89, 0.3);
+  transition: all 0.4s ease;
+}
+
+.yms-service-card:hover .yms-service-icon-wrapper {
+  background: #c5a059;
+  color: #0d0b08; /* Icône devient sombre sur fond or au survol */
+  box-shadow: 0 0 20px rgba(197, 160, 89, 0.6);
+  transform: scale(1.05);
 }
 
 .yms-service-icon {
-  width: 32px;
-  height: 32px;
-  stroke-width: 1.2px; /* Lignes très fines comme sur l'image */
+  width: 30px;
+  height: 30px;
+  stroke-width: 1.5px;
+  transition: stroke 0.3s ease;
 }
 
-/* Titre de la carte */
+/* Titre de la carte en lettres dorées */
 .yms-service-card-title {
   font-family: 'Playfair Display', serif;
-  font-size: 1.35rem;
-  font-weight: 500;
-  color: #2b2623;
-  margin-bottom: 18px;
-  letter-spacing: 0.5px;
+  font-size: 1.4rem;
+  font-weight: 600;
+  margin-bottom: 16px;
+  letter-spacing: 1px;
+  
+  /* Gradation sur le titre du service */
+  background: linear-gradient(135deg, #fceabb 0%, #e5c185 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  transition: all 0.3s ease;
 }
 
-/* Description */
+.yms-service-card:hover .yms-service-card-title {
+  filter: drop-shadow(0 0 6px rgba(229, 193, 133, 0.5));
+}
+
+/* Description lisible et élégante */
 .yms-service-card-description {
   font-family: 'Plus Jakarta Sans', sans-serif;
   font-size: 0.92rem;
   line-height: 1.8;
-  color: #736b63; /* Gris chaud/marron doux */
+  color: #a39a90; /* Gris ambré très lisible */
   margin: 0;
-  max-width: 300px;
+  max-width: 320px;
+  font-weight: 300;
 }
 
 /* --- RESPONSIVE --- */
 @media (max-width: 992px) {
   .yms-services-grid {
     grid-template-columns: 1fr;
-    gap: 60px;
+    gap: 30px;
   }
 
   .yms-services {
     padding: 80px 0;
+  }
+
+  .yms-services-title {
+    font-size: 2.2rem;
   }
 }
