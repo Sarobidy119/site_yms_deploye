@@ -1,153 +1,214 @@
-/* ==========================================================================
-   YOUTH MALAGASY SERVICE - ABOUT PRESENTATION (ÉPURÉ)
-   ========================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap');
 
-.yms-about-presentation {
-  width: 100%;
-  max-width: 1280px;
-  margin: 0 auto;
-  /* Espacement réduit en haut pour coller proprement sous la Navbar */
-  padding: 2.5rem 1.5rem 4rem 1.5rem; 
+/* Conteneur principal */
+.yms-about-hero-container {
   position: relative;
-  z-index: 10;
+  width: 100%;
+  min-height: 90vh;
+  border-radius: 28px;
+  overflow: hidden;
+  background-color: #0b0907;
+  border: 1px solid rgba(223, 178, 63, 0.22);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.85);
+  
+  /* 🚨 DÉCALAGE POUR NE PAS CHEVAUCHER LA NAVBAR FIXE */
+  padding: 130px 70px 60px 70px; 
+  
+  box-sizing: border-box;
+  margin: 10px 0 50px 0;
+  display: flex;
+  align-items: center;
+  font-family: 'Plus Jakarta Sans', sans-serif;
 }
 
-/* Grille principale */
-.yms-about-grid {
+/* 1. FOND FLOU : Image de l'admin */
+.yms-about-bg-image {
+  position: absolute;
+  inset: -10%;
+  width: 120%;
+  height: 120%;
+  background-size: cover;
+  background-position: center;
+  filter: blur(30px) brightness(0.4) contrast(1.1);
+  opacity: 0.8;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* 2. Masque sombre & doré */
+.yms-about-bg-overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 80% 50%, rgba(223, 178, 63, 0.12) 0%, transparent 60%),
+              linear-gradient(to right, rgba(11, 9, 7, 0.92) 25%, rgba(11, 9, 7, 0.45) 100%);
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Cercles lumineux dorés */
+.yms-gold-circle-glow {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(223, 178, 63, 0.18);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.circle-top-left {
+  width: 320px;
+  height: 320px;
+  top: -80px;
+  left: -80px;
+  box-shadow: 0 0 50px rgba(223, 178, 63, 0.06);
+}
+
+.circle-bottom-left {
+  width: 200px;
+  height: 200px;
+  bottom: -60px;
+  left: 40px;
+}
+
+/* Structure interne (Grille 2 colonnes) */
+.yms-about-hero-content {
+  position: relative;
+  z-index: 3;
+  width: 100%;
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 3.5rem;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 50px;
   align-items: center;
 }
 
-@media (min-width: 1024px) {
-  .yms-about-grid {
-    grid-template-columns: 1.1fr 0.9fr;
-  }
-}
-
-/* --- COLONNE GAUCHE --- */
-.yms-about-content {
+/* Colonne Texte */
+.yms-about-text-col {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
 }
 
-.yms-about-title {
-  font-size: 2.5rem;
-  font-weight: 800;
-  color: #ffffff;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-  margin: 0 0 0.5rem 0;
+.yms-badge-gold {
+  display: inline-block;
+  padding: 6px 16px;
+  border-radius: 20px;
+  background: rgba(223, 178, 63, 0.12);
+  border: 1px solid rgba(223, 178, 63, 0.35);
+  color: #dfb23f;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 22px;
 }
 
-@media (min-width: 640px) {
-  .yms-about-title {
-    font-size: 3.25rem;
-  }
+/* Titre élégant avec la police Syne / Plus Jakarta Sans */
+.yms-about-title {
+  font-family: 'Syne', 'Plus Jakarta Sans', sans-serif;
+  font-size: 3.2rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0 0 16px 0;
+  line-height: 1.15;
+  letter-spacing: -1px;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.7);
+}
+
+.yms-motto-bar {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #b0a8a0;
+  margin-bottom: 28px;
+  letter-spacing: 0.5px;
 }
 
 .text-gold {
-  color: var(--accent-gold, #c5983a);
-}
-
-.text-white {
-  color: #ffffff;
-}
-
-/* Devise / Motto */
-.yms-about-motto {
-  font-size: 0.85rem;
+  color: #dfb23f;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 2px;
-  color: var(--text-muted, #a39990);
-  margin-bottom: 1.25rem;
-  display: flex;
-  gap: 0.5rem;
-  align-items: center;
-}
-
-.yms-about-lead {
-  font-size: 1.05rem;
-  line-height: 1.6;
-  color: #f9f3e6;
-  margin-bottom: 0.85rem;
 }
 
 .yms-about-description {
-  font-size: 0.95rem;
-  line-height: 1.65;
-  color: var(--text-muted, #a39990);
-  margin-bottom: 1.5rem;
+  color: #e3ded8;
+  font-size: 1.05rem;
+  line-height: 1.85;
+  font-weight: 400;
+  white-space: pre-line;
+  margin-bottom: 36px;
+  max-width: 600px;
 }
 
-/* --- COLONNE DROITE : IMAGE --- */
-.yms-about-visual-wrapper {
-  position: relative;
-  width: 100%;
+/* Bouton */
+.yms-btn-gold-outline {
+  display: inline-block;
+  padding: 14px 36px;
+  border-radius: 30px;
+  border: 1px solid rgba(223, 178, 63, 0.7);
+  color: #dfb23f;
+  text-decoration: none;
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  transition: all 0.3s ease;
+  background: rgba(223, 178, 63, 0.06);
+  backdrop-filter: blur(5px);
+}
+
+.yms-btn-gold-outline:hover {
+  background: #dfb23f;
+  color: #0b0907;
+  box-shadow: 0 0 25px rgba(223, 178, 63, 0.5);
+  transform: translateY(-2px);
+}
+
+/* Photo Droite (Style Capsule Luxe) */
+.yms-about-image-col {
   display: flex;
   justify-content: center;
+  align-items: center;
 }
 
-.visual-frame {
-  position: relative;
+.yms-hero-card-frame {
   width: 100%;
-  max-width: 480px;
-  height: 380px;
-  border-radius: var(--radius-lg, 20px);
-  overflow: hidden;
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
-  border: 1px solid rgba(197, 152, 58, 0.25);
+  max-width: 380px;
+  height: 460px;
+  border-radius: 48px 16px 48px 48px;
+  padding: 10px;
+  background: linear-gradient(145deg, rgba(223, 178, 63, 0.4), rgba(255, 255, 255, 0.03));
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.8), 0 0 35px rgba(223, 178, 63, 0.18);
+  backdrop-filter: blur(12px);
 }
 
-.visual-img {
+.yms-hero-card-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 40px 10px 40px 40px;
+  overflow: hidden;
+  background-color: #1a1612;
+}
+
+.yms-hero-featured-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  display: block;
   transition: transform 0.5s ease;
 }
 
-.visual-frame:hover .visual-img {
+.yms-hero-card-frame:hover .yms-hero-featured-img {
   transform: scale(1.04);
 }
 
-.visual-overlay {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(
-    180deg,
-    rgba(22, 10, 3, 0.05) 0%,
-    rgba(22, 10, 3, 0.4) 100%
-  );
-  pointer-events: none;
-}
-
-.gold-accent-border {
-  position: absolute;
-  inset: 0;
-  border-radius: var(--radius-lg, 20px);
-  border: 1px solid var(--accent-gold, #c5983a);
-  opacity: 0.3;
-  pointer-events: none;
-  transition: opacity 0.3s ease;
-}
-
-.visual-frame:hover .gold-accent-border {
-  opacity: 0.8;
-  box-shadow: 0 0 15px rgba(197, 152, 58, 0.25);
-}
-
-@media (max-width: 640px) {
-  .yms-about-presentation {
-    padding-top: 1.5rem;
+/* Responsivité Mobile */
+@media (max-width: 1024px) {
+  .yms-about-hero-container {
+    padding: 110px 24px 40px 24px;
   }
 
-  .visual-frame {
-    height: 280px;
+  .yms-about-hero-content {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .yms-about-title {
+    font-size: 2.3rem;
   }
 }

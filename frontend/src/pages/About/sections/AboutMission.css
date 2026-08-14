@@ -1,0 +1,197 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+/* Section globale : suppression complète des paddings et margins externes */
+.yms-mission-section {
+  width: 100%;
+  padding: 0;          /* ❌ Pas d'espace au-dessus ni en dessous */
+  margin: 0;           /* ❌ Pas de marge externe */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #0b0907;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  box-sizing: border-box;
+}
+
+/* 📏 Cadre principal collé à la section précédente */
+.yms-mission-container {
+  position: relative;
+  width: 100%;
+  min-height: 85vh;
+  background: #14110e;
+  
+  /* Bordures : On retire la bordure du haut (border-top: none) pour un raccord invisible */
+  border-left: 1px solid rgba(223, 178, 63, 0.22);
+  border-right: 1px solid rgba(223, 178, 63, 0.22);
+  border-bottom: 1px solid rgba(223, 178, 63, 0.22);
+  border-top: none; 
+  
+  /* Arrondis : On met 0 en haut (gauche et droite) */
+  border-radius: 0 0 28px 28px; 
+  
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.85);
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: 50px;
+  padding: 60px 80px 60px 0;
+  align-items: center;
+  box-sizing: border-box;
+  overflow: hidden;
+  margin: 0;
+}
+
+/* BLOC GAUCHE */
+.yms-mission-image-wrapper {
+  position: relative;
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.yms-mission-logo-card {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  height: 85%;
+  min-height: 420px;
+  background: linear-gradient(145deg, rgba(223, 178, 63, 0.12) 0%, rgba(20, 17, 14, 0.95) 100%);
+  border: 1px solid rgba(223, 178, 63, 0.3);
+  border-radius: 0 28px 28px 0;
+  backdrop-filter: blur(15px);
+  box-shadow: 15px 20px 40px rgba(0, 0, 0, 0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+  box-sizing: border-box;
+}
+
+.yms-logo-glow {
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  background: rgba(223, 178, 63, 0.18);
+  filter: blur(60px);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.yms-mission-logo {
+  width: 85%;
+  height: auto;
+  max-height: 340px;
+  object-fit: contain;
+  position: relative;
+  z-index: 2;
+  filter: drop-shadow(0 10px 15px rgba(0, 0, 0, 0.6));
+}
+
+/* BLOC DROIT */
+.yms-mission-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.yms-badge-gold {
+  display: inline-block;
+  padding: 6px 18px;
+  border-radius: 20px;
+  background: rgba(223, 178, 63, 0.12);
+  border: 1px solid rgba(223, 178, 63, 0.35);
+  color: #dfb23f;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+.yms-mission-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 3.4rem;
+  font-weight: 600;
+  color: #ffffff;
+  margin: 0 0 20px 0;
+  line-height: 1.15;
+}
+
+.text-gold {
+  color: #dfb23f;
+}
+
+.yms-mission-description {
+  color: #c2bcb5;
+  font-size: 1.1rem;
+  line-height: 1.8;
+  margin-bottom: 32px;
+  max-width: 650px;
+}
+
+/* Points clés */
+.yms-mission-features {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px 30px;
+  margin-bottom: 36px;
+  width: 100%;
+}
+
+.yms-feature-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #e3ded8;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.gold-bullet {
+  color: #dfb23f;
+  font-size: 1.4rem;
+  line-height: 1;
+}
+
+/* Bouton */
+.yms-btn-gold {
+  display: inline-block;
+  padding: 14px 36px;
+  border-radius: 30px;
+  border: 1px solid rgba(223, 178, 63, 0.8);
+  color: #dfb23f;
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 600;
+  background: rgba(223, 178, 63, 0.08);
+  transition: all 0.3s ease;
+}
+
+.yms-btn-gold:hover {
+  background: #dfb23f;
+  color: #0b0907;
+  box-shadow: 0 0 25px rgba(223, 178, 63, 0.45);
+  transform: translateY(-2px);
+}
+
+@media (max-width: 1024px) {
+  .yms-mission-container {
+    grid-template-columns: 1fr;
+    padding: 40px 24px;
+    min-height: auto;
+  }
+
+  .yms-mission-logo-card {
+    max-width: 100%;
+    border-radius: 20px;
+    height: 300px;
+    min-height: auto;
+  }
+
+  .yms-mission-title {
+    font-size: 2.4rem;
+  }
+
+  .yms-mission-features {
+    grid-template-columns: 1fr;
+  }
+}

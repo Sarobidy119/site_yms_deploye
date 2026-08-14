@@ -1,0 +1,152 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+/* Section globale collée à la précédente */
+.yms-values-section {
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #0b0907;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  box-sizing: border-box;
+}
+
+/* 📏 Cadre principal */
+.yms-values-container {
+  position: relative;
+  width: 100%;
+  background: #14110e;
+  
+  /* Raccord continu avec la section précédente */
+  border-left: 1px solid rgba(223, 178, 63, 0.22);
+  border-right: 1px solid rgba(223, 178, 63, 0.22);
+  border-bottom: 1px solid rgba(223, 178, 63, 0.22);
+  border-top: none; 
+  
+  border-radius: 0 0 28px 28px;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.85);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 60px 60px 60px;
+  box-sizing: border-box;
+  overflow: hidden;
+  margin: 0;
+}
+
+/* Barre haute très discrète (pas de grand titre) */
+.yms-values-top-bar {
+  margin-bottom: 35px;
+}
+
+.yms-badge-gold {
+  display: inline-block;
+  padding: 6px 18px;
+  border-radius: 20px;
+  background: rgba(223, 178, 63, 0.1);
+  border: 1px solid rgba(223, 178, 63, 0.3);
+  color: #dfb23f;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* GRILLE 4 COLONNES OU 2x2 */
+.yms-values-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  width: 100%;
+}
+
+/* CARTE INDIVIDUELLE */
+.yms-value-card {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.02) 0%, rgba(223, 178, 63, 0.03) 100%);
+  border: 1px solid rgba(223, 178, 63, 0.2);
+  border-radius: 18px;
+  padding: 28px 24px;
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.yms-value-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(223, 178, 63, 0.6);
+  background: linear-gradient(145deg, rgba(223, 178, 63, 0.06) 0%, rgba(20, 17, 14, 0.95) 100%);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.5), 0 0 15px rgba(223, 178, 63, 0.15);
+}
+
+.yms-value-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.yms-value-number {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #dfb23f;
+  background: rgba(223, 178, 63, 0.12);
+  padding: 2px 8px;
+  border-radius: 6px;
+  border: 1px solid rgba(223, 178, 63, 0.25);
+}
+
+.yms-value-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: #ffffff;
+  margin: 0;
+}
+
+.yms-value-desc {
+  color: #c2bcb5;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* CARTE EN CAS DE TEXTE PERSONNALISÉ (BACKEND) */
+.yms-values-custom-card {
+  width: 100%;
+  max-width: 900px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(223, 178, 63, 0.25);
+  border-radius: 18px;
+  padding: 30px;
+  text-align: center;
+}
+
+.yms-values-custom-text {
+  color: #e3ded8;
+  font-size: 1.05rem;
+  line-height: 1.8;
+  white-space: pre-line;
+  margin: 0;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1100px) {
+  .yms-values-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+}
+
+@media (max-width: 650px) {
+  .yms-values-container {
+    padding: 30px 20px;
+  }
+  .yms-values-grid {
+    grid-template-columns: 1fr;
+  }
+}

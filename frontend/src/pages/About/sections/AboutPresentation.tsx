@@ -1,49 +1,63 @@
 import React from 'react';
 import './AboutPresentation.css';
 
-export const AboutPresentation: React.FC = () => {
-  return (
-    <section className="yms-about-presentation">
-      <div className="yms-about-grid">
-        
-        {/* Colonne Gauche : Texte & Titre */}
-        <div className="yms-about-content">
-          <h2 className="yms-about-title">
-            Qui sommes-<span className="text-gold">nous ?</span>
-          </h2>
+interface Props {
+  titre: string;
+  description: string;
+  image?: string | null;
+}
 
-          <div className="yms-about-motto">
+export const AboutPresentation: React.FC<Props> = ({ titre, description, image }) => {
+  // Prise en charge de l'image de l'admin avec fallback
+  const imageUrl = image 
+    ? (image.startsWith('http') ? image : `http://localhost:4000${image}`) 
+    : '/default-about.jpg';
+
+  return (
+    <section className="yms-about-hero-container">
+      {/* 1. FOND : Image de l'admin floutée */}
+      <div 
+        className="yms-about-bg-image" 
+        style={{ backgroundImage: `url(${imageUrl})` }} 
+      />
+
+      {/* 2. EFFETS DÉCORATIFS : Cercles dorés & Masque sombre */}
+      <div className="yms-about-bg-overlay" />
+      <div className="yms-gold-circle-glow circle-top-left" />
+      <div className="yms-gold-circle-glow circle-bottom-left" />
+
+      {/* 3. CONTENU EN AVANT-PLAN */}
+      <div className="yms-about-hero-content">
+        
+        {/* CÔTÉ GAUCHE : Textes */}
+        <div className="yms-about-text-col">
+          <h1 className="yms-about-title">{titre}</h1>
+
+          <div className="yms-motto-bar">
             <span>Accompagner</span> • <span>Former</span> • <span className="text-gold">Propulser</span>
           </div>
 
-          <p className="yms-about-lead">
-            <strong className="text-white">Youth Malagasy Service (YMS)</strong> est une plateforme d'opportunités et de formation dédiée à la jeunesse de Madagascar.
-          </p>
-
           <p className="yms-about-description">
-            Inspirés par la richesse des talents locaux, nous agissons comme un tremplin pour développer vos compétences, vous offrir un accompagnement de qualité et concrétiser vos ambitions professionnelles et entrepreneuriales.
+            {description}
           </p>
 
           <div className="yms-about-actions">
-            <a href="#services" className="btn-primary">
-              Découvrir nos services
-            </a>
-            <a href="#contact" className="btn-secondary">
-              Nous contacter
+            <a href="#contact" className="yms-btn-gold-outline">
+              Rejoignez-nous
             </a>
           </div>
         </div>
 
-        {/* Colonne Droite : Image Propre & Épurée */}
-        <div className="yms-about-visual-wrapper">
-          <div className="visual-frame">
-            <img 
-              src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1000&q=80" 
-              alt="Jeunesse YMS" 
-              className="visual-img"
-            />
-            <div className="visual-overlay"></div>
-            <div className="gold-accent-border"></div>
+        {/* CÔTÉ DROIT : Photo de l'admin mise en valeur (Capsule Glass) */}
+        <div className="yms-about-image-col">
+          <div className="yms-hero-card-frame">
+            <div className="yms-hero-card-inner">
+              <img 
+                src={imageUrl} 
+                alt={titre} 
+                className="yms-hero-featured-img"
+              />
+            </div>
           </div>
         </div>
 
