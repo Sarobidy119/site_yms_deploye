@@ -1,32 +1,58 @@
-/**
- * Contrat de données pour une formation.
- * Reprend exactement les champs listés dans le cahier des charges
- * (section « 5. Gestion Formations ») afin que la page publique et
- * le futur formulaire d'administration partagent la même forme.
- */
+/** Modèle utilisé par le catalogue public des formations. */
 export type NiveauFormation = "Débutant" | "Intermédiaire" | "Avancé" | "Tous niveaux";
 
-export interface Formation {
+export interface CatalogueFormation {
   id: string;
   titre: string;
   description: string;
   image: string;
   categorie: string;
-  /**
-   * Points forts / contenu du programme, affichés en liste à puces.
-   * C'est la forme sous laquelle les formations actuelles ont été
-   * fournies (ex : « Mannequinat professionnel », « Défilé & posture »…).
-   */
   pointsForts?: string[];
-  /** Durée, niveau et formateur restent optionnels : à compléter dès
-   * que ces informations sont communiquées ou saisies par l'admin. */
   duree?: string;
   niveau?: NiveauFormation;
   formateur?: string;
-  /** Statut de publication piloté par l'admin (« Publier / Dépublier »). */
   publiee: boolean;
-  /** Période indicative de la prochaine session, affichée sur la carte. */
   prochaineSession?: string;
-  /** Nombre de places encore disponibles, si l'info est communiquée. */
   placesDisponibles?: number;
 }
+
+/** Modèles renvoyés et envoyés par l'API d'administration. */
+export type VideoSource = "UPLOAD" | "YOUTUBE";
+export type ContentStatus = "DRAFT" | "PUBLISHED" | "ARCHIVED";
+
+export interface Formation {
+  id: number;
+  titre: string;
+  description: string;
+  formateur: string | null;
+  date: string | null;
+  duree: string | null;
+  lieu: string | null;
+  image: string | null;
+  lienInscription: string | null;
+  videoUrl: string | null;
+  videoSource: VideoSource | null;
+  statut: ContentStatus;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface FormationFormData {
+  titre: string;
+  description: string;
+  formateur: string | null;
+  date: string | null;
+  duree: string | null;
+  lieu: string | null;
+  image: string | null;
+  lienInscription: string | null;
+  videoUrl: string | null;
+  videoSource: VideoSource | null;
+  statut: ContentStatus;
+}
+
+export const CONTENT_STATUSES: { value: ContentStatus; label: string }[] = [
+  { value: "DRAFT", label: "Brouillon" },
+  { value: "PUBLISHED", label: "Publié" },
+  { value: "ARCHIVED", label: "Archivé" },
+];

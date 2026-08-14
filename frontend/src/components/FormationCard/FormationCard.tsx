@@ -1,9 +1,9 @@
-import type { Formation } from "@/interfaces/formation.types";
+import type { CatalogueFormation } from "@/interfaces/formation.types";
 import "./FormationCard.css";
 
 interface FormationCardProps {
-  formation: Formation;
-  onOpenDetail: (formation: Formation) => void;
+  formation: CatalogueFormation;
+  onOpenDetail: (formation: CatalogueFormation) => void;
 }
 
 /** Carte de présentation d'une formation dans la grille de la page Formation. */

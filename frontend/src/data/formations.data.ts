@@ -1,4 +1,4 @@
-import type { Formation } from "@/interfaces/formation.types";
+import type { CatalogueFormation } from "@/interfaces/formation.types";
 
 /**
  * Contenu réel des formations actuellement proposées.
@@ -13,7 +13,7 @@ import type { Formation } from "@/interfaces/formation.types";
  * Le paramètre `fm=webp` demande volontairement un format léger,
  * conformément à la consigne du projet (images au format .webp).
  */
-export const FORMATIONS: Formation[] = [
+export const FORMATIONS: CatalogueFormation[] = [
   {
     id: "fmt-miss-mister-mannequinat",
     titre: "Miss • Mister • Mannequinat",
@@ -58,6 +58,6 @@ export const FORMATIONS: Formation[] = [
 ];
 
 /** Point d'accès unique aux formations — futur remplacement par un fetch API. */
-export function getFormations(): Formation[] {
+export function getFormations(): CatalogueFormation[] {
   return FORMATIONS.filter((formation) => formation.publiee);
 }
