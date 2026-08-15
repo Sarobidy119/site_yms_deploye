@@ -1,0 +1,57 @@
+import express from "express";
+import cors from "cors";
+import path from "path";
+import { authRoutes } from "./routes/authRoutes";
+import { dashboardRoutes } from "./routes/dashboardRoutes";
+import { serviceRoutes } from "./routes/serviceRoutes";
+import { opportunityRoutes } from "./routes/opportunityRoutes";
+import { formationRoutes } from "./routes/formationRoutes";
+import { eventRoutes } from "./routes/eventRoutes";
+import { partnerRoutes } from "./routes/partnerRoutes";
+import { contactRoutes } from "./routes/contactRoutes";
+import { mediaRoutes } from "./routes/mediaRoutes"; 
+import { heroRoutes } from "./routes/heroRoutes"; 
+import { getPublicHero } from "./controllers/publicHeroController";
+import { aboutRoutes } from "./routes/aboutRoutes";
+import { becomePartnerRoutes } from "./routes/becomePartnerRoutes";
+import { publicPartnerRoutes } from "./routes/publicPartnerRoutes";
+
+export const app = express();
+
+// Configuration CORS complète
+app.use(
+  cors({
+    origin: "*", // Ou 'http://localhost:5173' pour restreindre à Vite
+    methods: ["GET", "POST", "PUT", "DELETE", "PATCH"],
+    allowedHeaders: ["Content-Type", "Authorization"],
+  })
+);
+
+app.use(express.json());
+
+// Distribution sécurisée des fichiers statiques d'uploads
+const uploadsPath = path.resolve(__dirname, "../uploads");
+app.use("/uploads", express.static(uploadsPath));
+
+// Endpoint de santé
+app.get("/api/health", (_req, res) => {
+  res.json({ status: "ok", message: "Backend YMS opérationnel" });
+});
+
+// Routes API publiques
+app.get("/api/hero", getPublicHero);
+app.use("/api/contact", contactRoutes);
+app.use("/api", publicPartnerRoutes);
+
+// Routes API d'administration
+app.use("/api/admin/auth", authRoutes);
+app.use("/api/admin/dashboard", dashboardRoutes);
+app.use("/api/admin/services", serviceRoutes);
+app.use("/api/admin/opportunities", opportunityRoutes);
+app.use("/api/admin/formations", formationRoutes);
+app.use("/api/admin/events", eventRoutes);
+app.use("/api/admin/partners", partnerRoutes);
+app.use("/api/admin/media", mediaRoutes); 
+app.use("/api/admin/hero", heroRoutes); 
+app.use("/api/admin/about", aboutRoutes);
+app.use("/api/admin/become-partner", becomePartnerRoutes);

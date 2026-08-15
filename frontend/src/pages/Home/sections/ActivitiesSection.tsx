@@ -1,68 +1,143 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import './ActivitiesSection.css';
 
-const activitiesData = [
+const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:4000';
+
+export interface FormationData {
+  id: number;
+  titre: string;
+  description: string;
+  formateur?: string | null;
+  date?: string | Date | null;
+  duree?: string | null;
+  lieu?: string | null;
+  lienInscription?: string | null;
+  statut?: string | null;
+}
+
+// Vraies activités & formations de Youth Malagasy Service (YMS)
+const REAL_YMS_ACTIVITIES: FormationData[] = [
   {
     id: 1,
-    title: "Ateliers & Hackathons",
-    category: "FORMATION PRATIQUE",
-    description: "Des sessions intensives de codage, de design et de gestion de projet pour résoudre des défis locaux réels.",
-    image: "https://images.unsplash.com/photo-1531482615713-2afd69097998?w=800&q=80&auto=format&fit=crop",
-    date: "Reconnexion mensuelle"
+    titre: "Casting & Shooting Modèle Photo",
+    description: "Session de recrutement, tests de photogénie et création de book photo professionnel pour intégrer l'agence YMS.",
+    formateur: "Équipe Photo YMS",
+    duree: "1 Journée",
+    lieu: "Fianarantsoa"
   },
   {
     id: 2,
-    title: "Programmes de Mentorat",
-    category: "ACCOMPAGNEMENT",
-    description: "Mise en relation directe entre étudiants, jeunes diplômés et professionnels expérimentés du secteur tech.",
-    image: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&q=80&auto=format&fit=crop",
-    date: "Suivi continu"
+    titre: "Formation Hôte & Hôtesse d'Événement",
+    description: "Apprentissage des techniques d'accueil haut de gamme, du protocole VIP, de la communication et de la posture événementielle.",
+    formateur: "Staff Événementiel YMS",
+    duree: "1 Semaine",
+    lieu: "En présentiel"
   },
   {
     id: 3,
-    title: "Projets d'Impact Communautaire",
-    category: "INNOVATION SOCIALE",
-    description: "Développement d'applications et de solutions numériques à fort impact environnemental et social.",
-    image: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=800&q=80&auto=format&fit=crop",
-    date: "Projets annuels"
+    titre: "Atelier Runway Walking & Presta Scénique",
+    description: "Entraînement intensif à la marche sur podium, la gestion du stress, le maintien du corps et l'expression scénique pour défilés.",
+    formateur: "Coaches YMS",
+    duree: "2 Semaines",
+    lieu: "Studio YMS"
+  },
+  {
+    id: 4,
+    titre: "Cours de Danse & Expression Corporelle",
+    description: "Perfectionnement du rythme, de la chorégraphie et de la présence sur scène pour la création de spectacles et prestations.",
+    formateur: "Chorégraphe YMS",
+    duree: "Session continue",
+    lieu: "Fianarantsoa"
   }
 ];
 
 export const ActivitiesSection: React.FC = () => {
+  const [activities, setActivities] = useState<FormationData[]>(REAL_YMS_ACTIVITIES);
+
+  useEffect(() => {
+    const fetchActivities = async () => {
+      try {
+        const token = localStorage.getItem('token') || sessionStorage.getItem('token');
+        const headers: HeadersInit = { 'Content-Type': 'application/json' };
+        if (token) headers['Authorization'] = `Bearer ${token}`;
+
+        const response = await fetch(`${API_BASE_URL}/api/admin/formations`, {
+          method: 'GET',
+          headers,
+        });
+
+        if (response.ok) {
+          const data: FormationData[] = await response.json();
+          if (Array.isArray(data) && data.length > 0) {
+            const activeFormations = data.filter((f) => !f.statut || f.statut === 'ACTIF' || f.statut === 'PUBLIE');
+            if (activeFormations.length > 0) setActivities(activeFormations);
+          }
+        }
+      } catch (error) {
+        console.error("Erreur de récupération des activités YMS :", error);
+      }
+    };
+    fetchActivities();
+  }, []);
+
   return (
-    <section className="yms-activities">
-      <div className="yms-activities-container">
+    <section className="yms-act-text">
+      <div className="yms-act-text-container">
         
-        {/* En-tête */}
-        <div className="yms-activities-header">
-          <span className="yms-activities-subtitle">SUR LE TERRAIN</span>
-          <h2 className="yms-activities-title">NOS ACTIVITÉS</h2>
-          <div className="yms-activities-divider"></div>
+        {/* En-tête centré */}
+        <div className="yms-partners-header">
+          <span className="yms-partners-badge">NOS PROGRAMMES</span>
+          <h2 className="yms-partners-title">Activités & Formations</h2>
+          <div className="yms-partners-gold-line"></div>
         </div>
 
-        {/* Grille des Cartes d'Activités */}
-        <div className="yms-activities-grid">
-          {activitiesData.map((activity) => (
-            <article key={activity.id} className="yms-activity-card">
-              <div className="yms-activity-image-wrapper">
-                <img 
-                  src={activity.image} 
-                  alt={activity.title} 
-                  className="yms-activity-image" 
-                  loading="lazy"
-                />
-                <span className="yms-activity-badge">{activity.category}</span>
-              </div>
+        {/* Grille de cartes épurées */}
+        <div className="yms-act-text-grid">
+          {activities.map((item) => (
+            <article key={item.id} className="yms-act-text-card">
               
-              <div className="yms-activity-content">
-                <span className="yms-activity-date">{activity.date}</span>
-                <h3 className="yms-activity-card-title">{activity.title}</h3>
-                <p className="yms-activity-description">{activity.description}</p>
-                
-                <div className="yms-activity-footer">
-                  <span className="yms-activity-link">En savoir plus &rarr;</span>
-                </div>
+              <div className="yms-act-text-header">
+                <span className="yms-act-text-accent">/ YMS PROGRAM</span>
+                {item.duree && (
+                  <span className="yms-act-text-badge">{item.duree}</span>
+                )}
               </div>
+
+              <h3 className="yms-act-text-title">{item.titre}</h3>
+              <p className="yms-act-text-desc">{item.description}</p>
+              
+              {/* Informations complémentaires */}
+              <div className="yms-act-text-meta">
+                {item.formateur && (
+                  <span>
+                    <i className="fas fa-user-tie yms-gold-icon" aria-hidden="true" /> {item.formateur}
+                  </span>
+                )}
+                {item.lieu && (
+                  <span>
+                    <i className="fas fa-map-marker-alt yms-gold-icon" aria-hidden="true" /> {item.lieu}
+                  </span>
+                )}
+              </div>
+
+              {/* Bouton d'action */}
+              <div className="yms-act-text-action">
+                {item.lienInscription ? (
+                  <a 
+                    href={item.lienInscription} 
+                    target="_blank" 
+                    rel="noopener noreferrer" 
+                    className="yms-act-text-btn"
+                  >
+                    S'inscrire ➔
+                  </a>
+                ) : (
+                  <a href="#contact" className="yms-act-text-btn-outline">
+                    En savoir plus ➔
+                  </a>
+                )}
+              </div>
+
             </article>
           ))}
         </div>
