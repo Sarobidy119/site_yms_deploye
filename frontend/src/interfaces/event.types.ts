@@ -14,6 +14,7 @@ export interface EventItem {
   nombrePlaces: number | null;
   lienInscription: string | null;
   image: string | null;
+  video: string | null;
   statut: EventStatus;
   publie: boolean;
   createdAt: string;
@@ -34,6 +35,7 @@ export interface EventFormData {
   nombrePlaces: number | null;
   lienInscription: string | null;
   image: string | null;
+  video: string | null;
   statut: EventStatus;
   publie: boolean;
 }
@@ -51,8 +53,6 @@ export interface PublicEventItem {
   video?: string;
   lienInscription?: string;
 }
-
-export type StatutEvenement = "a-venir" | "passe";
 
 export const EVENT_STATUSES: { value: EventStatus; label: string }[] = [
   { value: "DRAFT", label: "Brouillon" },
