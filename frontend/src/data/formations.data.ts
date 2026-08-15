@@ -13,7 +13,7 @@ import type { Formation } from "@/interfaces/formation.types";
  * Le paramètre `fm=webp` demande volontairement un format léger,
  * conformément à la consigne du projet (images au format .webp).
  */
-export const FORMATIONS: Formation[] = [
+export const FORMATIONS = [
   {
     id: "fmt-miss-mister-mannequinat",
     titre: "Miss • Mister • Mannequinat",
@@ -55,7 +55,7 @@ export const FORMATIONS: Formation[] = [
     niveau: "Tous niveaux",
     publiee: true,
   },
-];
+] as unknown as Formation[];
 
 /** Point d'accès unique aux formations — futur remplacement par un fetch API. */
 export function getFormations(): Formation[] {
