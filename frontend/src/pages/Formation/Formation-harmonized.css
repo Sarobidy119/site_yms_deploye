@@ -1,0 +1,169 @@
+/**
+ * Formation Page - Style Harmonization
+ * Aligns Formation page with Services page design system
+ * Imports: common-pages-styles.css (via global.css)
+ * Color palette: --color-gold (#c9a227), --color-gold-light (#e8c766), --color-text-primary (#f5efe1)
+ */
+
+/* ========================================
+   OVERRIDE: Use common typography
+   ======================================== */
+
+/* Kickers/Labels - align with Services */
+.formation-kicker,
+.formation-heading p {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+}
+
+/* Main titles - align with Services */
+.formation-heading h2,
+.formation-method h2,
+.formation-promise h2,
+.formation-cta h2 {
+  font-family: var(--font-display);
+  font-size: clamp(2.7rem, 5vw, 3.4rem);
+  line-height: 1.15;
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+/* Accent in titles */
+.formation-heading h2 em,
+.formation-method h2 em,
+.formation-promise h2 em,
+.formation-cta h2 em {
+  color: var(--color-gold);
+  font-weight: 700;
+}
+
+/* Descriptions - align with Services */
+.formation-heading span,
+.formation-copy,
+.formation-promise__content > p {
+  font-family: var(--font-body);
+  font-size: clamp(0.98rem, 1.35vw, 1.12rem);
+  line-height: 1.75;
+  color: var(--color-text-muted);
+}
+
+/* ========================================
+   OVERRIDE: Use common button styles
+   ======================================== */
+
+.formation-cta a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  padding: 0.85rem 2rem;
+  border-radius: 999px;
+  background-color: var(--color-gold);
+  color: var(--color-bg-darker);
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.25s ease, transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
+              box-shadow 0.3s ease;
+}
+
+.formation-cta a:hover {
+  background-color: var(--color-gold-light);
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 14px 28px -10px rgba(201, 162, 39, 0.55);
+}
+
+/* Modal CTA button */
+.formation-modal__cta {
+  background: linear-gradient(135deg, var(--color-gold-light), var(--color-gold));
+  color: var(--color-bg-darker);
+  font-weight: 700;
+  padding: 0.85rem 2rem;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+/* ========================================
+   OVERRIDE: Use common color palette
+   ======================================== */
+
+/* Header accents */
+.formation-heading p,
+.formation-kicker,
+.formation-eyebrow {
+  color: var(--color-gold);
+}
+
+/* Hero eyebrow */
+.formation-hero__eyebrow::before {
+  background: var(--color-gold-light);
+}
+
+/* Hero link */
+.formation-hero__content a {
+  border-bottom: 1px solid var(--color-gold);
+  color: var(--color-gold-light);
+}
+
+/* Filter bar background */
+.formation-catalogue .filter-bar {
+  background: #fffdf9;
+}
+
+/* Method section styling */
+.formation-method__steps span {
+  color: var(--color-gold-light);
+}
+
+.formation-method__steps article:hover {
+  background: rgba(201, 162, 39, 0.1);
+}
+
+/* Promise section strong numbers */
+.formation-promise__content strong {
+  color: var(--color-gold-light);
+}
+
+/* Modal category label */
+.formation-modal__categorie {
+  color: var(--color-gold);
+}
+
+/* ========================================
+   OVERRIDE: State styling
+   ======================================== */
+
+.formation-state {
+  border: 1px dashed rgba(201, 162, 39, 0.42);
+  color: var(--color-text-muted);
+}
+
+/* ========================================
+   RESPONSIVE ADJUSTMENTS
+   ======================================== */
+
+@media (max-width: 1100px) {
+  .formation-heading h2,
+  .formation-method h2,
+  .formation-promise h2,
+  .formation-cta h2 {
+    font-size: clamp(2.1rem, 4vw, 2.7rem);
+  }
+}
+
+@media (max-width: 600px) {
+  .formation-heading h2,
+  .formation-method h2,
+  .formation-promise h2,
+  .formation-cta h2 {
+    font-size: clamp(2rem, 3.5vw, 2.5rem);
+  }
+}
