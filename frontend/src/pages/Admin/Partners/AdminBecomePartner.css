@@ -1,0 +1,241 @@
+/* ========================================================
+   ADMIN BECOME PARTNER - LUXURY BLACK & GOLD SYSTEM
+======================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+  --abp-bg-main: #0a0a0c;
+  --abp-bg-card: #121318;
+  --abp-bg-input: #1a1b22;
+  
+  /* Palette Dorée */
+  --abp-gold-primary: #d4af37;
+  --abp-gold-light: #f3e5ab;
+  --abp-gold-dark: #aa771c;
+  --abp-gold-gradient: linear-gradient(135deg, #fce8a4 0%, #d4af37 50%, #8a6218 100%);
+  --abp-gold-glow: rgba(212, 175, 55, 0.2);
+  --abp-border-gold: rgba(212, 175, 55, 0.22);
+
+  /* Textes & Typo */
+  --abp-text-main: #f8fafc;
+  --abp-text-muted: #94a3b8;
+  --abp-font-title: 'Cinzel', serif;
+  --abp-font-body: 'Plus Jakarta Sans', sans-serif;
+}
+
+.admin-become-partner {
+  padding: 36px;
+  background-color: var(--abp-bg-main);
+  min-height: calc(100vh - 70px);
+  font-family: var(--abp-font-body);
+  color: var(--abp-text-main);
+  background-image: 
+    radial-gradient(circle at 10% 20%, rgba(212, 175, 55, 0.03) 0%, transparent 40%),
+    radial-gradient(circle at 90% 80%, rgba(212, 175, 55, 0.03) 0%, transparent 40%);
+}
+
+/* HEADER */
+.admin-become-partner__header {
+  margin-bottom: 28px;
+}
+
+.admin-become-partner__header h2 {
+  font-family: var(--abp-font-title);
+  font-size: 1.85rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  background: var(--abp-gold-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin: 0 0 6px 0;
+}
+
+.admin-become-partner__subtitle {
+  color: var(--abp-text-muted);
+  font-size: 0.88rem;
+  margin: 0;
+}
+
+/* CONTAINER GRILLE (Formulaire à gauche, Aperçu à droite) */
+.admin-become-partner__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  align-items: start;
+}
+
+/* FORM CARD */
+.admin-become-partner__form-card {
+  background: var(--abp-bg-card);
+  border-radius: 18px;
+  padding: 28px;
+  border: 1px solid var(--abp-border-gold);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6), 0 0 20px rgba(212, 175, 55, 0.05);
+}
+
+.admin-become-partner__field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+
+.admin-become-partner__field label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--abp-gold-light);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.admin-become-partner__field input,
+.admin-become-partner__field textarea {
+  padding: 10px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  font-family: var(--abp-font-body);
+  font-size: 0.88rem;
+  background: var(--abp-bg-input);
+  color: var(--abp-text-main);
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.admin-become-partner__field input:focus,
+.admin-become-partner__field textarea:focus {
+  border-color: var(--abp-gold-primary);
+  box-shadow: 0 0 10px var(--abp-gold-glow);
+}
+
+/* TOGGLE CONTAINER */
+.admin-become-partner__toggle-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  background: var(--abp-bg-input);
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  margin-bottom: 22px;
+}
+
+.admin-become-partner__toggle-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--abp-text-main);
+}
+
+.admin-become-partner__checkbox {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--abp-gold-primary);
+  cursor: pointer;
+}
+
+/* BUTTONS & MESSAGES */
+.admin-become-partner__btn-submit {
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  border: none;
+  background: var(--abp-gold-gradient);
+  color: #08080a;
+  font-family: var(--abp-font-body);
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 15px var(--abp-gold-glow);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.admin-become-partner__btn-submit:hover:not(:disabled) {
+  transform: translateY(-1px);
+  filter: brightness(1.1);
+}
+
+.admin-become-partner__btn-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.admin-become-partner__alert {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  margin-bottom: 18px;
+}
+
+.admin-become-partner__alert--error {
+  background: rgba(239, 68, 68, 0.15);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  color: #f87171;
+}
+
+.admin-become-partner__alert--success {
+  background: rgba(34, 197, 94, 0.15);
+  border: 1px solid rgba(34, 197, 94, 0.3);
+  color: #4ade80;
+}
+
+/* LIVE PREVIEW CARD (DROITE) */
+.admin-become-partner__preview-card {
+  background: radial-gradient(circle at center, #181920 0%, #101115 100%);
+  border-radius: 18px;
+  padding: 32px;
+  border: 1px dashed var(--abp-border-gold);
+  text-align: center;
+  position: sticky;
+  top: 36px;
+}
+
+.admin-become-partner__preview-tag {
+  display: inline-block;
+  font-family: var(--abp-font-title);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: var(--abp-gold-primary);
+  text-transform: uppercase;
+  background: rgba(212, 175, 55, 0.1);
+  border: 1px solid var(--abp-border-gold);
+  padding: 3px 10px;
+  border-radius: 20px;
+  margin-bottom: 20px;
+}
+
+.admin-become-partner__preview-title {
+  font-family: var(--abp-font-title);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--abp-gold-light);
+  margin: 0 0 10px 0;
+}
+
+.admin-become-partner__preview-desc {
+  font-size: 0.88rem;
+  color: var(--abp-text-muted);
+  line-height: 1.5;
+  margin: 0 0 24px 0;
+}
+
+.admin-become-partner__preview-btn {
+  display: inline-block;
+  padding: 10px 24px;
+  border-radius: 6px;
+  background: var(--abp-gold-gradient);
+  color: #000000;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-decoration: none;
+  letter-spacing: 0.03em;
+  box-shadow: 0 4px 15px var(--abp-gold-glow);
+}
+
+@media (max-width: 900px) {
+  .admin-become-partner__grid {
+    grid-template-columns: 1fr;
+  }
+}
