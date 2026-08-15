@@ -15,7 +15,8 @@ export const OpportunityType = {
   VOLONTARIAT: 'VOLONTARIAT',
   CONCOURS: 'CONCOURS',
   BOURSE: 'BOURSE',
-  PROGRAMME: 'PROGRAMME'
+  PROGRAMME: 'PROGRAMME',
+  PARTENARIAT: 'PARTENARIAT'
 } as const
 
 export type OpportunityType = (typeof OpportunityType)[keyof typeof OpportunityType]

@@ -79,6 +79,13 @@ function NavIcon({ name }: { name: string }) {
           <polyline points="21 15 16 10 5 21" />
         </svg>
       );
+      case "profile":
+      return (
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+          <circle cx="12" cy="7" r="4" />
+        </svg>
+      );
     default:
       return null;
   }
@@ -94,6 +101,7 @@ const NAV_ITEMS = [
   { label: "Événements", path: "/admin/events", icon: "events" },
   { label: "Partenariats", path: "/admin/partners", icon: "partners" },
   { label: "Médiathèque", path: "/admin/media", icon: "media" },
+  { label: "Profil", path: "/admin/profile", icon: "profile" },
 ];
 
 export function AdminLayout() {
@@ -194,7 +202,7 @@ export function AdminLayout() {
               <span className="admin-header__badge"></span>
             </button>
 
-            {/* Profil Utilisateur */}
+           {/* Profil Utilisateur */}
             <div className="admin-header__profile">
               <div className="admin-header__avatar">
                 {admin?.nom ? admin.nom.charAt(0).toUpperCase() : "A"}

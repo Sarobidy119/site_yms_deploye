@@ -327,7 +327,7 @@ export type PartnerScalarWhereWithAggregatesInput = {
 
 export type PartnerCreateInput = {
   nom: string
-  categorie?: $Enums.PartnerCategory
+  categorie: $Enums.PartnerCategory
   description?: string | null
   logo?: string | null
   siteWeb?: string | null
@@ -340,7 +340,7 @@ export type PartnerCreateInput = {
 export type PartnerUncheckedCreateInput = {
   id?: number
   nom: string
-  categorie?: $Enums.PartnerCategory
+  categorie: $Enums.PartnerCategory
   description?: string | null
   logo?: string | null
   siteWeb?: string | null
@@ -378,7 +378,7 @@ export type PartnerUncheckedUpdateInput = {
 export type PartnerCreateManyInput = {
   id?: number
   nom: string
-  categorie?: $Enums.PartnerCategory
+  categorie: $Enums.PartnerCategory
   description?: string | null
   logo?: string | null
   siteWeb?: string | null
