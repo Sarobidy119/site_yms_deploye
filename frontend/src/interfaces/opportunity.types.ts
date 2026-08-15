@@ -4,7 +4,8 @@ export type OpportunityType =
   | "VOLONTARIAT"
   | "CONCOURS"
   | "BOURSE"
-  | "PROGRAMME";
+  | "PROGRAMME"
+  | "PARTENARIAT";
 
 export type ContentStatus = "DRAFT" | "PUBLISHED" | "ARCHIVED";
 
@@ -38,10 +39,11 @@ export interface OpportunityFormData {
 export const OPPORTUNITY_TYPES: { value: OpportunityType; label: string }[] = [
   { value: "EMPLOI", label: "Emploi" },
   { value: "STAGE", label: "Stage" },
-  { value: "VOLONTARIAT", label: "Volontariat" },
-  { value: "CONCOURS", label: "Concours" },
+  { value: "VOLONTARIAT", label: "Bénévolat" },
+  { value: "CONCOURS", label: "Casting" },
   { value: "BOURSE", label: "Bourse" },
-  { value: "PROGRAMME", label: "Programme" },
+  { value: "PROGRAMME", label: "Formation" },
+  { value: "PARTENARIAT", label: "Partenariat" },
 ];
 
 export const CONTENT_STATUSES: { value: ContentStatus; label: string }[] = [

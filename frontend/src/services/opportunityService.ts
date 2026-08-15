@@ -5,6 +5,11 @@ export function fetchOpportunities(): Promise<Opportunity[]> {
   return apiClient<Opportunity[]>("/admin/opportunities");
 }
 
+/** Liste publique : le serveur ne retourne que les opportunités publiées. */
+export function fetchPublicOpportunities(): Promise<Opportunity[]> {
+  return apiClient<Opportunity[]>("/opportunities");
+}
+
 export function createOpportunity(data: OpportunityFormData): Promise<Opportunity> {
   return apiClient<Opportunity>("/admin/opportunities", {
     method: "POST",

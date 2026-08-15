@@ -95,3 +95,17 @@ export async function deleteOpportunity(req: Request, res: Response) {
     res.status(500).json({ message: "Erreur lors de la suppression de l'opportunité." });
   }
 }
+
+/** GET /api/opportunities — offres publiées destinées au site public. */
+export async function getPublicOpportunities(_req: Request, res: Response) {
+  try {
+    const opportunities = await prisma.opportunity.findMany({
+      where: { statut: "PUBLISHED" },
+      orderBy: { createdAt: "desc" },
+    });
+    res.json(opportunities);
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ message: "Erreur lors de la récupération des opportunités." });
+  }
+}
