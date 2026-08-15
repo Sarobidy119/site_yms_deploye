@@ -1,0 +1,186 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+/* Section globale collée à la précédente */
+.yms-team-section {
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #0b0907;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  box-sizing: border-box;
+}
+
+/* 📏 Cadre principal avec raccord de bordures */
+.yms-team-container {
+  position: relative;
+  width: 100%;
+  background: #14110e;
+  
+  /* Raccordement de bordure continu avec le reste */
+  border-left: 1px solid rgba(223, 178, 63, 0.22);
+  border-right: 1px solid rgba(223, 178, 63, 0.22);
+  border-bottom: 1px solid rgba(223, 178, 63, 0.22);
+  border-top: none; 
+  
+  border-radius: 0 0 28px 28px;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.85);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 50px 60px 70px 60px;
+  box-sizing: border-box;
+  overflow: hidden;
+  margin: 0;
+}
+
+/* EN-TÊTE DE SECTION */
+.yms-team-header {
+  text-align: center;
+  margin-bottom: 45px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.yms-badge-gold {
+  display: inline-block;
+  padding: 6px 18px;
+  border-radius: 20px;
+  background: rgba(223, 178, 63, 0.1);
+  border: 1px solid rgba(223, 178, 63, 0.3);
+  color: #dfb23f;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.yms-team-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 3.2rem;
+  font-weight: 600;
+  color: #ffffff;
+  margin: 0;
+  line-height: 1.15;
+}
+
+.text-gold {
+  color: #dfb23f;
+}
+
+/* GRILLE DE 4 COLONNES */
+.yms-team-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  width: 100%;
+}
+
+/* CARTE DE MEMBRE D'ÉQUIPE */
+.yms-team-card {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.02) 0%, rgba(223, 178, 63, 0.03) 100%);
+  border: 1px solid rgba(223, 178, 63, 0.2);
+  border-radius: 20px;
+  padding: 28px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  backdrop-filter: blur(10px);
+  transition: all 0.35s ease;
+}
+
+.yms-team-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(223, 178, 63, 0.6);
+  background: linear-gradient(145deg, rgba(223, 178, 63, 0.08) 0%, rgba(20, 17, 14, 0.95) 100%);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.6), 0 0 20px rgba(223, 178, 63, 0.15);
+}
+
+/* CONTENEUR AVATAR AVEC BORDURE DORÉE */
+.yms-team-avatar-wrapper {
+  position: relative;
+  width: 110px;
+  height: 110px;
+  margin-bottom: 20px;
+}
+
+.yms-team-avatar {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid rgba(223, 178, 63, 0.5);
+  position: relative;
+  z-index: 2;
+  transition: transform 0.35s ease;
+}
+
+.yms-team-card:hover .yms-team-avatar {
+  transform: scale(1.04);
+  border-color: #dfb23f;
+}
+
+/* EFFET DE LUMIÈRE AUTOUR DU PORTRAIT */
+.yms-avatar-border-glow {
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  background: rgba(223, 178, 63, 0.25);
+  filter: blur(10px);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  z-index: 1;
+}
+
+.yms-team-card:hover .yms-avatar-border-glow {
+  opacity: 1;
+}
+
+/* INFORMATIONS DU MEMBRE */
+.yms-team-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.yms-team-name {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #ffffff;
+  margin: 0;
+}
+
+.yms-team-role {
+  font-size: 0.85rem;
+  color: #c2bcb5;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1024px) {
+  .yms-team-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+}
+
+@media (max-width: 600px) {
+  .yms-team-container {
+    padding: 40px 20px;
+  }
+
+  .yms-team-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .yms-team-title {
+    font-size: 2.4rem;
+  }
+}

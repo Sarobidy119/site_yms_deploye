@@ -1,9 +1,4 @@
-export type EventStatus =
-  | "DRAFT"
-  | "UPCOMING"
-  | "ONGOING"
-  | "COMPLETED"
-  | "CANCELLED";
+export type EventStatus = "DRAFT" | "UPCOMING" | "ONGOING" | "COMPLETED" | "CANCELLED";
 
 export interface EventItem {
   id: number;
@@ -45,10 +40,21 @@ export interface EventFormData {
   publie: boolean;
 }
 
-export const EVENT_STATUSES: {
-  value: EventStatus;
-  label: string;
-}[] = [
+export interface PublicEventItem {
+  id: string;
+  nom: string;
+  description: string;
+  date: string;
+  heure: string;
+  lieu: string;
+  image: string;
+  categorie: string;
+  publie: boolean;
+  video?: string;
+  lienInscription?: string;
+}
+
+export const EVENT_STATUSES: { value: EventStatus; label: string }[] = [
   { value: "DRAFT", label: "Brouillon" },
   { value: "UPCOMING", label: "À venir" },
   { value: "ONGOING", label: "En cours" },

@@ -1,0 +1,45 @@
+/* Variables de thèmes : Doré, Noir, Blanc */
+:root {
+  --yms-gold: #dfb23f;
+  --yms-gold-dark: #b88d22;
+  --yms-gold-glow: rgba(223, 178, 63, 0.12);
+  --yms-black: #0d0d0d;
+  --yms-card-dark: #161616;
+  --yms-white: #ffffff;
+  --yms-gray-light: #f8f9fa;
+  --yms-text-dark: #1a1a1a;
+  --yms-text-muted: #888888;
+  --yms-border-dark: rgba(255, 255, 255, 0.08);
+  --yms-border-light: rgba(0, 0, 0, 0.08);
+}
+
+.yms-about-page {
+  width: 100%;
+  overflow-x: hidden;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: var(--yms-black);
+  color: var(--yms-white);
+}
+
+/* Utilitaires réutilisables */
+.text-gold {
+  color: var(--yms-gold);
+}
+
+.text-white {
+  color: var(--yms-white);
+}
+
+.yms-badge-gold {
+  display: inline-block;
+  background: var(--yms-gold-glow);
+  color: var(--yms-gold);
+  border: 1px solid rgba(223, 178, 63, 0.3);
+  padding: 5px 16px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-bottom: 12px;
+}

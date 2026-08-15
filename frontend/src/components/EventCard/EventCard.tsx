@@ -1,11 +1,11 @@
-import type { EventItem } from "@/interfaces/event.types";
+import type { PublicEventItem } from "@/interfaces/event.types";
 import { formatDateBadge } from "@/utils/date";
 import "./EventCard.css";
 
 interface EventCardProps {
-  event: EventItem;
+  event: PublicEventItem;
   isPast: boolean;
-  onOpenDetail: (event: EventItem) => void;
+  onOpenDetail: (event: PublicEventItem) => void;
 }
 
 /** Carte de présentation d'un événement dans la grille de la page Événement. */
@@ -15,7 +15,7 @@ export function EventCard({ event, isPast, onOpenDetail }: EventCardProps) {
   return (
     <article className={`event-card ${isPast ? "event-card--past" : ""}`}>
       <div className="event-card__media">
-        <img src={event.image ?? ""} alt={event.nom ?? event.titre ?? ""} loading="lazy" />
+        <img src={event.image ?? ""} alt={event.nom} loading="lazy" />
         <div className="event-card__date-badge">
           <span className="event-card__date-day">{badge.day}</span>
           <span className="event-card__date-month">{badge.month}</span>

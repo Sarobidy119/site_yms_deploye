@@ -5,6 +5,10 @@ export function fetchFormations(): Promise<Formation[]> {
   return apiClient<Formation[]>("/admin/formations");
 }
 
+export function fetchPublicFormations(): Promise<Formation[]> {
+  return apiClient<Formation[]>("/formations");
+}
+
 export function createFormation(data: FormationFormData): Promise<Formation> {
   return apiClient<Formation>("/admin/formations", {
     method: "POST",

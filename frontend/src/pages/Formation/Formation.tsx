@@ -1,200 +1,59 @@
-import { useMemo, useState } from "react";
-import { PageHero } from "@/components/PageHero/PageHero";
+import { useEffect, useMemo, useState } from "react";
+import { Link } from "react-router-dom";
 import { FilterBar } from "@/components/FilterBar/FilterBar";
 import { FormationCard } from "@/components/FormationCard/FormationCard";
 import { Modal } from "@/components/Modal/Modal";
-import { getFormations } from "@/data/formations.data";
-import type { Formation, NiveauFormation } from "@/interfaces/formation.types";
+import { useRevealOnScroll } from "@/hooks/useRevealOnScroll";
+import { fetchPublicFormations } from "@/services/formationService";
+import { API_BASE_URL } from "@/config/api";
+import type { CatalogueFormation, Formation } from "@/interfaces/formation.types";
 import "./Formation.css";
+import "./Formation-harmonized.css";
 
-const ALL_CATEGORIES = "toutes";
-const ALL_NIVEAUX = "tous";
+const FALLBACK_IMAGE = "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1200&q=85";
+const toImageUrl = (image: string | null) => image ? (image.startsWith("http") ? image : `${API_BASE_URL.replace("/api", "")}${image}`) : FALLBACK_IMAGE;
+const toCatalogue = (formation: Formation): CatalogueFormation => ({
+  id: String(formation.id), titre: formation.titre, description: formation.description, image: toImageUrl(formation.image),
+  categorie: formation.lieu || "Formation YMS", duree: formation.duree || undefined, formateur: formation.formateur || undefined,
+  prochaineSession: formation.date ? new Intl.DateTimeFormat("fr-FR", { dateStyle: "long" }).format(new Date(formation.date)) : undefined,
+  publiee: formation.statut === "PUBLISHED",
+});
 
-/**
- * Page publique « Formations ».
- * Récupère le catalogue (mock aujourd'hui, API demain), permet de
- * chercher par mot-clé et de filtrer par catégorie / niveau, puis
- * affiche chaque formation dans une grille de cartes. Un clic sur
- * « En savoir plus » ouvre la fiche complète dans une fenêtre modale.
- */
 export function Formation() {
-  const formations = useMemo(() => getFormations(), []);
-
+  const [formations, setFormations] = useState<CatalogueFormation[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
   const [search, setSearch] = useState("");
-  const [categorie, setCategorie] = useState(ALL_CATEGORIES);
-  const [niveau, setNiveau] = useState(ALL_NIVEAUX);
-  const [activeFormation, setActiveFormation] = useState<Formation | null>(null);
+  const [categorie, setCategorie] = useState("toutes");
+  const [activeFormation, setActiveFormation] = useState<CatalogueFormation | null>(null);
+  const catalogue = useRevealOnScroll<HTMLElement>();
+  const method = useRevealOnScroll<HTMLElement>();
+  const promise = useRevealOnScroll<HTMLElement>();
+  const cta = useRevealOnScroll<HTMLElement>();
 
-  const categories = useMemo(() => {
-    const unique = Array.from(new Set(formations.map((formation) => formation.categorie ?? ""))).filter(Boolean);
-    return unique.sort((a, b) => a.localeCompare(b));
-  }, [formations]);
+  useEffect(() => { fetchPublicFormations().then((data) => setFormations(data.map(toCatalogue))).catch(() => setError(true)).finally(() => setLoading(false)); }, []);
+  const categories = useMemo(() => Array.from(new Set(formations.map(({ categorie }) => categorie))).sort(), [formations]);
+  const filtered = useMemo(() => formations.filter((item) => (categorie === "toutes" || item.categorie === categorie) && (!search.trim() || `${item.titre} ${item.formateur || ""}`.toLowerCase().includes(search.trim().toLowerCase()))), [formations, categorie, search]);
 
-  const niveaux = useMemo(() => {
-    const unique = Array.from(
-      new Set(
-        formations
-          .map((formation) => formation.niveau)
-          .filter((value): value is NiveauFormation => Boolean(value))
-      )
-    );
-    return unique.sort((a, b) => a.localeCompare(b));
-  }, [formations]);
+  return <main className="formation-page">
+    <section className="formation-page__hero">
+      <div className="formation-hero__content"><p className="formation-hero__eyebrow">Formations YMS</p><h1>Des compétences<br />concrètes <em>pour avancer.</em></h1><p>Numérique, entrepreneuriat, communication : nos formations sont pensées avec des professionnels pour donner à chaque jeune des outils utilisables dès le lendemain.</p><a href="#catalogue">Explorer le catalogue <span>↓</span></a></div>
+      <div className="formation-hero__composition" aria-hidden="true"><div className="formation-hero__portrait" /><div className="formation-hero__note"><strong>Apprendre</strong><span>pour faire</span></div><div className="formation-hero__number">01</div></div>
+    </section>
 
-  const filteredFormations = useMemo(() => {
-    const query = search.trim().toLowerCase();
+    <section id="catalogue" ref={catalogue.ref} className={`formation-catalogue ${catalogue.isVisible ? "is-visible" : ""}`}>
+      <div className="formation-shell"><div className="formation-heading"><p>Le catalogue YMS</p><h2>Apprendre, pratiquer,<br /><em>se révéler.</em></h2><span>Chaque parcours est conçu pour transformer une envie en compétence concrète.</span></div>
+        <FilterBar searchValue={search} onSearchChange={setSearch} searchPlaceholder="Rechercher une formation ou un formateur…" resultCount={filtered.length} resultLabel={filtered.length > 1 ? "formations trouvées" : "formation trouvée"} selects={[{ id: "categorie", label: "Catégorie", value: categorie, onChange: setCategorie, options: [{ value: "toutes", label: "Toutes" }, ...categories.map((item) => ({ value: item, label: item }))] }]} />
+        {loading && <p className="formation-state">Chargement des formations…</p>}{error && <p className="formation-state">Les formations sont momentanément indisponibles.</p>}
+        {!loading && !error && (filtered.length ? <div className="formation-page__grid">{filtered.map((formation) => <FormationCard key={formation.id} formation={formation} onOpenDetail={setActiveFormation} />)}</div> : <p className="formation-state">Aucune formation ne correspond à cette recherche pour le moment.</p>)}</div>
+    </section>
 
-    return formations.filter((formation) => {
-      const matchesQuery =
-        query.length === 0 ||
-        formation.titre.toLowerCase().includes(query) ||
-        Boolean(formation.formateur?.toLowerCase().includes(query));
-      const matchesCategorie = categorie === ALL_CATEGORIES || formation.categorie === categorie;
-      const matchesNiveau =
-        niveau === ALL_NIVEAUX || (Boolean(formation.niveau) && formation.niveau === niveau);
+    <section ref={method.ref} className={`formation-method ${method.isVisible ? "is-visible" : ""}`}><div className="formation-shell formation-method__layout"><div><p className="formation-kicker">Une pédagogie vivante</p><h2>Bien plus qu’un<br /><em>cours.</em></h2><p className="formation-copy">Vous progressez à votre rythme, au contact de professionnels et d’une communauté qui partage la même énergie.</p></div><div className="formation-method__steps">{[["01", "Comprendre", "Des bases solides pour démarrer avec confiance."], ["02", "Expérimenter", "Des ateliers pour mettre vos idées en action."], ["03", "Valoriser", "Des acquis concrets à emporter dans vos projets."]].map(([n, title, text]) => <article key={n}><span>{n}</span><h3>{title}</h3><p>{text}</p></article>)}</div></div></section>
 
-      return matchesQuery && matchesCategorie && matchesNiveau;
-    });
-  }, [formations, search, categorie, niveau]);
+    <section ref={promise.ref} className={`formation-promise ${promise.isVisible ? "is-visible" : ""}`}><div className="formation-shell formation-promise__layout"><div className="formation-promise__image" aria-label="Jeunes en atelier" role="img" /><div className="formation-promise__content"><p className="formation-kicker">L’expérience YMS</p><h2>Un espace pour<br /><em>oser grandir.</em></h2><p>Nos formations rapprochent les talents, les métiers et les opportunités. Vous ne venez pas seulement apprendre : vous venez construire la suite.</p><div><strong>01</strong><span>communauté<br />qui avance ensemble</span></div></div></div></section>
 
-  return (
-    <main className="page formation-page">
-      <PageHero
-        eyebrow="Formations YMS"
-        title="Des compétences concrètes pour avancer"
-        description="Numérique, entrepreneuriat, communication : nos formations sont pensées avec des professionnels pour donner à chaque jeune des outils utilisables dès le lendemain."
-      />
+    <section ref={cta.ref} className={`formation-cta ${cta.isVisible ? "is-visible" : ""}`}><div className="formation-shell"><div><p className="formation-kicker">Votre prochain pas</p><h2>Une question sur une<br /><em>formation ?</em></h2></div><Link to="/contact">Parler à notre équipe <span>→</span></Link></div></section>
 
-      <div className="formation-page__content">
-        <FilterBar
-          searchValue={search}
-          onSearchChange={setSearch}
-          searchPlaceholder="Rechercher une formation ou un formateur…"
-          resultCount={filteredFormations.length}
-          resultLabel={filteredFormations.length > 1 ? "formations trouvées" : "formation trouvée"}
-          selects={[
-            {
-              id: "categorie",
-              label: "Catégorie",
-              value: categorie,
-              onChange: setCategorie,
-              options: [
-                { value: ALL_CATEGORIES, label: "Toutes" },
-                ...categories.map((item) => ({ value: item, label: item })),
-              ],
-            },
-            ...(niveaux.length > 0
-              ? [
-                  {
-                    id: "niveau",
-                    label: "Niveau",
-                    value: niveau,
-                    onChange: setNiveau,
-                    options: [
-                      { value: ALL_NIVEAUX, label: "Tous" },
-                      ...niveaux.map((item) => ({ value: item, label: item })),
-                    ],
-                  },
-                ]
-              : []),
-          ]}
-        />
-
-        {filteredFormations.length > 0 ? (
-          <div className="formation-page__grid">
-            {filteredFormations.map((formation) => (
-              <FormationCard
-                key={formation.id}
-                formation={formation}
-                onOpenDetail={setActiveFormation}
-              />
-            ))}
-          </div>
-        ) : (
-          <p className="formation-page__empty">
-            Aucune formation ne correspond à cette recherche pour le moment.
-          </p>
-        )}
-      </div>
-
-      <Modal
-        isOpen={activeFormation !== null}
-        onClose={() => setActiveFormation(null)}
-        titleId="formation-modal-title"
-      >
-        {activeFormation && (
-          <div className="formation-modal">
-            <img
-              src={activeFormation.image ?? ""}
-              alt={activeFormation.titre}
-              className="formation-modal__image"
-            />
-            <div className="formation-modal__body">
-              <span className="formation-modal__categorie">{activeFormation.categorie}</span>
-              <h2 id="formation-modal-title" className="formation-modal__title">
-                {activeFormation.titre}
-              </h2>
-              <p className="formation-modal__description">{activeFormation.description}</p>
-
-              {activeFormation.pointsForts && activeFormation.pointsForts.length > 0 && (
-                <ul className="formation-modal__points">
-                  {activeFormation.pointsForts.map((point) => (
-                    <li key={point}>
-                      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-                        <path d="m5 12 5 5 9-10" />
-                      </svg>
-                      {point}
-                    </li>
-                  ))}
-                </ul>
-              )}
-
-              {(activeFormation.formateur ||
-                activeFormation.duree ||
-                activeFormation.niveau ||
-                activeFormation.prochaineSession ||
-                typeof activeFormation.placesDisponibles === "number") && (
-                <dl className="formation-modal__facts">
-                  {activeFormation.formateur && (
-                    <div>
-                      <dt>Formateur</dt>
-                      <dd>{activeFormation.formateur}</dd>
-                    </div>
-                  )}
-                  {activeFormation.duree && (
-                    <div>
-                      <dt>Durée</dt>
-                      <dd>{activeFormation.duree}</dd>
-                    </div>
-                  )}
-                  {activeFormation.niveau && (
-                    <div>
-                      <dt>Niveau</dt>
-                      <dd>{activeFormation.niveau}</dd>
-                    </div>
-                  )}
-                  {activeFormation.prochaineSession && (
-                    <div>
-                      <dt>Prochaine session</dt>
-                      <dd>{activeFormation.prochaineSession}</dd>
-                    </div>
-                  )}
-                  {typeof activeFormation.placesDisponibles === "number" && (
-                    <div>
-                      <dt>Places disponibles</dt>
-                      <dd>{activeFormation.placesDisponibles}</dd>
-                    </div>
-                  )}
-                </dl>
-              )}
-
-              <a href="/contact" className="formation-modal__cta">
-                S'inscrire à cette formation
-              </a>
-            </div>
-          </div>
-        )}
-      </Modal>
-    </main>
-  );
+    <Modal isOpen={activeFormation !== null} onClose={() => setActiveFormation(null)} titleId="formation-modal-title">{activeFormation && <div className="formation-modal"><img src={activeFormation.image} alt={activeFormation.titre} className="formation-modal__image" /><div className="formation-modal__body"><span className="formation-modal__categorie">{activeFormation.categorie}</span><h2 id="formation-modal-title" className="formation-modal__title">{activeFormation.titre}</h2><p className="formation-modal__description">{activeFormation.description}</p><dl className="formation-modal__facts">{activeFormation.formateur && <div><dt>Formateur</dt><dd>{activeFormation.formateur}</dd></div>}{activeFormation.duree && <div><dt>Durée</dt><dd>{activeFormation.duree}</dd></div>}{activeFormation.prochaineSession && <div><dt>Prochaine session</dt><dd>{activeFormation.prochaineSession}</dd></div>}</dl><Link to="/contact" className="formation-modal__cta">S'inscrire à cette formation</Link></div></div>}</Modal>
+  </main>;
 }

@@ -1,24 +1,34 @@
-/** Formate une date ISO (AAAA-MM-JJ) en libellé long français : « 20 septembre 2026 ». */
+/** Accepte les dates courtes des mocks et les dates ISO complètes de Prisma. */
+function parseDate(value: string): Date | null {
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? null : date;
+}
+
+/** Formate une date en libellé long français. */
 export function formatDateLong(iso: string): string {
+  const date = parseDate(iso);
+  if (!date) return "Date à confirmer";
   return new Intl.DateTimeFormat("fr-FR", {
     day: "numeric",
     month: "long",
     year: "numeric",
-  }).format(new Date(`${iso}T00:00:00`));
+  }).format(date);
 }
 
-/** Formate une date ISO en libellé court pour les badges : « 20 SEPT. ». */
+/** Formate une date en libellé court pour les badges. */
 export function formatDateBadge(iso: string): { day: string; month: string } {
-  const date = new Date(`${iso}T00:00:00`);
+  const date = parseDate(iso);
+  if (!date) return { day: "--", month: "À VENIR" };
   return {
     day: new Intl.DateTimeFormat("fr-FR", { day: "numeric" }).format(date),
     month: new Intl.DateTimeFormat("fr-FR", { month: "short" }).format(date).replace(".", ""),
   };
 }
 
-/** Un événement est « à venir » s'il tombe aujourd'hui ou après. */
+/** Un événement est à venir s'il tombe aujourd'hui ou après. */
 export function isUpcoming(iso: string): boolean {
   const today = new Date();
   today.setHours(0, 0, 0, 0);
-  return new Date(`${iso}T00:00:00`) >= today;
+  const date = parseDate(iso);
+  return date ? date >= today : false;
 }

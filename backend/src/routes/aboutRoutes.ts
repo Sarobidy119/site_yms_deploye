@@ -4,6 +4,8 @@ import { authMiddleware } from "../middlewares/authMiddleware";
 
 export const aboutRoutes = Router();
 
-aboutRoutes.use(authMiddleware);
+// GET public : tout le monde peut lire la page À propos
 aboutRoutes.get("/", getAbout);
-aboutRoutes.put("/", updateAbout);
+
+// PUT protégé : seul un admin connecté peut modifier
+aboutRoutes.put("/", authMiddleware, updateAbout);

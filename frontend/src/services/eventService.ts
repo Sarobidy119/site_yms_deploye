@@ -5,6 +5,10 @@ export function fetchEvents(): Promise<EventItem[]> {
   return apiClient<EventItem[]>("/admin/events");
 }
 
+export function fetchPublicEvents(): Promise<EventItem[]> {
+  return apiClient<EventItem[]>("/events");
+}
+
 export function createEvent(data: EventFormData): Promise<EventItem> {
   return apiClient<EventItem>("/admin/events", {
     method: "POST",

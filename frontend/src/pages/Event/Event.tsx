@@ -1,179 +1,31 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { Link } from "react-router-dom";
 import { PageHero } from "@/components/PageHero/PageHero";
 import { FilterBar } from "@/components/FilterBar/FilterBar";
 import { EventCard } from "@/components/EventCard/EventCard";
 import { Modal } from "@/components/Modal/Modal";
-import { getEvents } from "@/data/events.data";
-import type { EventItem, StatutEvenement } from "@/interfaces/event.types";
+import { useRevealOnScroll } from "@/hooks/useRevealOnScroll";
+import { fetchPublicEvents } from "@/services/eventService";
+import { API_BASE_URL } from "@/config/api";
+import type { EventItem, PublicEventItem, StatutEvenement } from "@/interfaces/event.types";
 import { formatDateLong, isUpcoming } from "@/utils/date";
 import "./Event.css";
+import "./Event-harmonized.css";
 
-const ALL_CATEGORIES = "toutes";
+const FALLBACK_IMAGE = "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1200&q=85";
+const toPublic = (event: EventItem): PublicEventItem => ({ id: String(event.id), nom: event.titre, description: event.description, date: event.date, heure: event.heure || "Horaire à confirmer", lieu: event.lieu || "Lieu à confirmer", image: event.image ? (event.image.startsWith("http") ? event.image : `${API_BASE_URL.replace("/api", "")}${event.image}`) : FALLBACK_IMAGE, categorie: event.categorie || "Événement YMS", publie: event.publie, lienInscription: event.lienInscription || undefined });
 
-/**
- * Page publique « Événements ».
- * Deux onglets (à venir / passés), recherche texte, filtre par
- * catégorie, puis grille de cartes triée chronologiquement. Un clic
- * sur « Voir les détails » ouvre la fiche complète en modale, avec
- * lien d'inscription et éventuel replay vidéo.
- */
 export function Event() {
-  const events = useMemo(() => getEvents(), []);
-
-  const [statut, setStatut] = useState<StatutEvenement>("a-venir");
-  const [search, setSearch] = useState("");
-  const [categorie, setCategorie] = useState(ALL_CATEGORIES);
-  const [activeEvent, setActiveEvent] = useState<EventItem | null>(null);
-
-  const categories = useMemo(() => {
-    const unique = Array.from(new Set(events.map((event) => event.categorie ?? ""))).filter(Boolean);
-    return unique.sort((a, b) => a.localeCompare(b));
-  }, [events]);
-
-  const filteredEvents = useMemo(() => {
-    const query = search.trim().toLowerCase();
-
-    return events
-      .filter((event) => (statut === "a-venir" ? isUpcoming(event.date) : !isUpcoming(event.date)))
-      .filter((event) => {
-        const matchesQuery =
-          query.length === 0 ||
-          (event.nom ?? event.titre ?? "").toLowerCase().includes(query) ||
-          (event.lieu ?? "").toLowerCase().includes(query);
-        const matchesCategorie = categorie === ALL_CATEGORIES || event.categorie === categorie;
-        return matchesQuery && matchesCategorie;
-      })
-      .sort((a, b) =>
-        statut === "a-venir" ? a.date.localeCompare(b.date) : b.date.localeCompare(a.date)
-      );
-  }, [events, statut, search, categorie]);
-
-  return (
-    <main className="page event-page">
-      <PageHero
-        eyebrow="Événements YMS"
-        title="Des rendez-vous qui font grandir la jeunesse"
-        description="Forums, hackathons, journées portes ouvertes… Retrouvez ici tous les événements organisés par Youth Malagasy Service, à venir ou passés."
-      />
-
-      <div className="event-page__content">
-        <div className="event-page__tabs" role="tablist" aria-label="Filtrer par statut">
-          <button
-            type="button"
-            role="tab"
-            aria-selected={statut === "a-venir"}
-            className={`event-page__tab ${statut === "a-venir" ? "event-page__tab--active" : ""}`}
-            onClick={() => setStatut("a-venir")}
-          >
-            À venir
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={statut === "passe"}
-            className={`event-page__tab ${statut === "passe" ? "event-page__tab--active" : ""}`}
-            onClick={() => setStatut("passe")}
-          >
-            Passés
-          </button>
-        </div>
-
-        <FilterBar
-          searchValue={search}
-          onSearchChange={setSearch}
-          searchPlaceholder="Rechercher un événement ou un lieu…"
-          resultCount={filteredEvents.length}
-          resultLabel={filteredEvents.length > 1 ? "événements trouvés" : "événement trouvé"}
-          selects={[
-            {
-              id: "categorie",
-              label: "Catégorie",
-              value: categorie,
-              onChange: setCategorie,
-              options: [
-                { value: ALL_CATEGORIES, label: "Toutes" },
-                ...categories.map((item) => ({ value: item, label: item })),
-              ],
-            },
-          ]}
-        />
-
-        {filteredEvents.length > 0 ? (
-          <div className="event-page__grid">
-            {filteredEvents.map((event) => (
-              <EventCard
-                key={event.id}
-                event={event}
-                isPast={statut === "passe"}
-                onOpenDetail={setActiveEvent}
-              />
-            ))}
-          </div>
-        ) : (
-          <p className="event-page__empty">
-            {statut === "a-venir"
-              ? "Aucun événement à venir ne correspond à cette recherche."
-              : "Aucun événement passé ne correspond à cette recherche."}
-          </p>
-        )}
-      </div>
-
-      <Modal
-        isOpen={activeEvent !== null}
-        onClose={() => setActiveEvent(null)}
-        titleId="event-modal-title"
-      >
-        {activeEvent && (
-          <div className="event-modal">
-            <img src={activeEvent.image ?? ""} alt={activeEvent.nom ?? activeEvent.titre ?? ""} className="event-modal__image" />
-            <div className="event-modal__body">
-              <span className="event-modal__categorie">{activeEvent.categorie}</span>
-              <h2 id="event-modal-title" className="event-modal__title">
-                {activeEvent.nom ?? activeEvent.titre}
-              </h2>
-              <p className="event-modal__description">{activeEvent.description}</p>
-
-              <dl className="event-modal__facts">
-                <div>
-                  <dt>Date</dt>
-                  <dd>{formatDateLong(activeEvent.date)}</dd>
-                </div>
-                <div>
-                  <dt>Heure</dt>
-                  <dd>{activeEvent.heure}</dd>
-                </div>
-                <div>
-                  <dt>Lieu</dt>
-                  <dd>{activeEvent.lieu}</dd>
-                </div>
-              </dl>
-
-              <div className="event-modal__actions">
-                {activeEvent.lienInscription && isUpcoming(activeEvent.date) && (
-                  <a
-                    href={activeEvent.lienInscription}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="event-modal__cta"
-                  >
-                    S'inscrire à l'événement
-                  </a>
-                )}
-                {activeEvent.video && (
-                  <a
-                    href={activeEvent.video}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="event-modal__video-link"
-                  >
-                    ▶ Voir la vidéo
-                  </a>
-                )}
-              </div>
-            </div>
-          </div>
-        )}
-      </Modal>
-    </main>
-  );
+  const [events, setEvents] = useState<PublicEventItem[]>([]); const [loading, setLoading] = useState(true); const [error, setError] = useState(false); const [statut, setStatut] = useState<StatutEvenement>("a-venir"); const [search, setSearch] = useState(""); const [categorie, setCategorie] = useState("toutes"); const [activeEvent, setActiveEvent] = useState<PublicEventItem | null>(null);
+  const agenda = useRevealOnScroll<HTMLElement>(); const rhythm = useRevealOnScroll<HTMLElement>(); const community = useRevealOnScroll<HTMLElement>(); const cta = useRevealOnScroll<HTMLElement>();
+  useEffect(() => { fetchPublicEvents().then((data) => setEvents(data.map(toPublic))).catch(() => setError(true)).finally(() => setLoading(false)); }, []);
+  const categories = useMemo(() => Array.from(new Set(events.map(({ categorie }) => categorie))).sort(), [events]);
+  const filtered = useMemo(() => events.filter((event) => (statut === "a-venir" ? isUpcoming(event.date) : !isUpcoming(event.date)) && (categorie === "toutes" || event.categorie === categorie) && (!search.trim() || `${event.nom} ${event.lieu}`.toLowerCase().includes(search.trim().toLowerCase()))).sort((a, b) => statut === "a-venir" ? a.date.localeCompare(b.date) : b.date.localeCompare(a.date)), [events, statut, categorie, search]);
+  return <main className="event-page"><section className="event-page__hero"><PageHero eyebrow="Événements YMS" title="Des rendez-vous qui font grandir la jeunesse" description="Forums, hackathons, journées portes ouvertes… Retrouvez ici tous les événements organisés par Youth Malagasy Service, à venir ou passés." /></section>
+    <section ref={agenda.ref} className={`event-agenda ${agenda.isVisible ? "is-visible" : ""}`}><div className="event-shell"><div className="event-heading"><p>L’agenda YMS</p><h2>Des moments qui<br /><em>nous rassemblent.</em></h2></div><div className="event-page__tabs" role="tablist"><button type="button" role="tab" aria-selected={statut === "a-venir"} className={statut === "a-venir" ? "event-page__tab event-page__tab--active" : "event-page__tab"} onClick={() => setStatut("a-venir")}>À venir</button><button type="button" role="tab" aria-selected={statut === "passe"} className={statut === "passe" ? "event-page__tab event-page__tab--active" : "event-page__tab"} onClick={() => setStatut("passe")}>Passés</button></div><FilterBar searchValue={search} onSearchChange={setSearch} searchPlaceholder="Rechercher un événement ou un lieu…" resultCount={filtered.length} resultLabel={filtered.length > 1 ? "événements trouvés" : "événement trouvé"} selects={[{ id: "categorie", label: "Catégorie", value: categorie, onChange: setCategorie, options: [{ value: "toutes", label: "Toutes" }, ...categories.map((item) => ({ value: item, label: item }))] }]} />{loading && <p className="event-state">Chargement des événements…</p>}{error && <p className="event-state">Les événements sont momentanément indisponibles.</p>}{!loading && !error && (filtered.length ? <div className="event-page__grid">{filtered.map((event) => <EventCard key={event.id} event={event} isPast={statut === "passe"} onOpenDetail={setActiveEvent} />)}</div> : <p className="event-state">Aucun événement ne correspond à cette recherche.</p>)}</div></section>
+    <section ref={rhythm.ref} className={`event-rhythm ${rhythm.isVisible ? "is-visible" : ""}`}><div className="event-shell"><p className="event-kicker">Un calendrier vivant</p><h2>Chaque rencontre est<br />une <em>impulsion.</em></h2><div className="event-rhythm__cards">{[["01", "Découvrir", "Des univers, des métiers et des personnes inspirantes."], ["02", "Participer", "Prendre la parole, essayer, créer et partager."], ["03", "Se connecter", "Faire naître des projets avec celles et ceux qui vous ressemblent."]].map(([n, title, text]) => <article key={n}><span>{n}</span><h3>{title}</h3><p>{text}</p></article>)}</div></div></section>
+    <section ref={community.ref} className={`event-community ${community.isVisible ? "is-visible" : ""}`}><div className="event-shell event-community__layout"><div className="event-community__content"><p className="event-kicker">L’énergie du collectif</p><h2>Vivre les idées,<br /><em>ensemble.</em></h2><p>Un événement YMS, c’est un lieu où les rencontres deviennent des opportunités et où chaque participation compte.</p><span>YMS · Madagascar</span></div><div className="event-community__image" role="img" aria-label="Public lors d'un événement YMS" /></div></section>
+    <section ref={cta.ref} className={`event-cta ${cta.isVisible ? "is-visible" : ""}`}><div className="event-shell"><div><p className="event-kicker">Une idée à partager ?</p><h2>Construisons le prochain<br /><em>rendez-vous.</em></h2></div><Link to="/contact">Contacter YMS <span>→</span></Link></div></section>
+    <Modal isOpen={activeEvent !== null} onClose={() => setActiveEvent(null)} titleId="event-modal-title">{activeEvent && <div className="event-modal"><img src={activeEvent.image} alt={activeEvent.nom} className="event-modal__image" /><div className="event-modal__body"><span className="event-modal__categorie">{activeEvent.categorie}</span><h2 id="event-modal-title" className="event-modal__title">{activeEvent.nom}</h2><p className="event-modal__description">{activeEvent.description}</p><dl className="event-modal__facts"><div><dt>Date</dt><dd>{formatDateLong(activeEvent.date)}</dd></div><div><dt>Heure</dt><dd>{activeEvent.heure}</dd></div><div><dt>Lieu</dt><dd>{activeEvent.lieu}</dd></div></dl>{activeEvent.lienInscription && isUpcoming(activeEvent.date) && <a href={activeEvent.lienInscription} target="_blank" rel="noreferrer" className="event-modal__cta">S'inscrire à l'événement</a>}</div></div>}</Modal>
+  </main>;
 }
