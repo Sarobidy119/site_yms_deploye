@@ -25,7 +25,7 @@ export function EventCard({ event, isPast, onOpenDetail }: EventCardProps) {
 
       <div className="event-card__body">
         <span className="event-card__categorie">{event.categorie}</span>
-        <h3 className="event-card__title">{event.nom ?? event.titre}</h3>
+        <h3 className="event-card__title">{event.nom}</h3>
         <p className="event-card__description">{event.description}</p>
 
         <ul className="event-card__meta">
