@@ -1,0 +1,6 @@
+-- Données initiales publiées : elles peuvent ensuite être gérées depuis /admin/opportunities.
+INSERT INTO "opportunities" ("titre", "description", "type", "organisation", "lieu", "dateLimite", "lienCandidature", "statut", "updatedAt") VALUES
+('Casting : visages de la nouvelle campagne YMS', 'Participez à une campagne qui célèbre les talents, les parcours et l’énergie de la jeunesse malgache.', 'CONCOURS', 'Youth Malagasy Service', 'Antananarivo', '2026-10-15 23:59:59', '/contact', 'PUBLISHED', CURRENT_TIMESTAMP),
+('Stage en communication digitale', 'Accompagnez notre équipe sur la création de contenus, la couverture d’événements et les réseaux sociaux.', 'STAGE', 'Youth Malagasy Service', 'Antananarivo · Hybride', '2026-10-30 23:59:59', '/contact', 'PUBLISHED', CURRENT_TIMESTAMP),
+('Formation : prendre la parole avec impact', 'Une formation pratique pour gagner en confiance, structurer vos idées et faire entendre votre voix.', 'PROGRAMME', 'YMS Academy', 'Antananarivo', '2026-11-08 23:59:59', '/contact', 'PUBLISHED', CURRENT_TIMESTAMP),
+('Devenez bénévole sur nos événements', 'Rejoignez une équipe engagée et contribuez à des événements utiles, ouverts et mémorables.', 'VOLONTARIAT', 'Youth Malagasy Service', 'Madagascar', NULL, '/contact', 'PUBLISHED', CURRENT_TIMESTAMP);
