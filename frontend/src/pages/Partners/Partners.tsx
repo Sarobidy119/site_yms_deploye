@@ -12,32 +12,12 @@ import type {
 import "./Partners.css";
 
 const API_ORIGIN = "http://localhost:4000";
+const ITEMS_PER_PAGE = 3; // On affiche exactement 3 partenaires par page !
 
-const CATEGORY_LABELS: Record<
-  PublicPartner["categorie"],
-  "Entreprise" | "Institutionnel" | "Éducatif"
-> = {
+const CATEGORY_LABELS: Record<PublicPartner["categorie"], string> = {
   ENTREPRISE: "Entreprise",
   INSTITUTIONNEL: "Institutionnel",
   EDUCATIF: "Éducatif",
-};
-
-const getCategoryClass = (
-  categorie: PublicPartner["categorie"]
-) => {
-  switch (categorie) {
-    case "ENTREPRISE":
-      return "category-business";
-
-    case "INSTITUTIONNEL":
-      return "category-institution";
-
-    case "EDUCATIF":
-      return "category-education";
-
-    default:
-      return "";
-  }
 };
 
 const getInitials = (name: string) =>
@@ -49,10 +29,64 @@ const getInitials = (name: string) =>
     .join("");
 
 /* =========================================================
-   PARTNER CARD
+   COMPOSANT BOUTONS DE PAGINATION (1 2 3...)
 ========================================================= */
 
-const PartnerCard = ({
+const PaginationControls = ({
+  currentPage,
+  totalPages,
+  onPageChange,
+}: {
+  currentPage: number;
+  totalPages: number;
+  onPageChange: (page: number) => void;
+}) => {
+  if (totalPages <= 1) return null;
+
+  return (
+    <div className="pagination-container">
+      <button
+        type="button"
+        className="page-btn page-btn-nav"
+        disabled={currentPage === 1}
+        onClick={() => onPageChange(currentPage - 1)}
+        style={{ opacity: currentPage === 1 ? 0.4 : 1 }}
+      >
+        ← Précédent
+      </button>
+
+      {Array.from({ length: totalPages }, (_, index) => {
+        const pageNumber = index + 1;
+        return (
+          <button
+            key={pageNumber}
+            type="button"
+            className={`page-btn ${currentPage === pageNumber ? "active" : ""}`}
+            onClick={() => onPageChange(pageNumber)}
+          >
+            {pageNumber}
+          </button>
+        );
+      })}
+
+      <button
+        type="button"
+        className="page-btn page-btn-nav"
+        disabled={currentPage === totalPages}
+        onClick={() => onPageChange(currentPage + 1)}
+        style={{ opacity: currentPage === totalPages ? 0.4 : 1 }}
+      >
+        Suivant →
+      </button>
+    </div>
+  );
+};
+
+/* =========================================================
+   CARTE EN FORME DE ROND
+========================================================= */
+
+const PartnerCardRound = ({
   partner,
   onDiscover,
 }: {
@@ -60,24 +94,56 @@ const PartnerCard = ({
   onDiscover: (partner: PublicPartner) => void;
 }) => {
   return (
-    <article className="partner-card">
-      <div className="partner-logo">
+    <article className="partner-card-round" onClick={() => onDiscover(partner)}>
+      <div className="partner-logo-mini">
         {partner.logo ? (
-          <img
-            src={`${API_ORIGIN}${partner.logo}`}
-            alt={partner.nom}
-          />
+          <img src={`${API_ORIGIN}${partner.logo}`} alt={partner.nom} />
         ) : (
-          <span>{getInitials(partner.nom)}</span>
+          <span className="partner-logo-placeholder" style={{ fontSize: "20px" }}>
+            {getInitials(partner.nom)}
+          </span>
         )}
       </div>
 
-      <div className="partner-card-content">
-        <span
-          className={`partner-category ${getCategoryClass(
-            partner.categorie
-          )}`}
-        >
+      <span className="partner-badge">
+        {CATEGORY_LABELS[partner.categorie]}
+      </span>
+
+      <h3>{partner.nom}</h3>
+
+      <button type="button" className="btn-discover">
+        Découvrir
+        <span className="arrow">→</span>
+      </button>
+    </article>
+  );
+};
+
+/* =========================================================
+   CARTE LUXUEUSE (RECTANGLE POUR CATÉGORIES)
+========================================================= */
+
+const PartnerCardLuxury = ({
+  partner,
+  onDiscover,
+}: {
+  partner: PublicPartner;
+  onDiscover: (partner: PublicPartner) => void;
+}) => {
+  return (
+    <article className="partner-card-luxury-scroll">
+      <div className="partner-logo-circle">
+        {partner.logo ? (
+          <img src={`${API_ORIGIN}${partner.logo}`} alt={partner.nom} />
+        ) : (
+          <span className="partner-logo-placeholder">
+            {getInitials(partner.nom)}
+          </span>
+        )}
+      </div>
+
+      <div className="partner-info">
+        <span className="partner-badge">
           {CATEGORY_LABELS[partner.categorie]}
         </span>
 
@@ -85,16 +151,16 @@ const PartnerCard = ({
 
         <p>
           {partner.description ||
-            "Partenaire de Youth Malagasy Service."}
+            "Partenaire stratégique engagé aux côtés de YMS pour soutenir l'excellence de la jeunesse."}
         </p>
 
         <button
           type="button"
-          className="partner-link"
+          className="btn-discover"
           onClick={() => onDiscover(partner)}
         >
-          Découvrir
-          <span>→</span>
+          Découvrir le partenaire
+          <span className="arrow">→</span>
         </button>
       </div>
     </article>
@@ -102,62 +168,118 @@ const PartnerCard = ({
 };
 
 /* =========================================================
-   PARTNER SECTION
+   SECTION "ILS NOUS FONT CONFIANCE" AVEC PAGINATION (3 PAR PAGE)
 ========================================================= */
 
-const PartnerSection = ({
-  title,
-  description,
-  categorie,
+const AllPartnersSection = ({
   partners,
   onDiscover,
 }: {
-  title: string;
-  description: string;
-  categorie: PublicPartner["categorie"];
   partners: PublicPartner[];
   onDiscover: (partner: PublicPartner) => void;
 }) => {
-  if (partners.length === 0) return null;
+  const [currentPage, setCurrentPage] = useState(1);
+
+  const totalPages = Math.ceil(partners.length / ITEMS_PER_PAGE);
+  const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
+  const currentPartners = partners.slice(startIndex, startIndex + ITEMS_PER_PAGE);
 
   return (
-    <section className="partners-category-section">
-      <div className="partners-section-heading">
-        <div className="heading-icon">
-          {categorie === "ENTREPRISE" && "▣"}
-          {categorie === "INSTITUTIONNEL" && "◆"}
-          {categorie === "EDUCATIF" && "✦"}
+    <section id="all-partners" className="partners-section">
+      <div className="partners-container">
+        <div className="section-header-center">
+          <span className="section-tag">ÉCOSYSTÈME D'EXCELLENCE</span>
+          <h2>
+            Ils nous font <span>Confiance</span>
+          </h2>
+          <p>
+            Découvrez les entreprises et institutions visionnaires qui soutiennent nos actions au quotidien.
+          </p>
         </div>
 
-        <div>
-          <span className="section-label">
-            NOS PARTENAIRES
-          </span>
-
-          <h2>{title}</h2>
-
-          <p>{description}</p>
+        {/* AFFICHAGE DES 3 CARTES RONDES DE LA PAGE ACTIVE */}
+        <div className="partners-circle-grid">
+          {currentPartners.map((partner) => (
+            <PartnerCardRound
+              key={partner.id}
+              partner={partner}
+              onDiscover={onDiscover}
+            />
+          ))}
         </div>
-      </div>
 
-      <div className="partners-grid">
-        {partners.map((partner) => (
-          <PartnerCard
-            key={partner.id}
-            partner={partner}
-            onDiscover={onDiscover}
-          />
-        ))}
+        {/* BOUTONS DE PAGINATION 1 2 3... */}
+        <PaginationControls
+          currentPage={currentPage}
+          totalPages={totalPages}
+          onPageChange={setCurrentPage}
+        />
       </div>
     </section>
   );
 };
 
 /* =========================================================
-   PARTNER DETAIL MODAL
+   SECTION CATÉGORIE AVEC PAGINATION (3 PAR PAGE)
 ========================================================= */
 
-const PartnerDetailModal = ({
+const PartnerCategorySection = ({
+  title,
+  subtitle,
+  partners,
+  onDiscover,
+}: {
+  title: string;
+  subtitle: string;
+  partners: PublicPartner[];
+  onDiscover: (partner: PublicPartner) => void;
+}) => {
+  const [currentPage, setCurrentPage] = useState(1);
+
+  if (partners.length === 0) return null;
+
+  const totalPages = Math.ceil(partners.length / ITEMS_PER_PAGE);
+  const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
+  const currentPartners = partners.slice(startIndex, startIndex + ITEMS_PER_PAGE);
+
+  return (
+    <section className="partners-section partners-section-alt">
+      <div className="partners-container">
+        <div className="category-header">
+          <div className="category-header-text">
+            <span className="section-tag">CATÉGORIE</span>
+            <h2>{title}</h2>
+            <p>{subtitle}</p>
+          </div>
+        </div>
+
+        {/* GRILLE DES 3 PARTENAIRES DE LA PAGE ACTIVE */}
+        <div className="partners-category-grid">
+          {currentPartners.map((partner) => (
+            <PartnerCardLuxury
+              key={partner.id}
+              partner={partner}
+              onDiscover={onDiscover}
+            />
+          ))}
+        </div>
+
+        {/* BOUTONS DE PAGINATION 1 2 3... */}
+        <PaginationControls
+          currentPage={currentPage}
+          totalPages={totalPages}
+          onPageChange={setCurrentPage}
+        />
+      </div>
+    </section>
+  );
+};
+
+/* =========================================================
+   MODAL DETAIL
+========================================================= */
+
+const PartnerModal = ({
   partner,
   onClose,
 }: {
@@ -165,63 +287,53 @@ const PartnerDetailModal = ({
   onClose: () => void;
 }) => {
   return (
-    <div
-      className="partner-modal-overlay"
-      onClick={onClose}
-    >
-      <div
-        className="partner-modal"
-        onClick={(e) => e.stopPropagation()}
-      >
+    <div className="partner-modal-overlay" onClick={onClose}>
+      <div className="partner-modal-card" onClick={(e) => e.stopPropagation()}>
         <button
           type="button"
           className="partner-modal-close"
           onClick={onClose}
-          aria-label="Fermer"
         >
           ✕
         </button>
 
-        <div className="partner-modal-logo">
+        <div className="partner-logo-circle" style={{ width: "100px", height: "100px", margin: "0 auto 20px" }}>
           {partner.logo ? (
-            <img
-              src={`${API_ORIGIN}${partner.logo}`}
-              alt={partner.nom}
-            />
+            <img src={`${API_ORIGIN}${partner.logo}`} alt={partner.nom} />
           ) : (
-            <span>{getInitials(partner.nom)}</span>
+            <span className="partner-logo-placeholder" style={{ fontSize: "28px" }}>
+              {getInitials(partner.nom)}
+            </span>
           )}
         </div>
 
-        <span
-          className={`partner-category ${getCategoryClass(
-            partner.categorie
-          )}`}
-        >
+        <span className="partner-badge">
           {CATEGORY_LABELS[partner.categorie]}
         </span>
 
-        <h3>{partner.nom}</h3>
+        <h3 style={{ fontFamily: "var(--font-serif)", fontSize: "28px", margin: "10px 0 15px", color: "#fff" }}>
+          {partner.nom}
+        </h3>
 
-        <p>
+        <p style={{ color: "var(--text-sub)", fontSize: "15px", lineHeight: "1.7", marginBottom: "30px" }}>
           {partner.description ||
-            "Partenaire de Youth Malagasy Service."}
+            "Partenaire d'excellence engagé à nos côtés pour le développement des compétences de la jeunesse."}
         </p>
 
         {partner.siteWeb ? (
           <a
-            className="partner-modal-website"
             href={partner.siteWeb}
             target="_blank"
             rel="noreferrer"
+            className="btn-gold-primary"
+            style={{ display: "inline-block" }}
           >
-            Visiter le site web
-            <span>→</span>
+            Visiter le site officiel →
           </a>
         ) : (
-          <p className="partner-modal-no-website">
-            Ce partenaire n'a pas encore de site web.
-          </p>
+          <span style={{ color: "var(--text-sub)", fontStyle: "italic", fontSize: "13px" }}>
+            Aucun site web disponible pour ce partenaire.
+          </span>
         )}
       </div>
     </div>
@@ -233,427 +345,151 @@ const PartnerDetailModal = ({
 ========================================================= */
 
 const DEFAULT_BECOME_PARTNER: PublicBecomePartner = {
-  titre: "Devenez partenaire de YMS",
-
+  titre: "Devenez Partenaire de YMS",
   description:
-    "Ensemble, créons davantage d'opportunités pour les jeunes. Rejoignez les entreprises, institutions et acteurs éducatifs qui s'engagent aux côtés de YMS.",
-
-  boutonTexte: "Devenir partenaire",
-
+    "Rejoignez notre écosystème d'excellence et participez activement à la création d'opportunités pour la jeunesse malgache.",
+  boutonTexte: "Devenir Partenaire",
   boutonLien: "/contact",
 };
 
 /* =========================================================
-   MAIN COMPONENT
+   PAGE PRINCIPALE
 ========================================================= */
 
 const Partners = () => {
-  const [grouped, setGrouped] =
-    useState<GroupedPartners | null>(null);
-
-  const [becomePartner, setBecomePartner] =
-    useState<PublicBecomePartner | null>(null);
-
-  const [isLoading, setIsLoading] =
-    useState(true);
-
-  const [error, setError] =
-    useState<string | null>(null);
-
-  const [selectedPartner, setSelectedPartner] =
-    useState<PublicPartner | null>(null);
-
-  /* =======================================================
-     LOAD DATA
-  ======================================================= */
+  const [grouped, setGrouped] = useState<GroupedPartners | null>(null);
+  const [becomePartner, setBecomePartner] = useState<PublicBecomePartner | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+  const [selectedPartner, setSelectedPartner] = useState<PublicPartner | null>(null);
 
   useEffect(() => {
-    Promise.all([
-      fetchPublicPartners(),
-      fetchPublicBecomePartner(),
-    ])
+    Promise.all([fetchPublicPartners(), fetchPublicBecomePartner()])
       .then(([partnersData, becomePartnerData]) => {
         setGrouped(partnersData);
         setBecomePartner(becomePartnerData);
       })
       .catch(() => {
-        setError(
-          "Impossible de charger les partenaires pour le moment."
-        );
+        setError("Impossible de charger la liste des partenaires pour le moment.");
       })
       .finally(() => {
         setIsLoading(false);
       });
   }, []);
 
-  const cta =
-    becomePartner ?? DEFAULT_BECOME_PARTNER;
-
-  const isExternalLink =
-    cta.boutonLien?.startsWith("http");
+  const cta = becomePartner ?? DEFAULT_BECOME_PARTNER;
 
   return (
     <main className="partners-page">
-
-      {/* =====================================================
-          HERO
-      ===================================================== */}
-
+      {/* HERO SECTION */}
       <section className="partners-hero">
-        <div className="hero-decoration hero-decoration-one" />
-        <div className="hero-decoration hero-decoration-two" />
-        <div className="hero-decoration hero-decoration-three" />
+        <div className="hero-gold-waves" />
 
         <div className="partners-container hero-content">
+          <span className="hero-badge">YOUTH MALAGASY SERVICE</span>
 
-          <div className="hero-text">
+          <h1 className="hero-title">
+            Construisons ensemble <br />
+            <span className="cursive-gold">l'Avenir</span> de la Jeunesse
+          </h1>
 
-            <div className="breadcrumb">
-              <span>Accueil</span>
-              <span>/</span>
-              <strong>Partenaires</strong>
-            </div>
+          <p className="hero-subtitle">
+            YMS s’associe aux plus grandes entreprises, institutions et établissements d’enseignement
+            afin de bâtir un réseau d'excellence au service de la jeunesse.
+          </p>
 
-            <span className="hero-label">
-              NOS PARTENAIRES
-            </span>
-
-            <h1>
-              Construisons ensemble
-              <span>
-                {" "}
-                l'avenir de la jeunesse.
-              </span>
-            </h1>
-
-            <p>
-              YMS collabore avec des entreprises, des
-              institutions et des établissements éducatifs
-              engagés pour offrir davantage d'opportunités
-              aux jeunes malgaches.
-            </p>
-
-            <div className="hero-line">
-              <span />
-              <span />
-              <span />
-            </div>
-
+          <div className="hero-buttons-centered">
+            <a href="#all-partners" className="btn-gold-primary">
+              Explorer les Partenaires
+            </a>
           </div>
-
-          {/* =================================================
-              HERO VISUAL
-          ================================================= */}
-
-          <div className="hero-visual">
-
-            <div className="hero-circle hero-circle-large">
-
-              <div className="hero-circle hero-circle-medium">
-
-                <div className="hero-circle hero-circle-small">
-                  <span>YMS</span>
-                </div>
-
-              </div>
-
-            </div>
-
-            <div className="floating-card floating-card-one">
-
-              <span>✦</span>
-
-              <div>
-                <strong>
-                  Collaboration
-                </strong>
-
-                <small>
-                  Créer ensemble
-                </small>
-              </div>
-
-            </div>
-
-            <div className="floating-card floating-card-two">
-
-              <span>◆</span>
-
-              <div>
-                <strong>
-                  Opportunités
-                </strong>
-
-                <small>
-                  Pour les jeunes
-                </small>
-              </div>
-
-            </div>
-
-          </div>
-
         </div>
       </section>
 
-      {/* =====================================================
-          LOADING
-      ===================================================== */}
-
+      {/* CHARGEMENT */}
       {isLoading && (
-        <section className="partners-overview">
-          <div className="partners-container">
-            <p style={{ textAlign: "center" }}>
-              Chargement des partenaires...
-            </p>
-          </div>
+        <section className="partners-section">
+          <p style={{ textAlign: "center", color: "var(--gold-primary)" }}>
+            Chargement de notre réseau de partenaires...
+          </p>
         </section>
       )}
 
-      {/* =====================================================
-          ERROR
-      ===================================================== */}
-
+      {/* ERREUR */}
       {error && (
-        <section className="partners-overview">
-          <div className="partners-container">
-            <p
-              style={{
-                textAlign: "center",
-                color: "#b91c1c",
-              }}
-            >
-              {error}
-            </p>
-          </div>
+        <section className="partners-section">
+          <p style={{ textAlign: "center", color: "#ef4444" }}>{error}</p>
         </section>
       )}
 
-      {/* =====================================================
-          PARTNERS CONTENT
-      ===================================================== */}
-
+      {/* PARTENAIRES AVEC PAGINATION */}
       {!isLoading && !error && grouped && (
         <>
+          {/* TOUS LES PARTENAIRES (CADRES RONDS + BOUTONS 1 2 3) */}
+          <AllPartnersSection
+            partners={grouped.tous}
+            onDiscover={setSelectedPartner}
+          />
 
-          {/* =================================================
-              OVERVIEW
-          ================================================= */}
-
-          {grouped.tous.length > 0 && (
-            <section className="partners-overview">
-
-              <div className="partners-container">
-
-                <div className="section-title-centered">
-
-                  <span className="section-label">
-                    NOTRE RÉSEAU
-                  </span>
-
-                  <h2>
-                    Ils nous font confiance
-                  </h2>
-
-                  <div className="gold-divider">
-                    <span />
-                    <i />
-                    <span />
-                  </div>
-
-                  <p>
-                    Découvrez les organisations qui
-                    accompagnent YMS dans sa mission
-                    de développement des talents et
-                    des opportunités pour la jeunesse.
-                  </p>
-
-                </div>
-
-                <div className="partners-grid overview-grid">
-
-                  {grouped.tous.map((partner) => (
-                    <PartnerCard
-                      key={partner.id}
-                      partner={partner}
-                      onDiscover={setSelectedPartner}
-                    />
-                  ))}
-
-                </div>
-
-              </div>
-
-            </section>
-          )}
-
-          {/* =================================================
-              EMPTY STATE
-          ================================================= */}
-
-          {grouped.tous.length === 0 && (
-            <section className="partners-overview">
-
-              <div className="partners-container">
-
-                <p style={{ textAlign: "center" }}>
-                  Aucun partenaire n'est publié
-                  pour le moment.
-                </p>
-
-              </div>
-
-            </section>
-          )}
-
-          {/* =================================================
-              ENTREPRISES
-          ================================================= */}
-
-          <PartnerSection
-            categorie="ENTREPRISE"
-            title="Partenaires entreprises"
-            description="Des entreprises engagées aux côtés de la jeunesse pour favoriser l'emploi, l'expérience professionnelle et l'entrepreneuriat."
+          {/* CATÉGORIES AVEC BOUTONS 1 2 3 */}
+          <PartnerCategorySection
+            title="Partenaires Entreprises"
+            subtitle="Acteurs économiques majeurs favorisant l'insertion professionnelle et le soutien aux projets innovants."
             partners={grouped.entreprise}
             onDiscover={setSelectedPartner}
           />
 
-          {/* =================================================
-              INSTITUTIONNELS
-          ================================================= */}
-
-          <PartnerSection
-            categorie="INSTITUTIONNEL"
-            title="Partenaires institutionnels"
-            description="Des institutions qui contribuent au développement de projets et d'initiatives en faveur de la jeunesse malgache."
+          <PartnerCategorySection
+            title="Partenaires Institutionnels"
+            subtitle="Institutions publiques et internationales appuyant notre mission d'impact national."
             partners={grouped.institutionnel}
             onDiscover={setSelectedPartner}
           />
 
-          {/* =================================================
-              ÉDUCATIFS
-          ================================================= */}
-
-          <PartnerSection
-            categorie="EDUCATIF"
-            title="Partenaires éducatifs"
-            description="Des acteurs de l'éducation qui participent au développement des compétences et des talents des jeunes."
+          <PartnerCategorySection
+            title="Partenaires Éducatifs"
+            subtitle="Universités et centres de formation formant les leaders et talents de demain."
             partners={grouped.educatif}
             onDiscover={setSelectedPartner}
           />
-
         </>
       )}
 
-      {/* =====================================================
-          CTA — DEVENIR PARTENAIRE
-      ===================================================== */}
+      {/* SECTION CTA */}
+      <section className="cta-section-luxury">
+        <div className="cta-bg-glow" />
 
-      <section className="become-partner">
-
-        <div className="cta-decoration cta-decoration-one" />
-        <div className="cta-decoration cta-decoration-two" />
-
-        <div className="partners-container">
-
-          <div className="cta-content">
-
-            <span className="hero-label">
-              REJOIGNEZ NOTRE RÉSEAU
-            </span>
-
+        <div className="partners-container cta-grid">
+          <div className="cta-text">
+            <span className="section-tag">REJOIGNEZ-NOUS</span>
             <h2>{cta.titre}</h2>
+            <p>{cta.description}</p>
 
-            {cta.description && (
-              <p>{cta.description}</p>
-            )}
-
-            {/* =================================================
-                BENEFITS
-            ================================================= */}
-
-            <div className="cta-benefits">
-
-              <div>
-                <span>✓</span>
-                <p>
-                  Valoriser votre engagement
-                </p>
+            <div className="cta-features">
+              <div className="cta-feature-item">
+                <span>✦</span>
+                <span>Un rayonnement de votre marque auprès de la jeunesse</span>
               </div>
-
-              <div>
-                <span>✓</span>
-                <p>
-                  Participer à des initiatives jeunesse
-                </p>
+              <div className="cta-feature-item">
+                <span>✦</span>
+                <span>Un engagement RSE fort et mesurable</span>
               </div>
-
-              <div>
-                <span>✓</span>
-                <p>
-                  Créer des opportunités professionnelles
-                </p>
-              </div>
-
             </div>
 
-            {/* =================================================
-                CTA BUTTON
-            ================================================= */}
-
-            {cta.boutonTexte &&
-              cta.boutonLien &&
-              (isExternalLink ? (
-                <a
-                  className="cta-button"
-                  href={cta.boutonLien}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  {cta.boutonTexte}
-                  <span>→</span>
-                </a>
-              ) : (
-                <Link
-                  className="cta-button"
-                  to={cta.boutonLien}
-                >
-                  {cta.boutonTexte}
-                  <span>→</span>
-                </Link>
-              ))}
-
+            <Link to={cta.boutonLien || "/contact"} className="btn-gold-primary">
+              {cta.boutonTexte || "Devenir Partenaire"} →
+            </Link>
           </div>
-
-          {/* =================================================
-              CTA SYMBOL
-          ================================================= */}
-
-          <div className="cta-symbol">
-
-            <div className="cta-ring ring-one" />
-            <div className="cta-ring ring-two" />
-
-            <div className="cta-ring ring-three">
-              <span>YMS</span>
-            </div>
-
-          </div>
-
         </div>
       </section>
 
-      {/* =====================================================
-          PARTNER DETAIL MODAL
-      ===================================================== */}
-
+      {/* MODAL DETAIL */}
       {selectedPartner && (
-        <PartnerDetailModal
+        <PartnerModal
           partner={selectedPartner}
           onClose={() => setSelectedPartner(null)}
         />
       )}
-
     </main>
   );
 };

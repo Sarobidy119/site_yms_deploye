@@ -1,8 +1,3 @@
-/**
- * Contrat de données pour un événement.
- * Utilisé par la partie publique et l'administration.
- */
-
 export type EventStatus =
   | "DRAFT"
   | "UPCOMING"
@@ -10,38 +5,21 @@ export type EventStatus =
   | "COMPLETED"
   | "CANCELLED";
 
-export type StatutEvenement = "a-venir" | "passe";
-
 export interface EventItem {
   id: number;
-
-  // Informations principales
-  nom?: string;
   titre: string;
   description: string;
-
-  // Date et lieu
   date: string;
   heure: string | null;
   lieu: string | null;
-
-  // Informations supplémentaires
   organisateur: string | null;
   categorie: string | null;
   nombrePlaces: number | null;
-
-  // Médias
-  image: string | null;
-  video?: string | null;
-
-  // Inscription
   lienInscription: string | null;
-
-  // Publication / statut
+  image: string | null;
+  video: string | null;
   statut: EventStatus;
   publie: boolean;
-
-  // Informations backend
   createdAt: string;
   updatedAt: string;
 }
@@ -57,6 +35,7 @@ export interface EventFormData {
   nombrePlaces: number | null;
   lienInscription: string | null;
   image: string | null;
+  video: string | null;
   statut: EventStatus;
   publie: boolean;
 }
