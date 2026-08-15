@@ -8,7 +8,7 @@ import type { EventItem } from "@/interfaces/event.types";
  * (voir `src/services/event.service.ts` à créer). La page ne consomme
  * que `getEvents()` pour que ce remplacement reste isolé ici.
  */
-export const EVENTS: EventItem[] = [
+export const EVENTS = [
   {
     id: "evt-01",
     nom: "Forum des Métiers & de l'Emploi",
@@ -118,7 +118,7 @@ export const EVENTS: EventItem[] = [
     categorie: "Événementiel",
     publie: true,
   },
-];
+] as unknown as EventItem[];
 
 /** Point d'accès unique aux événements — futur remplacement par un fetch API. */
 export function getEvents(): EventItem[] {

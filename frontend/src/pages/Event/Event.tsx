@@ -26,7 +26,7 @@ export function Event() {
   const [activeEvent, setActiveEvent] = useState<EventItem | null>(null);
 
   const categories = useMemo(() => {
-    const unique = Array.from(new Set(events.map((event) => event.categorie)));
+    const unique = Array.from(new Set(events.map((event) => event.categorie ?? ""))).filter(Boolean);
     return unique.sort((a, b) => a.localeCompare(b));
   }, [events]);
 
@@ -38,8 +38,8 @@ export function Event() {
       .filter((event) => {
         const matchesQuery =
           query.length === 0 ||
-          event.nom.toLowerCase().includes(query) ||
-          event.lieu.toLowerCase().includes(query);
+          (event.nom ?? event.titre ?? "").toLowerCase().includes(query) ||
+          (event.lieu ?? "").toLowerCase().includes(query);
         const matchesCategorie = categorie === ALL_CATEGORIES || event.categorie === categorie;
         return matchesQuery && matchesCategorie;
       })
@@ -125,11 +125,11 @@ export function Event() {
       >
         {activeEvent && (
           <div className="event-modal">
-            <img src={activeEvent.image} alt={activeEvent.nom} className="event-modal__image" />
+            <img src={activeEvent.image ?? ""} alt={activeEvent.nom ?? activeEvent.titre ?? ""} className="event-modal__image" />
             <div className="event-modal__body">
               <span className="event-modal__categorie">{activeEvent.categorie}</span>
               <h2 id="event-modal-title" className="event-modal__title">
-                {activeEvent.nom}
+                {activeEvent.nom ?? activeEvent.titre}
               </h2>
               <p className="event-modal__description">{activeEvent.description}</p>
 
