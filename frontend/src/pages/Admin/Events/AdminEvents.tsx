@@ -23,6 +23,7 @@ const EMPTY_FORM: EventFormData = {
   nombrePlaces: null,
   lienInscription: null,
   image: null,
+  video: null,
   statut: "DRAFT",
   publie: false,
 };
@@ -84,6 +85,7 @@ export function AdminEvents() {
       nombrePlaces: event.nombrePlaces,
       lienInscription: event.lienInscription,
       image: event.image,
+      video: event.video,
       statut: event.statut,
       publie: event.publie,
     });

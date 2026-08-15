@@ -8,6 +8,8 @@ export type EventStatus =
 export interface EventItem {
   id: number;
   titre: string;
+  /** Alias historique conservé pour les composants publics existants. */
+  nom?: string;
   description: string;
   date: string;
   heure: string | null;
@@ -23,6 +25,9 @@ export interface EventItem {
   createdAt: string;
   updatedAt: string;
 }
+
+/** Filtre d'affichage employé par la page publique des événements. */
+export type StatutEvenement = "a-venir" | "passe";
 
 export interface EventFormData {
   titre: string;
