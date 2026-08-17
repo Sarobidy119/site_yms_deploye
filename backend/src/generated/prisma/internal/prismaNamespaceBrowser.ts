@@ -57,7 +57,6 @@ export const ModelName = {
   Formation: 'Formation',
   Event: 'Event',
   Partner: 'Partner',
-  BecomePartner: 'BecomePartner',
   Media: 'Media',
   Hero: 'Hero',
   About: 'About'
@@ -155,13 +154,8 @@ export const EventScalarFieldEnum = {
   date: 'date',
   heure: 'heure',
   lieu: 'lieu',
-  organisateur: 'organisateur',
-  categorie: 'categorie',
-  nombrePlaces: 'nombrePlaces',
-  lienInscription: 'lienInscription',
   image: 'image',
   statut: 'statut',
-  publie: 'publie',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -172,7 +166,6 @@ export type EventScalarFieldEnum = (typeof EventScalarFieldEnum)[keyof typeof Ev
 export const PartnerScalarFieldEnum = {
   id: 'id',
   nom: 'nom',
-  categorie: 'categorie',
   description: 'description',
   logo: 'logo',
   siteWeb: 'siteWeb',
@@ -183,19 +176,6 @@ export const PartnerScalarFieldEnum = {
 } as const
 
 export type PartnerScalarFieldEnum = (typeof PartnerScalarFieldEnum)[keyof typeof PartnerScalarFieldEnum]
-
-
-export const BecomePartnerScalarFieldEnum = {
-  id: 'id',
-  titre: 'titre',
-  description: 'description',
-  boutonTexte: 'boutonTexte',
-  boutonLien: 'boutonLien',
-  actif: 'actif',
-  updatedAt: 'updatedAt'
-} as const
-
-export type BecomePartnerScalarFieldEnum = (typeof BecomePartnerScalarFieldEnum)[keyof typeof BecomePartnerScalarFieldEnum]
 
 
 export const MediaScalarFieldEnum = {
@@ -215,18 +195,10 @@ export const HeroScalarFieldEnum = {
   id: 'id',
   titre: 'titre',
   sousTitre: 'sousTitre',
-  introTitre: 'introTitre',
-  sectionTitre: 'sectionTitre',
-  description: 'description',
-  images: 'images',
   mediaType: 'mediaType',
   mediaUrl: 'mediaUrl',
   boutonTexte: 'boutonTexte',
   boutonLien: 'boutonLien',
-  boutonSecondaireTexte: 'boutonSecondaireTexte',
-  boutonSecondaireLien: 'boutonSecondaireLien',
-  decouvrirTexte: 'decouvrirTexte',
-  decouvrirLien: 'decouvrirLien',
   actif: 'actif',
   updatedAt: 'updatedAt'
 } as const
@@ -256,14 +228,6 @@ export const SortOrder = {
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
 
 
-export const NullableJsonNullValueInput = {
-  DbNull: DbNull,
-  JsonNull: JsonNull
-} as const
-
-export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
-
-
 export const QueryMode = {
   default: 'default',
   insensitive: 'insensitive'
@@ -278,13 +242,4 @@ export const NullsOrder = {
 } as const
 
 export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
-
-
-export const JsonNullValueFilter = {
-  DbNull: DbNull,
-  JsonNull: JsonNull,
-  AnyNull: AnyNull
-} as const
-
-export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
 
