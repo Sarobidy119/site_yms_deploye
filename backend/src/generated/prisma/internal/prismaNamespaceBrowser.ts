@@ -60,6 +60,7 @@ export const ModelName = {
   BecomePartner: 'BecomePartner',
   Media: 'Media',
   Hero: 'Hero',
+  TeamMember: 'TeamMember',
   About: 'About'
 } as const
 
@@ -224,6 +225,23 @@ export const HeroScalarFieldEnum = {
 } as const
 
 export type HeroScalarFieldEnum = (typeof HeroScalarFieldEnum)[keyof typeof HeroScalarFieldEnum]
+
+
+export const TeamMemberScalarFieldEnum = {
+  id: 'id',
+  nom: 'nom',
+  prenom: 'prenom',
+  poste: 'poste',
+  photo: 'photo',
+  linkedin: 'linkedin',
+  bio: 'bio',
+  ordre: 'ordre',
+  statut: 'statut',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type TeamMemberScalarFieldEnum = (typeof TeamMemberScalarFieldEnum)[keyof typeof TeamMemberScalarFieldEnum]
 
 
 export const AboutScalarFieldEnum = {

@@ -17,6 +17,7 @@ import { aboutRoutes } from "./routes/aboutRoutes";
 import { becomePartnerRoutes } from "./routes/becomePartnerRoutes";
 import { publicPartnerRoutes } from "./routes/publicPartnerRoutes";
 import { profileRoutes } from "./routes/profileRoutes"; 
+import { teamMemberRoutes } from "./routes/teamMemberRoutes";
 
 export const app = express();
 
@@ -60,3 +61,4 @@ app.use("/api/admin/hero", heroRoutes);
 app.use("/api/admin/about", aboutRoutes);
 app.use("/api/admin/become-partner", becomePartnerRoutes);
 app.use("/api/admin/profile", profileRoutes);
+app.use("/api/admin/team", teamMemberRoutes); // AJOUT

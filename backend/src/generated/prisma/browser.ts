@@ -63,6 +63,11 @@ export type Media = Prisma.MediaModel
  */
 export type Hero = Prisma.HeroModel
 /**
+ * Model TeamMember
+ * 
+ */
+export type TeamMember = Prisma.TeamMemberModel
+/**
  * Model About
  * 
  */

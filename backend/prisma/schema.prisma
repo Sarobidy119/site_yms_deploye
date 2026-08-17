@@ -200,6 +200,22 @@ model Hero {
   @@map("hero")
 }
 
+model TeamMember {
+  id        Int      @id @default(autoincrement())
+  nom       String
+  prenom    String
+  poste     String
+  photo     String?
+  linkedin  String?
+  bio       String?
+  ordre     Int      @default(0)
+  statut    Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("team_members")
+}
+
 model About {
   id          Int      @id @default(autoincrement())
   titre       String
