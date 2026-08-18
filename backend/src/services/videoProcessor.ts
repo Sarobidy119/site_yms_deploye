@@ -5,6 +5,10 @@ import fs from "fs";
 import { randomUUID } from "crypto";
 
 // Utilise le binaire FFmpeg fourni avec le projet, sans installation globale.
+if (!ffmpegPath) {
+  throw new Error("Le binaire FFmpeg est introuvable.");
+}
+
 ffmpeg.setFfmpegPath(ffmpegPath);
 
 const UPLOAD_DIR = path.join(__dirname, "..", "..", "uploads", "videos");
