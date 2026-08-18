@@ -7,7 +7,9 @@ import { serviceRoutes } from "./routes/serviceRoutes";
 import { opportunityRoutes } from "./routes/opportunityRoutes";
 import { getPublicOpportunities } from "./controllers/opportunityController";
 import { formationRoutes } from "./routes/formationRoutes";
+import { getPublicFormations } from "./controllers/formationController";
 import { eventRoutes } from "./routes/eventRoutes";
+import { getPublicEvents } from "./controllers/eventController";
 import { partnerRoutes } from "./routes/partnerRoutes";
 import { contactRoutes } from "./routes/contactRoutes";
 import { mediaRoutes } from "./routes/mediaRoutes";
@@ -16,6 +18,9 @@ import { getPublicHero } from "./controllers/publicHeroController";
 import { aboutRoutes } from "./routes/aboutRoutes";
 import { becomePartnerRoutes } from "./routes/becomePartnerRoutes";
 import { publicPartnerRoutes } from "./routes/publicPartnerRoutes";
+import { profileRoutes } from "./routes/profileRoutes"; 
+import { teamMemberRoutes } from "./routes/teamMemberRoutes";
+import { getAllTeamMembers } from "./controllers/teamMemberController"; // <- 1. IMPORT ICI
 
 export const app = express();
 
@@ -42,6 +47,12 @@ app.get("/api/health", (_req, res) => {
 // Routes API publiques
 app.get("/api/hero", getPublicHero);
 app.get("/api/opportunities", getPublicOpportunities);
+<<<<<<< HEAD
+app.get("/api/team", getAllTeamMembers); // <- 2. ROUTE PUBLIQUE POUR LA VITRINE
+=======
+app.get("/api/formations", getPublicFormations);
+app.get("/api/events", getPublicEvents);
+>>>>>>> b779f69e0366b597a7c93959133b51d71be05818
 app.use("/api/contact", contactRoutes);
 app.use("/api", publicPartnerRoutes);
 app.use("/api/about", aboutRoutes);
@@ -58,3 +69,5 @@ app.use("/api/admin/media", mediaRoutes);
 app.use("/api/admin/hero", heroRoutes);
 app.use("/api/admin/about", aboutRoutes);
 app.use("/api/admin/become-partner", becomePartnerRoutes);
+app.use("/api/admin/profile", profileRoutes);
+app.use("/api/admin/team", teamMemberRoutes);

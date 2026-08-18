@@ -58,6 +58,7 @@ enum ContentStatus {
 }
 
 enum EventStatus {
+  DRAFT
   UPCOMING
   ONGOING
   COMPLETED
@@ -75,71 +76,95 @@ enum MediaType {
   VIDEO_YOUTUBE
 }
 
+enum PartnerCategory {
+  ENTREPRISE
+  INSTITUTIONNEL
+  EDUCATIF
+}
+
 model Opportunity {
-  id                Int             @id @default(autoincrement())
-  titre             String
-  description       String
-  type              OpportunityType
-  organisation      String?
-  lieu              String?
-  dateLimite        DateTime?
-  lienCandidature   String?
-  image             String?
-  statut            ContentStatus   @default(DRAFT)
-  createdAt         DateTime        @default(now())
-  updatedAt         DateTime        @updatedAt
+  id              Int             @id @default(autoincrement())
+  titre           String
+  description     String
+  type            OpportunityType
+  organisation    String?
+  lieu            String?
+  dateLimite      DateTime?
+  lienCandidature String?
+  image           String?
+  statut          ContentStatus   @default(DRAFT)
+  createdAt       DateTime        @default(now())
+  updatedAt       DateTime        @updatedAt
 
   @@map("opportunities")
 }
 
 model Formation {
-  id               Int           @id @default(autoincrement())
-  titre            String
-  description      String
-  formateur        String?
-  date             DateTime?
-  duree            String?
-  lieu             String?
-  image            String?
-  lienInscription  String?
-  videoUrl         String?
-  videoSource      VideoSource?
-  statut           ContentStatus @default(DRAFT)
-  createdAt        DateTime      @default(now())
-  updatedAt        DateTime      @updatedAt
+  id              Int           @id @default(autoincrement())
+  titre           String
+  description     String
+  formateur       String?
+  date            DateTime?
+  duree           String?
+  lieu            String?
+  image           String?
+  lienInscription String?
+  videoUrl        String?
+  videoSource     VideoSource?
+  statut          ContentStatus @default(DRAFT)
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
 
   @@map("formations")
 }
 
 model Event {
-  id          Int         @id @default(autoincrement())
-  titre       String
-  description String
-  date        DateTime
-  heure       String?
-  lieu        String?
-  image       String?
-  statut      EventStatus @default(UPCOMING)
-  createdAt   DateTime    @default(now())
-  updatedAt   DateTime    @updatedAt
+  id              Int         @id @default(autoincrement())
+  titre           String
+  description     String
+  date            DateTime
+  heure           String?
+  lieu            String?
+  organisateur    String?
+  categorie       String?
+  nombrePlaces    Int?
+  lienInscription String?
+  image           String?
+  statut          EventStatus @default(DRAFT)
+  publie          Boolean     @default(false)
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
 
-  medias      Media[]
+  medias          Media[]
 
   @@map("events")
 }
 
 model Partner {
-  id          Int      @id @default(autoincrement())
+  id          Int             @id @default(autoincrement())
   nom         String
+  categorie   PartnerCategory @default(ENTREPRISE)
   description String?
   logo        String?
   siteWeb     String?
-  ordre       Int      @default(0)
-  statut      Boolean  @default(true)
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  ordre       Int             @default(0)
+  statut      Boolean         @default(true)
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
 
   @@map("partners")
+}
+
+model BecomePartner {
+  id          Int      @id @default(autoincrement())
+  titre       String
+  description String?
+  boutonTexte String?
+  boutonLien  String?
+  actif       Boolean  @default(true)
+  updatedAt   DateTime @updatedAt
+
+  @@map("become_partner")
 }
 
 model Media {
@@ -162,17 +187,41 @@ enum HeroMediaType {
 }
 
 model Hero {
-  id          Int           @id @default(autoincrement())
-  titre       String
-  sousTitre   String?
-  mediaType   HeroMediaType @default(IMAGE)
-  mediaUrl    String?
-  boutonTexte String?
-  boutonLien  String?
-  actif       Boolean       @default(true)
-  updatedAt   DateTime      @updatedAt
+  id                    Int           @id @default(autoincrement())
+  titre                 String
+  sousTitre             String?
+  sectionTitre          String?
+  introTitre            String?
+  description           String?
+  images                Json?
+  mediaType             HeroMediaType @default(IMAGE)
+  mediaUrl              String?
+  boutonTexte           String?
+  boutonLien            String?
+  boutonSecondaireTexte String?
+  boutonSecondaireLien  String?
+  decouvrirTexte        String?
+  decouvrirLien         String?
+  actif                 Boolean       @default(true)
+  updatedAt             DateTime      @updatedAt
 
   @@map("hero")
+}
+
+model TeamMember {
+  id        Int      @id @default(autoincrement())
+  nom       String
+  prenom    String
+  poste     String
+  photo     String?
+  linkedin  String?
+  bio       String?
+  ordre     Int      @default(0)
+  statut    Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("team_members")
 }
 
 model About {

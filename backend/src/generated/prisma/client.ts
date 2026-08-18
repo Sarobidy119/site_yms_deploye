@@ -70,6 +70,11 @@ export type Event = Prisma.EventModel
  */
 export type Partner = Prisma.PartnerModel
 /**
+ * Model BecomePartner
+ * 
+ */
+export type BecomePartner = Prisma.BecomePartnerModel
+/**
  * Model Media
  * 
  */
@@ -79,6 +84,11 @@ export type Media = Prisma.MediaModel
  * 
  */
 export type Hero = Prisma.HeroModel
+/**
+ * Model TeamMember
+ * 
+ */
+export type TeamMember = Prisma.TeamMemberModel
 /**
  * Model About
  * 

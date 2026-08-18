@@ -1,5 +1,11 @@
+/* =========================================================
+   IMPORTATION DES POLICES (Cinzel & Plus Jakarta Sans)
+   ========================================================= */
 @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap');
 
+/* =========================================================
+   VARIABLES CSS (Thème Noir & Or)
+   ========================================================= */
 :root {
   --bg-dark: #0a0a0a;
   --sidebar-bg: #121212;
@@ -12,8 +18,14 @@
   --text-muted: #a0a0a0;
   --font-title: 'Cinzel', serif;
   --font-body: 'Plus Jakarta Sans', sans-serif;
+  
+  /* Largeur fixe de la sidebar définie ici */
+  --sidebar-width: 260px;
 }
 
+/* =========================================================
+   LAYOUT GLOBAL
+   ========================================================= */
 .admin-layout {
   display: flex;
   min-height: 100vh;
@@ -21,12 +33,19 @@
   font-family: var(--font-body);
   color: var(--text-white);
   position: relative;
+  overflow: hidden; /* Empêche les scrolls bizarres au niveau global */
 }
 
-/* Sidebar Responsive */
+/* =========================================================
+   SIDEBAR (Menu Latéral) - CORRIGÉ & IMMOBILE
+   ========================================================= */
 .admin-layout__sidebar {
-  width: 260px;
-  flex-shrink: 0;
+  /* Forces la largeur stricte */
+  width: var(--sidebar-width);
+  min-width: var(--sidebar-width); /* Empêche le rétrécissement */
+  max-width: var(--sidebar-width); /* Empêche l'élargissement */
+  flex-shrink: 0;                   /* Garantit que Flexbox ne la déforme pas */
+  
   background: var(--sidebar-bg);
   border-right: 1px solid var(--border-gold);
   display: flex;
@@ -34,8 +53,10 @@
   padding: 1.5rem 1.25rem;
   transition: transform 0.3s ease;
   z-index: 1001;
+  box-sizing: border-box; /* Inclut le padding dans la largeur */
 }
 
+/* --- Brand (Logo + Titre) --- */
 .admin-layout__brand {
   display: flex;
   align-items: center;
@@ -60,10 +81,11 @@
   background: var(--gold-gradient);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
+  white-space: nowrap; /* Empêche le titre de passer à la ligne */
 }
 
 .admin-layout__close-btn {
-  display: none;
+  display: none; /* Masqué sur PC */
   background: transparent;
   border: none;
   color: var(--gold-primary);
@@ -73,15 +95,26 @@
   line-height: 1;
 }
 
-/* Liens de navigation avec icônes dorées */
+/* --- Navigation --- */
 .admin-layout__nav {
   display: flex;
   flex-direction: column;
   gap: 0.4rem;
   flex: 1;
-  overflow-y: auto;
+  overflow-y: auto; /* Scroll interne si trop de liens */
+  padding-right: 5px; /* Espace pour la barre de scroll */
 }
 
+/* Stylisation de la barre de défilement interne de la nav */
+.admin-layout__nav::-webkit-scrollbar {
+  width: 4px;
+}
+.admin-layout__nav::-webkit-scrollbar-thumb {
+  background-color: var(--border-gold);
+  border-radius: 4px;
+}
+
+/* --- Liens de Navigation --- */
 .admin-layout__link {
   display: flex;
   align-items: center;
@@ -93,6 +126,7 @@
   font-size: 0.875rem;
   font-weight: 500;
   transition: all 0.25s ease;
+  white-space: nowrap; /* Empêche le texte de s'étaler */
 }
 
 .admin-layout__link-icon {
@@ -100,7 +134,14 @@
   align-items: center;
   justify-content: center;
   color: var(--gold-primary);
+  flex-shrink: 0; /* Icône ne rétrécit pas */
   transition: color 0.25s ease, transform 0.25s ease;
+}
+
+.admin-layout__link-text {
+  overflow: hidden;
+  text-overflow: ellipsis; /* Coupe le texte avec "..." si trop long */
+  white-space: nowrap;
 }
 
 .admin-layout__link:hover {
@@ -113,7 +154,7 @@
   transform: translateX(2px);
 }
 
-/* État Actif */
+/* État Actif du lien */
 .admin-layout__link--active {
   background: var(--gold-gradient);
   color: #000000 !important;
@@ -125,10 +166,12 @@
   color: #000000 !important;
 }
 
+/* --- Footer Sidebar (Déconnexion) --- */
 .admin-layout__footer {
   border-top: 1px solid var(--border-gold);
   padding-top: 1rem;
   margin-top: 1rem;
+  flex-shrink: 0;
 }
 
 .admin-layout__logout {
@@ -145,11 +188,13 @@
   cursor: pointer;
   font-size: 0.85rem;
   font-weight: 600;
+  font-family: var(--font-body);
   transition: all 0.25s ease;
 }
 
 .admin-layout__logout svg {
   color: var(--gold-primary);
+  flex-shrink: 0;
   transition: transform 0.2s ease;
 }
 
@@ -163,27 +208,39 @@
   transform: translateX(-2px);
 }
 
-/* Wrapper principal */
+/* =========================================================
+   MAIN WRAPPER (Conteneur Droit) - CORRIGÉ
+   ========================================================= */
 .admin-layout__main-wrapper {
   flex: 1;
   display: flex;
   flex-direction: column;
-  min-width: 0;
+  min-width: 0; /* TRÈS IMPORTANT pour Flexbox : empêche le contenu de pousser le conteneur */
+  height: 100vh; /* Prend toute la hauteur de l'écran */
 }
 
-/* Header Supérieur */
+/* =========================================================
+   HEADER SUPÉRIEUR
+   ========================================================= */
 .admin-header {
   height: 55px;
+  min-height: 55px; /* Hauteur fixe */
   background: var(--header-bg);
   border-bottom: 1px solid var(--border-gold);
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 0 1.5rem;
+  flex-shrink: 0;
+}
+
+.admin-header__left {
+  display: flex;
+  align-items: center;
 }
 
 .admin-header__toggle-btn {
-  display: none;
+  display: none; /* Masqué sur PC */
   background: transparent;
   border: 1px solid var(--border-gold);
   color: var(--gold-primary);
@@ -192,6 +249,10 @@
   cursor: pointer;
   align-items: center;
   justify-content: center;
+  transition: all 0.2s ease;
+}
+.admin-header__toggle-btn:hover {
+  background: rgba(212, 175, 55, 0.1);
 }
 
 .admin-header__right {
@@ -233,7 +294,7 @@
   box-shadow: 0 0 6px var(--gold-primary);
 }
 
-/* Profil Utilisateur */
+/* Profil Utilisateur Top Bar */
 .admin-header__profile {
   display: flex;
   align-items: center;
@@ -257,54 +318,75 @@
   font-size: 0.875rem;
   font-weight: 500;
   color: var(--text-white);
+  white-space: nowrap;
 }
 
-/* Contenu */
+/* =========================================================
+   ZONE DE CONTENU PRINCIPAL - CORRIGÉ
+   ========================================================= */
 .admin-layout__content {
   flex: 1;
   padding: 1.5rem;
-  overflow-y: auto;
+  overflow-y: auto;  /* Scroll vertical si le contenu est long */
+  overflow-x: hidden; /* Empêche le scroll horizontal qui casse le layout */
   background-color: var(--bg-dark);
+  box-sizing: border-box;
 }
 
-/* --- Adaptabilité Responsive --- */
+/* =========================================================
+   ADAPTABILITÉ RESPONSIVE (Tablettes et Mobiles)
+   ========================================================= */
+   
+/* Mode Tablette (max 992px) */
 @media (max-width: 992px) {
   .admin-header__toggle-btn {
-    display: flex;
+    display: flex; /* Affiche le bouton menu burger */
   }
 
   .admin-layout__close-btn {
-    display: block;
+    display: block; /* Affiche le bouton fermer dans la sidebar */
   }
 
   .admin-layout__sidebar {
-    position: fixed;
+    position: fixed; /* Sort la sidebar du flux pour la mettre par-dessus */
     top: 0;
     left: 0;
     bottom: 0;
-    transform: translateX(-100%);
+    transform: translateX(-100%); /* Cache la sidebar à gauche */
     box-shadow: 10px 0 30px rgba(0, 0, 0, 0.8);
+    transition: transform 0.3s ease-out;
   }
 
+  /* Classe ajoutée en JS pour ouvrir le menu */
   .admin-layout__sidebar--open {
-    transform: translateX(0);
+    transform: translateX(0); /* Affiche la sidebar */
   }
 
+  /* Overlay sombre quand le menu est ouvert */
   .admin-layout__overlay {
     position: fixed;
     inset: 0;
     background: rgba(0, 0, 0, 0.7);
     backdrop-filter: blur(4px);
-    z-index: 1000;
+    z-index: 1000; /* Juste en dessous de la sidebar */
   }
 }
 
+/* Mode Mobile (max 576px) */
 @media (max-width: 576px) {
   .admin-header__username {
-    display: none;
+    display: none; /* Cache le nom, garde l'avatar */
   }
   
+  .admin-header__right {
+    gap: 0.75rem;
+  }
+
   .admin-layout__content {
     padding: 1rem;
+  }
+  
+  .admin-header {
+    padding: 0 1rem;
   }
 }

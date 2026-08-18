@@ -20,6 +20,8 @@ import { AdminAbout } from "@/pages/Admin/About/AdminAbout";
 import { AdminPartners } from "@/pages/Admin/Partners/AdminPartners"; 
 import { AdminEvents } from "@/pages/Admin/Events/AdminEvents";
 import { AdminMedia } from "@/pages/Admin/Media/AdminMedia";
+import { AdminProfile } from "@/pages/Admin/Profile/AdminProfile";
+import { AdminTeam } from "@/pages/Admin/Team/AdminTeam";
 
 /**
  * Table de routage de l'application.
@@ -59,6 +61,8 @@ export function AppRoutes() {
         <Route path="partners" element={<AdminPartners />} />
         <Route path="events" element={<AdminEvents />} />
         <Route path="media" element={<AdminMedia />} />
+        <Route path="profile" element={<AdminProfile />} />
+        <Route path="team" element={<AdminTeam />} />
         {/* Les autres pages (hero, about, services...) seront ajoutées ici au fur et à mesure */}
       </Route>
     </Routes>

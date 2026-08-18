@@ -28,10 +28,12 @@ export type AggregateEvent = {
 
 export type EventAvgAggregateOutputType = {
   id: number | null
+  nombrePlaces: number | null
 }
 
 export type EventSumAggregateOutputType = {
   id: number | null
+  nombrePlaces: number | null
 }
 
 export type EventMinAggregateOutputType = {
@@ -41,8 +43,13 @@ export type EventMinAggregateOutputType = {
   date: Date | null
   heure: string | null
   lieu: string | null
+  organisateur: string | null
+  categorie: string | null
+  nombrePlaces: number | null
+  lienInscription: string | null
   image: string | null
   statut: $Enums.EventStatus | null
+  publie: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -54,8 +61,13 @@ export type EventMaxAggregateOutputType = {
   date: Date | null
   heure: string | null
   lieu: string | null
+  organisateur: string | null
+  categorie: string | null
+  nombrePlaces: number | null
+  lienInscription: string | null
   image: string | null
   statut: $Enums.EventStatus | null
+  publie: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -67,8 +79,13 @@ export type EventCountAggregateOutputType = {
   date: number
   heure: number
   lieu: number
+  organisateur: number
+  categorie: number
+  nombrePlaces: number
+  lienInscription: number
   image: number
   statut: number
+  publie: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -77,10 +94,12 @@ export type EventCountAggregateOutputType = {
 
 export type EventAvgAggregateInputType = {
   id?: true
+  nombrePlaces?: true
 }
 
 export type EventSumAggregateInputType = {
   id?: true
+  nombrePlaces?: true
 }
 
 export type EventMinAggregateInputType = {
@@ -90,8 +109,13 @@ export type EventMinAggregateInputType = {
   date?: true
   heure?: true
   lieu?: true
+  organisateur?: true
+  categorie?: true
+  nombrePlaces?: true
+  lienInscription?: true
   image?: true
   statut?: true
+  publie?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -103,8 +127,13 @@ export type EventMaxAggregateInputType = {
   date?: true
   heure?: true
   lieu?: true
+  organisateur?: true
+  categorie?: true
+  nombrePlaces?: true
+  lienInscription?: true
   image?: true
   statut?: true
+  publie?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -116,8 +145,13 @@ export type EventCountAggregateInputType = {
   date?: true
   heure?: true
   lieu?: true
+  organisateur?: true
+  categorie?: true
+  nombrePlaces?: true
+  lienInscription?: true
   image?: true
   statut?: true
+  publie?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -216,8 +250,13 @@ export type EventGroupByOutputType = {
   date: Date
   heure: string | null
   lieu: string | null
+  organisateur: string | null
+  categorie: string | null
+  nombrePlaces: number | null
+  lienInscription: string | null
   image: string | null
   statut: $Enums.EventStatus
+  publie: boolean
   createdAt: Date
   updatedAt: Date
   _count: EventCountAggregateOutputType | null
@@ -252,8 +291,13 @@ export type EventWhereInput = {
   date?: Prisma.DateTimeFilter<"Event"> | Date | string
   heure?: Prisma.StringNullableFilter<"Event"> | string | null
   lieu?: Prisma.StringNullableFilter<"Event"> | string | null
+  organisateur?: Prisma.StringNullableFilter<"Event"> | string | null
+  categorie?: Prisma.StringNullableFilter<"Event"> | string | null
+  nombrePlaces?: Prisma.IntNullableFilter<"Event"> | number | null
+  lienInscription?: Prisma.StringNullableFilter<"Event"> | string | null
   image?: Prisma.StringNullableFilter<"Event"> | string | null
   statut?: Prisma.EnumEventStatusFilter<"Event"> | $Enums.EventStatus
+  publie?: Prisma.BoolFilter<"Event"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Event"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Event"> | Date | string
   medias?: Prisma.MediaListRelationFilter
@@ -266,8 +310,13 @@ export type EventOrderByWithRelationInput = {
   date?: Prisma.SortOrder
   heure?: Prisma.SortOrderInput | Prisma.SortOrder
   lieu?: Prisma.SortOrderInput | Prisma.SortOrder
+  organisateur?: Prisma.SortOrderInput | Prisma.SortOrder
+  categorie?: Prisma.SortOrderInput | Prisma.SortOrder
+  nombrePlaces?: Prisma.SortOrderInput | Prisma.SortOrder
+  lienInscription?: Prisma.SortOrderInput | Prisma.SortOrder
   image?: Prisma.SortOrderInput | Prisma.SortOrder
   statut?: Prisma.SortOrder
+  publie?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   medias?: Prisma.MediaOrderByRelationAggregateInput
@@ -283,8 +332,13 @@ export type EventWhereUniqueInput = Prisma.AtLeast<{
   date?: Prisma.DateTimeFilter<"Event"> | Date | string
   heure?: Prisma.StringNullableFilter<"Event"> | string | null
   lieu?: Prisma.StringNullableFilter<"Event"> | string | null
+  organisateur?: Prisma.StringNullableFilter<"Event"> | string | null
+  categorie?: Prisma.StringNullableFilter<"Event"> | string | null
+  nombrePlaces?: Prisma.IntNullableFilter<"Event"> | number | null
+  lienInscription?: Prisma.StringNullableFilter<"Event"> | string | null
   image?: Prisma.StringNullableFilter<"Event"> | string | null
   statut?: Prisma.EnumEventStatusFilter<"Event"> | $Enums.EventStatus
+  publie?: Prisma.BoolFilter<"Event"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Event"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Event"> | Date | string
   medias?: Prisma.MediaListRelationFilter
@@ -297,8 +351,13 @@ export type EventOrderByWithAggregationInput = {
   date?: Prisma.SortOrder
   heure?: Prisma.SortOrderInput | Prisma.SortOrder
   lieu?: Prisma.SortOrderInput | Prisma.SortOrder
+  organisateur?: Prisma.SortOrderInput | Prisma.SortOrder
+  categorie?: Prisma.SortOrderInput | Prisma.SortOrder
+  nombrePlaces?: Prisma.SortOrderInput | Prisma.SortOrder
+  lienInscription?: Prisma.SortOrderInput | Prisma.SortOrder
   image?: Prisma.SortOrderInput | Prisma.SortOrder
   statut?: Prisma.SortOrder
+  publie?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.EventCountOrderByAggregateInput
@@ -318,8 +377,13 @@ export type EventScalarWhereWithAggregatesInput = {
   date?: Prisma.DateTimeWithAggregatesFilter<"Event"> | Date | string
   heure?: Prisma.StringNullableWithAggregatesFilter<"Event"> | string | null
   lieu?: Prisma.StringNullableWithAggregatesFilter<"Event"> | string | null
+  organisateur?: Prisma.StringNullableWithAggregatesFilter<"Event"> | string | null
+  categorie?: Prisma.StringNullableWithAggregatesFilter<"Event"> | string | null
+  nombrePlaces?: Prisma.IntNullableWithAggregatesFilter<"Event"> | number | null
+  lienInscription?: Prisma.StringNullableWithAggregatesFilter<"Event"> | string | null
   image?: Prisma.StringNullableWithAggregatesFilter<"Event"> | string | null
   statut?: Prisma.EnumEventStatusWithAggregatesFilter<"Event"> | $Enums.EventStatus
+  publie?: Prisma.BoolWithAggregatesFilter<"Event"> | boolean
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Event"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Event"> | Date | string
 }
@@ -330,8 +394,13 @@ export type EventCreateInput = {
   date: Date | string
   heure?: string | null
   lieu?: string | null
+  organisateur?: string | null
+  categorie?: string | null
+  nombrePlaces?: number | null
+  lienInscription?: string | null
   image?: string | null
   statut?: $Enums.EventStatus
+  publie?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   medias?: Prisma.MediaCreateNestedManyWithoutEventInput
@@ -344,8 +413,13 @@ export type EventUncheckedCreateInput = {
   date: Date | string
   heure?: string | null
   lieu?: string | null
+  organisateur?: string | null
+  categorie?: string | null
+  nombrePlaces?: number | null
+  lienInscription?: string | null
   image?: string | null
   statut?: $Enums.EventStatus
+  publie?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   medias?: Prisma.MediaUncheckedCreateNestedManyWithoutEventInput
@@ -357,8 +431,13 @@ export type EventUpdateInput = {
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   heure?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lieu?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  organisateur?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  categorie?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nombrePlaces?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  lienInscription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   statut?: Prisma.EnumEventStatusFieldUpdateOperationsInput | $Enums.EventStatus
+  publie?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   medias?: Prisma.MediaUpdateManyWithoutEventNestedInput
@@ -371,8 +450,13 @@ export type EventUncheckedUpdateInput = {
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   heure?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lieu?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  organisateur?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  categorie?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nombrePlaces?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  lienInscription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   statut?: Prisma.EnumEventStatusFieldUpdateOperationsInput | $Enums.EventStatus
+  publie?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   medias?: Prisma.MediaUncheckedUpdateManyWithoutEventNestedInput
@@ -385,8 +469,13 @@ export type EventCreateManyInput = {
   date: Date | string
   heure?: string | null
   lieu?: string | null
+  organisateur?: string | null
+  categorie?: string | null
+  nombrePlaces?: number | null
+  lienInscription?: string | null
   image?: string | null
   statut?: $Enums.EventStatus
+  publie?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -397,8 +486,13 @@ export type EventUpdateManyMutationInput = {
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   heure?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lieu?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  organisateur?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  categorie?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nombrePlaces?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  lienInscription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   statut?: Prisma.EnumEventStatusFieldUpdateOperationsInput | $Enums.EventStatus
+  publie?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -410,8 +504,13 @@ export type EventUncheckedUpdateManyInput = {
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   heure?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lieu?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  organisateur?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  categorie?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nombrePlaces?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  lienInscription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   statut?: Prisma.EnumEventStatusFieldUpdateOperationsInput | $Enums.EventStatus
+  publie?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -423,14 +522,20 @@ export type EventCountOrderByAggregateInput = {
   date?: Prisma.SortOrder
   heure?: Prisma.SortOrder
   lieu?: Prisma.SortOrder
+  organisateur?: Prisma.SortOrder
+  categorie?: Prisma.SortOrder
+  nombrePlaces?: Prisma.SortOrder
+  lienInscription?: Prisma.SortOrder
   image?: Prisma.SortOrder
   statut?: Prisma.SortOrder
+  publie?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
 export type EventAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  nombrePlaces?: Prisma.SortOrder
 }
 
 export type EventMaxOrderByAggregateInput = {
@@ -440,8 +545,13 @@ export type EventMaxOrderByAggregateInput = {
   date?: Prisma.SortOrder
   heure?: Prisma.SortOrder
   lieu?: Prisma.SortOrder
+  organisateur?: Prisma.SortOrder
+  categorie?: Prisma.SortOrder
+  nombrePlaces?: Prisma.SortOrder
+  lienInscription?: Prisma.SortOrder
   image?: Prisma.SortOrder
   statut?: Prisma.SortOrder
+  publie?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -453,19 +563,33 @@ export type EventMinOrderByAggregateInput = {
   date?: Prisma.SortOrder
   heure?: Prisma.SortOrder
   lieu?: Prisma.SortOrder
+  organisateur?: Prisma.SortOrder
+  categorie?: Prisma.SortOrder
+  nombrePlaces?: Prisma.SortOrder
+  lienInscription?: Prisma.SortOrder
   image?: Prisma.SortOrder
   statut?: Prisma.SortOrder
+  publie?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
 export type EventSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  nombrePlaces?: Prisma.SortOrder
 }
 
 export type EventNullableScalarRelationFilter = {
   is?: Prisma.EventWhereInput | null
   isNot?: Prisma.EventWhereInput | null
+}
+
+export type NullableIntFieldUpdateOperationsInput = {
+  set?: number | null
+  increment?: number
+  decrement?: number
+  multiply?: number
+  divide?: number
 }
 
 export type EnumEventStatusFieldUpdateOperationsInput = {
@@ -494,8 +618,13 @@ export type EventCreateWithoutMediasInput = {
   date: Date | string
   heure?: string | null
   lieu?: string | null
+  organisateur?: string | null
+  categorie?: string | null
+  nombrePlaces?: number | null
+  lienInscription?: string | null
   image?: string | null
   statut?: $Enums.EventStatus
+  publie?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -507,8 +636,13 @@ export type EventUncheckedCreateWithoutMediasInput = {
   date: Date | string
   heure?: string | null
   lieu?: string | null
+  organisateur?: string | null
+  categorie?: string | null
+  nombrePlaces?: number | null
+  lienInscription?: string | null
   image?: string | null
   statut?: $Enums.EventStatus
+  publie?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -535,8 +669,13 @@ export type EventUpdateWithoutMediasInput = {
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   heure?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lieu?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  organisateur?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  categorie?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nombrePlaces?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  lienInscription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   statut?: Prisma.EnumEventStatusFieldUpdateOperationsInput | $Enums.EventStatus
+  publie?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -548,8 +687,13 @@ export type EventUncheckedUpdateWithoutMediasInput = {
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   heure?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lieu?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  organisateur?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  categorie?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nombrePlaces?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  lienInscription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   statut?: Prisma.EnumEventStatusFieldUpdateOperationsInput | $Enums.EventStatus
+  publie?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -592,8 +736,13 @@ export type EventSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   date?: boolean
   heure?: boolean
   lieu?: boolean
+  organisateur?: boolean
+  categorie?: boolean
+  nombrePlaces?: boolean
+  lienInscription?: boolean
   image?: boolean
   statut?: boolean
+  publie?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   medias?: boolean | Prisma.Event$mediasArgs<ExtArgs>
@@ -607,8 +756,13 @@ export type EventSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   date?: boolean
   heure?: boolean
   lieu?: boolean
+  organisateur?: boolean
+  categorie?: boolean
+  nombrePlaces?: boolean
+  lienInscription?: boolean
   image?: boolean
   statut?: boolean
+  publie?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["event"]>
@@ -620,8 +774,13 @@ export type EventSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   date?: boolean
   heure?: boolean
   lieu?: boolean
+  organisateur?: boolean
+  categorie?: boolean
+  nombrePlaces?: boolean
+  lienInscription?: boolean
   image?: boolean
   statut?: boolean
+  publie?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["event"]>
@@ -633,13 +792,18 @@ export type EventSelectScalar = {
   date?: boolean
   heure?: boolean
   lieu?: boolean
+  organisateur?: boolean
+  categorie?: boolean
+  nombrePlaces?: boolean
+  lienInscription?: boolean
   image?: boolean
   statut?: boolean
+  publie?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type EventOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "titre" | "description" | "date" | "heure" | "lieu" | "image" | "statut" | "createdAt" | "updatedAt", ExtArgs["result"]["event"]>
+export type EventOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "titre" | "description" | "date" | "heure" | "lieu" | "organisateur" | "categorie" | "nombrePlaces" | "lienInscription" | "image" | "statut" | "publie" | "createdAt" | "updatedAt", ExtArgs["result"]["event"]>
 export type EventInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   medias?: boolean | Prisma.Event$mediasArgs<ExtArgs>
   _count?: boolean | Prisma.EventCountOutputTypeDefaultArgs<ExtArgs>
@@ -659,8 +823,13 @@ export type $EventPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     date: Date
     heure: string | null
     lieu: string | null
+    organisateur: string | null
+    categorie: string | null
+    nombrePlaces: number | null
+    lienInscription: string | null
     image: string | null
     statut: $Enums.EventStatus
+    publie: boolean
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["event"]>
@@ -1093,8 +1262,13 @@ export interface EventFieldRefs {
   readonly date: Prisma.FieldRef<"Event", 'DateTime'>
   readonly heure: Prisma.FieldRef<"Event", 'String'>
   readonly lieu: Prisma.FieldRef<"Event", 'String'>
+  readonly organisateur: Prisma.FieldRef<"Event", 'String'>
+  readonly categorie: Prisma.FieldRef<"Event", 'String'>
+  readonly nombrePlaces: Prisma.FieldRef<"Event", 'Int'>
+  readonly lienInscription: Prisma.FieldRef<"Event", 'String'>
   readonly image: Prisma.FieldRef<"Event", 'String'>
   readonly statut: Prisma.FieldRef<"Event", 'EventStatus'>
+  readonly publie: Prisma.FieldRef<"Event", 'Boolean'>
   readonly createdAt: Prisma.FieldRef<"Event", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Event", 'DateTime'>
 }
