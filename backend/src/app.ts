@@ -18,6 +18,7 @@ import { becomePartnerRoutes } from "./routes/becomePartnerRoutes";
 import { publicPartnerRoutes } from "./routes/publicPartnerRoutes";
 import { profileRoutes } from "./routes/profileRoutes"; 
 import { teamMemberRoutes } from "./routes/teamMemberRoutes";
+import { getAllTeamMembers } from "./controllers/teamMemberController"; // <- 1. IMPORT ICI
 
 export const app = express();
 
@@ -44,6 +45,7 @@ app.get("/api/health", (_req, res) => {
 // Routes API publiques
 app.get("/api/hero", getPublicHero);
 app.get("/api/opportunities", getPublicOpportunities);
+app.get("/api/team", getAllTeamMembers); // <- 2. ROUTE PUBLIQUE POUR LA VITRINE
 app.use("/api/contact", contactRoutes);
 app.use("/api", publicPartnerRoutes);
 app.use("/api/about", aboutRoutes);
@@ -61,4 +63,4 @@ app.use("/api/admin/hero", heroRoutes);
 app.use("/api/admin/about", aboutRoutes);
 app.use("/api/admin/become-partner", becomePartnerRoutes);
 app.use("/api/admin/profile", profileRoutes);
-app.use("/api/admin/team", teamMemberRoutes); // AJOUT
+app.use("/api/admin/team", teamMemberRoutes);
