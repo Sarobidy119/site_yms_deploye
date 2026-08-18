@@ -1,6 +1,24 @@
 import { Request, Response } from "express";
 import { prisma } from "../config/prisma";
 
+/**
+ * GET /api/formations (route publique, sans authentification)
+ * Ne renvoie que les formations publiées, consommées par la page
+ * publique « Formations » du site.
+ */
+export async function getPublicFormations(_req: Request, res: Response) {
+  try {
+    const formations = await prisma.formation.findMany({
+      where: { statut: "PUBLISHED" },
+      orderBy: { createdAt: "desc" },
+    });
+    res.json(formations);
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ message: "Erreur lors de la récupération des formations." });
+  }
+}
+
 export async function getAllFormations(_req: Request, res: Response) {
   try {
     const formations = await prisma.formation.findMany({

@@ -1416,10 +1416,18 @@ export const HeroScalarFieldEnum = {
   id: 'id',
   titre: 'titre',
   sousTitre: 'sousTitre',
+  sectionTitre: 'sectionTitre',
+  introTitre: 'introTitre',
+  description: 'description',
+  images: 'images',
   mediaType: 'mediaType',
   mediaUrl: 'mediaUrl',
   boutonTexte: 'boutonTexte',
   boutonLien: 'boutonLien',
+  boutonSecondaireTexte: 'boutonSecondaireTexte',
+  boutonSecondaireLien: 'boutonSecondaireLien',
+  decouvrirTexte: 'decouvrirTexte',
+  decouvrirLien: 'decouvrirLien',
   actif: 'actif',
   updatedAt: 'updatedAt'
 } as const
@@ -1466,6 +1474,14 @@ export const SortOrder = {
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
 
 
+export const NullableJsonNullValueInput = {
+  DbNull: DbNull,
+  JsonNull: JsonNull
+} as const
+
+export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
+
+
 export const QueryMode = {
   default: 'default',
   insensitive: 'insensitive'
@@ -1480,6 +1496,15 @@ export const NullsOrder = {
 } as const
 
 export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
+
+
+export const JsonNullValueFilter = {
+  DbNull: DbNull,
+  JsonNull: JsonNull,
+  AnyNull: AnyNull
+} as const
+
+export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
 
 
 
@@ -1618,6 +1643,20 @@ export type EnumMediaTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$Prisma
  * Reference to a field of type 'MediaType[]'
  */
 export type ListEnumMediaTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MediaType[]'>
+    
+
+
+/**
+ * Reference to a field of type 'Json'
+ */
+export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
+    
+
+
+/**
+ * Reference to a field of type 'QueryMode'
+ */
+export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
     
 
 
