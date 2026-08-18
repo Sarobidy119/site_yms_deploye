@@ -1,6 +1,25 @@
 import { Request, Response } from "express";
 import { prisma } from "../config/prisma";
 
+/**
+ * GET /api/events (route publique, sans authentification)
+ * Ne renvoie que les événements publiés, consommés par la page
+ * publique « Événements » du site.
+ */
+export async function getPublicEvents(_req: Request, res: Response) {
+  try {
+    const events = await prisma.event.findMany({
+      where: { publie: true },
+      orderBy: { date: "desc" },
+      include: { medias: true },
+    });
+    res.json(events);
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ message: "Erreur lors de la récupération des événements." });
+  }
+}
+
 export async function getAllEvents(_req: Request, res: Response) {
   try {
     const events = await prisma.event.findMany({

@@ -7,7 +7,9 @@ import { serviceRoutes } from "./routes/serviceRoutes";
 import { opportunityRoutes } from "./routes/opportunityRoutes";
 import { getPublicOpportunities } from "./controllers/opportunityController";
 import { formationRoutes } from "./routes/formationRoutes";
+import { getPublicFormations } from "./controllers/formationController";
 import { eventRoutes } from "./routes/eventRoutes";
+import { getPublicEvents } from "./controllers/eventController";
 import { partnerRoutes } from "./routes/partnerRoutes";
 import { contactRoutes } from "./routes/contactRoutes";
 import { mediaRoutes } from "./routes/mediaRoutes";
@@ -42,6 +44,8 @@ app.get("/api/health", (_req, res) => {
 // Routes API publiques
 app.get("/api/hero", getPublicHero);
 app.get("/api/opportunities", getPublicOpportunities);
+app.get("/api/formations", getPublicFormations);
+app.get("/api/events", getPublicEvents);
 app.use("/api/contact", contactRoutes);
 app.use("/api", publicPartnerRoutes);
 app.use("/api/about", aboutRoutes);

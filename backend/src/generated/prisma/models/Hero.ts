@@ -38,8 +38,8 @@ export type HeroMinAggregateOutputType = {
   id: number | null
   titre: string | null
   sousTitre: string | null
-  introTitre: string | null
   sectionTitre: string | null
+  introTitre: string | null
   description: string | null
   mediaType: $Enums.HeroMediaType | null
   mediaUrl: string | null
@@ -57,8 +57,8 @@ export type HeroMaxAggregateOutputType = {
   id: number | null
   titre: string | null
   sousTitre: string | null
-  introTitre: string | null
   sectionTitre: string | null
+  introTitre: string | null
   description: string | null
   mediaType: $Enums.HeroMediaType | null
   mediaUrl: string | null
@@ -76,8 +76,8 @@ export type HeroCountAggregateOutputType = {
   id: number
   titre: number
   sousTitre: number
-  introTitre: number
   sectionTitre: number
+  introTitre: number
   description: number
   images: number
   mediaType: number
@@ -106,8 +106,8 @@ export type HeroMinAggregateInputType = {
   id?: true
   titre?: true
   sousTitre?: true
-  introTitre?: true
   sectionTitre?: true
+  introTitre?: true
   description?: true
   mediaType?: true
   mediaUrl?: true
@@ -125,8 +125,8 @@ export type HeroMaxAggregateInputType = {
   id?: true
   titre?: true
   sousTitre?: true
-  introTitre?: true
   sectionTitre?: true
+  introTitre?: true
   description?: true
   mediaType?: true
   mediaUrl?: true
@@ -144,8 +144,8 @@ export type HeroCountAggregateInputType = {
   id?: true
   titre?: true
   sousTitre?: true
-  introTitre?: true
   sectionTitre?: true
+  introTitre?: true
   description?: true
   images?: true
   mediaType?: true
@@ -251,8 +251,8 @@ export type HeroGroupByOutputType = {
   id: number
   titre: string
   sousTitre: string | null
-  introTitre: string | null
   sectionTitre: string | null
+  introTitre: string | null
   description: string | null
   images: runtime.JsonValue | null
   mediaType: $Enums.HeroMediaType
@@ -294,8 +294,8 @@ export type HeroWhereInput = {
   id?: Prisma.IntFilter<"Hero"> | number
   titre?: Prisma.StringFilter<"Hero"> | string
   sousTitre?: Prisma.StringNullableFilter<"Hero"> | string | null
-  introTitre?: Prisma.StringNullableFilter<"Hero"> | string | null
   sectionTitre?: Prisma.StringNullableFilter<"Hero"> | string | null
+  introTitre?: Prisma.StringNullableFilter<"Hero"> | string | null
   description?: Prisma.StringNullableFilter<"Hero"> | string | null
   images?: Prisma.JsonNullableFilter<"Hero">
   mediaType?: Prisma.EnumHeroMediaTypeFilter<"Hero"> | $Enums.HeroMediaType
@@ -314,8 +314,8 @@ export type HeroOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   titre?: Prisma.SortOrder
   sousTitre?: Prisma.SortOrderInput | Prisma.SortOrder
-  introTitre?: Prisma.SortOrderInput | Prisma.SortOrder
   sectionTitre?: Prisma.SortOrderInput | Prisma.SortOrder
+  introTitre?: Prisma.SortOrderInput | Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
   images?: Prisma.SortOrderInput | Prisma.SortOrder
   mediaType?: Prisma.SortOrder
@@ -337,8 +337,8 @@ export type HeroWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.HeroWhereInput | Prisma.HeroWhereInput[]
   titre?: Prisma.StringFilter<"Hero"> | string
   sousTitre?: Prisma.StringNullableFilter<"Hero"> | string | null
-  introTitre?: Prisma.StringNullableFilter<"Hero"> | string | null
   sectionTitre?: Prisma.StringNullableFilter<"Hero"> | string | null
+  introTitre?: Prisma.StringNullableFilter<"Hero"> | string | null
   description?: Prisma.StringNullableFilter<"Hero"> | string | null
   images?: Prisma.JsonNullableFilter<"Hero">
   mediaType?: Prisma.EnumHeroMediaTypeFilter<"Hero"> | $Enums.HeroMediaType
@@ -357,8 +357,8 @@ export type HeroOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   titre?: Prisma.SortOrder
   sousTitre?: Prisma.SortOrderInput | Prisma.SortOrder
-  introTitre?: Prisma.SortOrderInput | Prisma.SortOrder
   sectionTitre?: Prisma.SortOrderInput | Prisma.SortOrder
+  introTitre?: Prisma.SortOrderInput | Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
   images?: Prisma.SortOrderInput | Prisma.SortOrder
   mediaType?: Prisma.SortOrder
@@ -385,8 +385,8 @@ export type HeroScalarWhereWithAggregatesInput = {
   id?: Prisma.IntWithAggregatesFilter<"Hero"> | number
   titre?: Prisma.StringWithAggregatesFilter<"Hero"> | string
   sousTitre?: Prisma.StringNullableWithAggregatesFilter<"Hero"> | string | null
-  introTitre?: Prisma.StringNullableWithAggregatesFilter<"Hero"> | string | null
   sectionTitre?: Prisma.StringNullableWithAggregatesFilter<"Hero"> | string | null
+  introTitre?: Prisma.StringNullableWithAggregatesFilter<"Hero"> | string | null
   description?: Prisma.StringNullableWithAggregatesFilter<"Hero"> | string | null
   images?: Prisma.JsonNullableWithAggregatesFilter<"Hero">
   mediaType?: Prisma.EnumHeroMediaTypeWithAggregatesFilter<"Hero"> | $Enums.HeroMediaType
@@ -404,8 +404,8 @@ export type HeroScalarWhereWithAggregatesInput = {
 export type HeroCreateInput = {
   titre: string
   sousTitre?: string | null
-  introTitre?: string | null
   sectionTitre?: string | null
+  introTitre?: string | null
   description?: string | null
   images?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   mediaType?: $Enums.HeroMediaType
@@ -424,8 +424,8 @@ export type HeroUncheckedCreateInput = {
   id?: number
   titre: string
   sousTitre?: string | null
-  introTitre?: string | null
   sectionTitre?: string | null
+  introTitre?: string | null
   description?: string | null
   images?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   mediaType?: $Enums.HeroMediaType
@@ -443,8 +443,8 @@ export type HeroUncheckedCreateInput = {
 export type HeroUpdateInput = {
   titre?: Prisma.StringFieldUpdateOperationsInput | string
   sousTitre?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  introTitre?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sectionTitre?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  introTitre?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   images?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   mediaType?: Prisma.EnumHeroMediaTypeFieldUpdateOperationsInput | $Enums.HeroMediaType
@@ -463,8 +463,8 @@ export type HeroUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   titre?: Prisma.StringFieldUpdateOperationsInput | string
   sousTitre?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  introTitre?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sectionTitre?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  introTitre?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   images?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   mediaType?: Prisma.EnumHeroMediaTypeFieldUpdateOperationsInput | $Enums.HeroMediaType
@@ -483,8 +483,8 @@ export type HeroCreateManyInput = {
   id?: number
   titre: string
   sousTitre?: string | null
-  introTitre?: string | null
   sectionTitre?: string | null
+  introTitre?: string | null
   description?: string | null
   images?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   mediaType?: $Enums.HeroMediaType
@@ -502,8 +502,8 @@ export type HeroCreateManyInput = {
 export type HeroUpdateManyMutationInput = {
   titre?: Prisma.StringFieldUpdateOperationsInput | string
   sousTitre?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  introTitre?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sectionTitre?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  introTitre?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   images?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   mediaType?: Prisma.EnumHeroMediaTypeFieldUpdateOperationsInput | $Enums.HeroMediaType
@@ -522,8 +522,8 @@ export type HeroUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   titre?: Prisma.StringFieldUpdateOperationsInput | string
   sousTitre?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  introTitre?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sectionTitre?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  introTitre?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   images?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   mediaType?: Prisma.EnumHeroMediaTypeFieldUpdateOperationsInput | $Enums.HeroMediaType
@@ -542,8 +542,8 @@ export type HeroCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   titre?: Prisma.SortOrder
   sousTitre?: Prisma.SortOrder
-  introTitre?: Prisma.SortOrder
   sectionTitre?: Prisma.SortOrder
+  introTitre?: Prisma.SortOrder
   description?: Prisma.SortOrder
   images?: Prisma.SortOrder
   mediaType?: Prisma.SortOrder
@@ -566,8 +566,8 @@ export type HeroMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   titre?: Prisma.SortOrder
   sousTitre?: Prisma.SortOrder
-  introTitre?: Prisma.SortOrder
   sectionTitre?: Prisma.SortOrder
+  introTitre?: Prisma.SortOrder
   description?: Prisma.SortOrder
   mediaType?: Prisma.SortOrder
   mediaUrl?: Prisma.SortOrder
@@ -585,8 +585,8 @@ export type HeroMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   titre?: Prisma.SortOrder
   sousTitre?: Prisma.SortOrder
-  introTitre?: Prisma.SortOrder
   sectionTitre?: Prisma.SortOrder
+  introTitre?: Prisma.SortOrder
   description?: Prisma.SortOrder
   mediaType?: Prisma.SortOrder
   mediaUrl?: Prisma.SortOrder
@@ -614,8 +614,8 @@ export type HeroSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   id?: boolean
   titre?: boolean
   sousTitre?: boolean
-  introTitre?: boolean
   sectionTitre?: boolean
+  introTitre?: boolean
   description?: boolean
   images?: boolean
   mediaType?: boolean
@@ -634,8 +634,8 @@ export type HeroSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   id?: boolean
   titre?: boolean
   sousTitre?: boolean
-  introTitre?: boolean
   sectionTitre?: boolean
+  introTitre?: boolean
   description?: boolean
   images?: boolean
   mediaType?: boolean
@@ -654,8 +654,8 @@ export type HeroSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   id?: boolean
   titre?: boolean
   sousTitre?: boolean
-  introTitre?: boolean
   sectionTitre?: boolean
+  introTitre?: boolean
   description?: boolean
   images?: boolean
   mediaType?: boolean
@@ -674,8 +674,8 @@ export type HeroSelectScalar = {
   id?: boolean
   titre?: boolean
   sousTitre?: boolean
-  introTitre?: boolean
   sectionTitre?: boolean
+  introTitre?: boolean
   description?: boolean
   images?: boolean
   mediaType?: boolean
@@ -690,7 +690,7 @@ export type HeroSelectScalar = {
   updatedAt?: boolean
 }
 
-export type HeroOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "titre" | "sousTitre" | "introTitre" | "sectionTitre" | "description" | "images" | "mediaType" | "mediaUrl" | "boutonTexte" | "boutonLien" | "boutonSecondaireTexte" | "boutonSecondaireLien" | "decouvrirTexte" | "decouvrirLien" | "actif" | "updatedAt", ExtArgs["result"]["hero"]>
+export type HeroOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "titre" | "sousTitre" | "sectionTitre" | "introTitre" | "description" | "images" | "mediaType" | "mediaUrl" | "boutonTexte" | "boutonLien" | "boutonSecondaireTexte" | "boutonSecondaireLien" | "decouvrirTexte" | "decouvrirLien" | "actif" | "updatedAt", ExtArgs["result"]["hero"]>
 
 export type $HeroPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Hero"
@@ -699,8 +699,8 @@ export type $HeroPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     id: number
     titre: string
     sousTitre: string | null
-    introTitre: string | null
     sectionTitre: string | null
+    introTitre: string | null
     description: string | null
     images: runtime.JsonValue | null
     mediaType: $Enums.HeroMediaType
@@ -1139,8 +1139,8 @@ export interface HeroFieldRefs {
   readonly id: Prisma.FieldRef<"Hero", 'Int'>
   readonly titre: Prisma.FieldRef<"Hero", 'String'>
   readonly sousTitre: Prisma.FieldRef<"Hero", 'String'>
-  readonly introTitre: Prisma.FieldRef<"Hero", 'String'>
   readonly sectionTitre: Prisma.FieldRef<"Hero", 'String'>
+  readonly introTitre: Prisma.FieldRef<"Hero", 'String'>
   readonly description: Prisma.FieldRef<"Hero", 'String'>
   readonly images: Prisma.FieldRef<"Hero", 'Json'>
   readonly mediaType: Prisma.FieldRef<"Hero", 'HeroMediaType'>
