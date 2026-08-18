@@ -9,6 +9,7 @@ const phoneEntries = CONTACT_INFO.filter((entry) => entry.icon === "phone");
 const emailEntry = CONTACT_INFO.find((entry) => entry.icon === "mail");
 
 const mapEmbedUrl = `https://www.openstreetmap.org/export/embed.html?bbox=${MAP_COORDINATES.lng - 0.05}%2C${MAP_COORDINATES.lat - 0.03}%2C${MAP_COORDINATES.lng + 0.05}%2C${MAP_COORDINATES.lat + 0.03}&layer=mapnik&marker=${MAP_COORDINATES.lat}%2C${MAP_COORDINATES.lng}`;
+const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${MAP_COORDINATES.lat},${MAP_COORDINATES.lng}`;
 
 export function Contact() {
   const [form, setForm] = useState({ nom: "", email: "", sujet: "", message: "" });
@@ -157,19 +158,60 @@ export function Contact() {
           </Reveal>
         </section>
 
-        {/* CARTE INTERACTIVE OpenStreetMap */}
-        <section className="map-section">
-          <Reveal>
-            <div className="map-frame-wrapper">
-              <iframe
-                title="Google Map Location"
-                src={mapEmbedUrl}
-                className="dark-map-iframe"
-                loading="lazy"
-              />
-            </div>
-          </Reveal>
-        </section>
+       {/* CARTE INTERACTIVE OpenStreetMap */}
+<section className="map-section">
+  <Reveal>
+    <div className="map-frame-wrapper">
+      <iframe
+        title="Localisation YMS - Andrainjato, Fianarantsoa"
+        src={mapEmbedUrl}
+        className="dark-map-iframe"
+        loading="lazy"
+      />
+    </div>
+
+    <div className="map-actions">
+      <a
+        className="map-directions-btn"
+        href={directionsUrl}
+        target="_blank"
+        rel="noreferrer"
+      >
+        <svg 
+          className="map-directions-btn__icon" 
+          width="18" 
+          height="18" 
+          viewBox="0 0 24 24" 
+          fill="none" 
+          stroke="currentColor" 
+          strokeWidth="2.2" 
+          strokeLinecap="round" 
+          strokeLinejoin="round"
+        >
+          <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+          <circle cx="12" cy="10" r="3" />
+        </svg>
+
+        <span>Voir l'itinéraire vers nos bureaux</span>
+
+        <svg 
+          className="map-directions-btn__arrow" 
+          width="16" 
+          height="16" 
+          viewBox="0 0 24 24" 
+          fill="none" 
+          stroke="currentColor" 
+          strokeWidth="2.5" 
+          strokeLinecap="round" 
+          strokeLinejoin="round"
+        >
+          <line x1="5" y1="12" x2="19" y2="12" />
+          <polyline points="12 5 19 12 12 19" />
+        </svg>
+      </a>
+    </div>
+  </Reveal>
+</section>
       </div>
     </main>
   );

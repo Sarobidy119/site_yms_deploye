@@ -232,6 +232,63 @@
   .watermark-title { display: none; }
 }
 
+/* Conteneur d'alignement */
+.map-actions {
+  display: flex;
+  justify-content: center;
+  margin-top: 1.5rem;
+}
+
+/* Bouton Itinéraire Doré Stylé */
+.map-directions-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 28px;
+  border-radius: 50px; /* Bords totalement arrondis (Style Premium) */
+  background: var(--gold-gradient, linear-gradient(135deg, #f3e5ab 0%, #d4af37 50%, #aa7c11 100%));
+  color: #000000;
+  font-family: var(--font-body, inherit);
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  box-shadow: 0 4px 15px rgba(212, 175, 55, 0.25);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Icônes SVG */
+.map-directions-btn__icon,
+.map-directions-btn__arrow {
+  flex-shrink: 0;
+  transition: transform 0.3s ease;
+}
+
+/* Effets au Survol (Hover) */
+.map-directions-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4);
+  color: #000000;
+}
+
+/* Animation de la flèche au survol */
+.map-directions-btn:hover .map-directions-btn__arrow {
+  transform: translateX(5px);
+}
+
+/* Animation de l'icône Pin au survol */
+.map-directions-btn:hover .map-directions-btn__icon {
+  transform: scale(1.15);
+}
+
+/* Effet de pression (Active) */
+.map-directions-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 10px rgba(212, 175, 55, 0.3);
+}
+
 @media (max-width: 480px) {
   /* Réduction de la taille du titre Hero pour les petits écrans */
   .dark-hero-overlay h1 {
