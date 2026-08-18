@@ -1,0 +1,293 @@
+/* Importation des Google Fonts Élégantes : Playfair Display & Plus Jakarta Sans */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+/* =========================================================
+   VARIABLES DES COULEURS NOIR PROFOND & OR
+   ========================================================= */
+.admin-profile-page {
+  --bg-black-deep: #0f0f11;       /* Noir intense pour les cartes */
+  --bg-black-input: #18181b;      /* Noir légèrement grisé pour les inputs */
+  --gold-primary: #d4af37;        /* Or royal */
+  --gold-hover: #f3c959;          /* Or vif survol */
+  --gold-soft: #e5c158;           /* Or adouci */
+  --text-main: #f8fafc;           /* Blanc pur / cassé */
+  --text-muted: #a1a1aa;         /* Gris élégant pour labels/textes secondaires */
+  --border-color: #27272a;        /* Bordures noires/grises discrètes */
+
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  width: 100%;
+  max-width: 1150px;              /* Dimension large spéciale Grand Écran PC */
+  margin: 2rem auto;
+  padding: 0 1.5rem;
+  color: var(--text-main);
+}
+
+/* HEADER STYLE PREMIUM & SERIF (NOIR & OR) */
+.admin-profile__header {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+  background: var(--bg-black-deep);
+  padding: 2.25rem 2.5rem;
+  border-radius: 20px;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+  margin-bottom: 2rem;
+}
+
+.admin-profile__avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold-primary), #9a7b20);
+  color: #000000;
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 20px rgba(212, 175, 55, 0.25);
+  flex-shrink: 0;
+}
+
+.admin-profile__header-info h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.85rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  margin: 0;
+  color: var(--text-main);
+}
+
+.admin-profile__header-info p {
+  margin: 0.4rem 0 0;
+  font-size: 1rem;
+  color: var(--gold-primary);
+  font-weight: 500;
+}
+
+/* FORM CARD EN NOIR SOMBRES */
+.admin-profile__form {
+  background: var(--bg-black-deep);
+  border-radius: 20px;
+  padding: 2.75rem;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* DISPOSITION PC EN GRILLE 2 COLONNES */
+.admin-profile__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3.5rem;
+  margin-bottom: 2.5rem;
+}
+
+/* FIELDSETS ET LEGENDS */
+.admin-profile__fieldset {
+  border: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.admin-profile__legend {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--gold-primary);
+  margin-bottom: 0.5rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--border-color);
+  width: 100%;
+}
+
+/* CHAMPS DE SAISIE */
+.admin-profile__field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.admin-profile__field label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.admin-profile__field input {
+  width: 100%;
+  padding: 0.9rem 1.15rem;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  font-size: 0.95rem;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  color: var(--text-main);
+  background-color: var(--bg-black-input);
+  outline: none;
+  transition: all 0.25s ease;
+  box-sizing: border-box;
+}
+
+.admin-profile__field input:focus {
+  border-color: var(--gold-primary);
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.18);
+}
+
+/* INPUT MOT DE PASSE + TOGGLE */
+.admin-profile__password-input {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.admin-profile__password-input input {
+  padding-right: 5rem;
+}
+
+.admin-profile__toggle-pwd {
+  position: absolute;
+  right: 0.6rem;
+  background: transparent;
+  border: none;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--gold-primary);
+  cursor: pointer;
+  padding: 0.4rem 0.6rem;
+  border-radius: 8px;
+  transition: background 0.2s ease;
+}
+
+.admin-profile__toggle-pwd:hover {
+  background: rgba(212, 175, 55, 0.12);
+}
+
+/* CADRE DE VALIDATION DE SÉCURITÉ */
+.admin-profile__fieldset--confirm {
+  background: rgba(212, 175, 55, 0.04);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  border-radius: 14px;
+  padding: 2rem 2.25rem;
+}
+
+.admin-profile__legend--confirm {
+  border-bottom: none;
+  margin-bottom: 0.2rem;
+}
+
+.admin-profile__confirm-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.admin-profile__confirm-desc {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.admin-profile__field--inline {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 1.75rem;
+  align-items: center;
+}
+
+/* BOUTON OR CHAUD */
+.admin-profile__btn-submit {
+  padding: 0.95rem 2.25rem;
+  background: linear-gradient(135deg, var(--gold-primary), #b89228);
+  color: #000000;
+  border: none;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 15px rgba(212, 175, 55, 0.2);
+}
+
+.admin-profile__btn-submit:hover:not(:disabled) {
+  background: linear-gradient(135deg, var(--gold-hover), var(--gold-primary));
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(212, 175, 55, 0.35);
+}
+
+.admin-profile__btn-submit:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ALERTS */
+.admin-profile__alert {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 1.1rem 1.4rem;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  margin-bottom: 1.75rem;
+}
+
+.admin-profile__alert--error {
+  background: rgba(239, 68, 68, 0.12);
+  border: 1px solid #ef4444;
+  color: #fca5a5;
+}
+
+.admin-profile__alert--success {
+  background: rgba(34, 197, 94, 0.12);
+  border: 1px solid #22c55e;
+  color: #86efac;
+}
+
+/* SPINNER & LOADING */
+.admin-profile-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 6rem 0;
+  color: var(--gold-primary);
+}
+
+.admin-profile-spinner {
+  width: 44px;
+  height: 44px;
+  border: 3px solid var(--border-color);
+  border-top-color: var(--gold-primary);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin-bottom: 1rem;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* RESPONSIVE TABLETTES & PETITS ÉCRANS */
+@media (max-width: 900px) {
+  .admin-profile__grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .admin-profile__field--inline {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-profile__btn-submit {
+    width: 100%;
+  }
+}

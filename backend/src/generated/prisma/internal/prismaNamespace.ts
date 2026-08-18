@@ -403,8 +403,10 @@ export const ModelName = {
   Formation: 'Formation',
   Event: 'Event',
   Partner: 'Partner',
+  BecomePartner: 'BecomePartner',
   Media: 'Media',
   Hero: 'Hero',
+  TeamMember: 'TeamMember',
   About: 'About'
 } as const
 
@@ -421,7 +423,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "service" | "admin" | "opportunity" | "formation" | "event" | "partner" | "media" | "hero" | "about"
+    modelProps: "service" | "admin" | "opportunity" | "formation" | "event" | "partner" | "becomePartner" | "media" | "hero" | "teamMember" | "about"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -869,6 +871,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    BecomePartner: {
+      payload: Prisma.$BecomePartnerPayload<ExtArgs>
+      fields: Prisma.BecomePartnerFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.BecomePartnerFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BecomePartnerPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.BecomePartnerFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BecomePartnerPayload>
+        }
+        findFirst: {
+          args: Prisma.BecomePartnerFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BecomePartnerPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.BecomePartnerFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BecomePartnerPayload>
+        }
+        findMany: {
+          args: Prisma.BecomePartnerFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BecomePartnerPayload>[]
+        }
+        create: {
+          args: Prisma.BecomePartnerCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BecomePartnerPayload>
+        }
+        createMany: {
+          args: Prisma.BecomePartnerCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.BecomePartnerCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BecomePartnerPayload>[]
+        }
+        delete: {
+          args: Prisma.BecomePartnerDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BecomePartnerPayload>
+        }
+        update: {
+          args: Prisma.BecomePartnerUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BecomePartnerPayload>
+        }
+        deleteMany: {
+          args: Prisma.BecomePartnerDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.BecomePartnerUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.BecomePartnerUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BecomePartnerPayload>[]
+        }
+        upsert: {
+          args: Prisma.BecomePartnerUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BecomePartnerPayload>
+        }
+        aggregate: {
+          args: Prisma.BecomePartnerAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateBecomePartner>
+        }
+        groupBy: {
+          args: Prisma.BecomePartnerGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.BecomePartnerGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.BecomePartnerCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.BecomePartnerCountAggregateOutputType> | number
+        }
+      }
+    }
     Media: {
       payload: Prisma.$MediaPayload<ExtArgs>
       fields: Prisma.MediaFieldRefs
@@ -1014,6 +1090,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.HeroCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.HeroCountAggregateOutputType> | number
+        }
+      }
+    }
+    TeamMember: {
+      payload: Prisma.$TeamMemberPayload<ExtArgs>
+      fields: Prisma.TeamMemberFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.TeamMemberFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeamMemberPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.TeamMemberFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeamMemberPayload>
+        }
+        findFirst: {
+          args: Prisma.TeamMemberFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeamMemberPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.TeamMemberFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeamMemberPayload>
+        }
+        findMany: {
+          args: Prisma.TeamMemberFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeamMemberPayload>[]
+        }
+        create: {
+          args: Prisma.TeamMemberCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeamMemberPayload>
+        }
+        createMany: {
+          args: Prisma.TeamMemberCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.TeamMemberCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeamMemberPayload>[]
+        }
+        delete: {
+          args: Prisma.TeamMemberDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeamMemberPayload>
+        }
+        update: {
+          args: Prisma.TeamMemberUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeamMemberPayload>
+        }
+        deleteMany: {
+          args: Prisma.TeamMemberDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.TeamMemberUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.TeamMemberUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeamMemberPayload>[]
+        }
+        upsert: {
+          args: Prisma.TeamMemberUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeamMemberPayload>
+        }
+        aggregate: {
+          args: Prisma.TeamMemberAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateTeamMember>
+        }
+        groupBy: {
+          args: Prisma.TeamMemberGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TeamMemberGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.TeamMemberCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TeamMemberCountAggregateOutputType> | number
         }
       }
     }
@@ -1206,8 +1356,13 @@ export const EventScalarFieldEnum = {
   date: 'date',
   heure: 'heure',
   lieu: 'lieu',
+  organisateur: 'organisateur',
+  categorie: 'categorie',
+  nombrePlaces: 'nombrePlaces',
+  lienInscription: 'lienInscription',
   image: 'image',
   statut: 'statut',
+  publie: 'publie',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -1218,6 +1373,7 @@ export type EventScalarFieldEnum = (typeof EventScalarFieldEnum)[keyof typeof Ev
 export const PartnerScalarFieldEnum = {
   id: 'id',
   nom: 'nom',
+  categorie: 'categorie',
   description: 'description',
   logo: 'logo',
   siteWeb: 'siteWeb',
@@ -1228,6 +1384,19 @@ export const PartnerScalarFieldEnum = {
 } as const
 
 export type PartnerScalarFieldEnum = (typeof PartnerScalarFieldEnum)[keyof typeof PartnerScalarFieldEnum]
+
+
+export const BecomePartnerScalarFieldEnum = {
+  id: 'id',
+  titre: 'titre',
+  description: 'description',
+  boutonTexte: 'boutonTexte',
+  boutonLien: 'boutonLien',
+  actif: 'actif',
+  updatedAt: 'updatedAt'
+} as const
+
+export type BecomePartnerScalarFieldEnum = (typeof BecomePartnerScalarFieldEnum)[keyof typeof BecomePartnerScalarFieldEnum]
 
 
 export const MediaScalarFieldEnum = {
@@ -1256,6 +1425,23 @@ export const HeroScalarFieldEnum = {
 } as const
 
 export type HeroScalarFieldEnum = (typeof HeroScalarFieldEnum)[keyof typeof HeroScalarFieldEnum]
+
+
+export const TeamMemberScalarFieldEnum = {
+  id: 'id',
+  nom: 'nom',
+  prenom: 'prenom',
+  poste: 'poste',
+  photo: 'photo',
+  linkedin: 'linkedin',
+  bio: 'bio',
+  ordre: 'ordre',
+  statut: 'statut',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type TeamMemberScalarFieldEnum = (typeof TeamMemberScalarFieldEnum)[keyof typeof TeamMemberScalarFieldEnum]
 
 
 export const AboutScalarFieldEnum = {
@@ -1404,6 +1590,20 @@ export type EnumEventStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$Pris
  * Reference to a field of type 'EventStatus[]'
  */
 export type ListEnumEventStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'EventStatus[]'>
+    
+
+
+/**
+ * Reference to a field of type 'PartnerCategory'
+ */
+export type EnumPartnerCategoryFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PartnerCategory'>
+    
+
+
+/**
+ * Reference to a field of type 'PartnerCategory[]'
+ */
+export type ListEnumPartnerCategoryFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PartnerCategory[]'>
     
 
 
@@ -1605,8 +1805,10 @@ export type GlobalOmitConfig = {
   formation?: Prisma.FormationOmit
   event?: Prisma.EventOmit
   partner?: Prisma.PartnerOmit
+  becomePartner?: Prisma.BecomePartnerOmit
   media?: Prisma.MediaOmit
   hero?: Prisma.HeroOmit
+  teamMember?: Prisma.TeamMemberOmit
   about?: Prisma.AboutOmit
 }
 

@@ -39,6 +39,7 @@ export type PartnerSumAggregateOutputType = {
 export type PartnerMinAggregateOutputType = {
   id: number | null
   nom: string | null
+  categorie: $Enums.PartnerCategory | null
   description: string | null
   logo: string | null
   siteWeb: string | null
@@ -51,6 +52,7 @@ export type PartnerMinAggregateOutputType = {
 export type PartnerMaxAggregateOutputType = {
   id: number | null
   nom: string | null
+  categorie: $Enums.PartnerCategory | null
   description: string | null
   logo: string | null
   siteWeb: string | null
@@ -63,6 +65,7 @@ export type PartnerMaxAggregateOutputType = {
 export type PartnerCountAggregateOutputType = {
   id: number
   nom: number
+  categorie: number
   description: number
   logo: number
   siteWeb: number
@@ -87,6 +90,7 @@ export type PartnerSumAggregateInputType = {
 export type PartnerMinAggregateInputType = {
   id?: true
   nom?: true
+  categorie?: true
   description?: true
   logo?: true
   siteWeb?: true
@@ -99,6 +103,7 @@ export type PartnerMinAggregateInputType = {
 export type PartnerMaxAggregateInputType = {
   id?: true
   nom?: true
+  categorie?: true
   description?: true
   logo?: true
   siteWeb?: true
@@ -111,6 +116,7 @@ export type PartnerMaxAggregateInputType = {
 export type PartnerCountAggregateInputType = {
   id?: true
   nom?: true
+  categorie?: true
   description?: true
   logo?: true
   siteWeb?: true
@@ -210,6 +216,7 @@ export type PartnerGroupByArgs<ExtArgs extends runtime.Types.Extensions.Internal
 export type PartnerGroupByOutputType = {
   id: number
   nom: string
+  categorie: $Enums.PartnerCategory
   description: string | null
   logo: string | null
   siteWeb: string | null
@@ -245,6 +252,7 @@ export type PartnerWhereInput = {
   NOT?: Prisma.PartnerWhereInput | Prisma.PartnerWhereInput[]
   id?: Prisma.IntFilter<"Partner"> | number
   nom?: Prisma.StringFilter<"Partner"> | string
+  categorie?: Prisma.EnumPartnerCategoryFilter<"Partner"> | $Enums.PartnerCategory
   description?: Prisma.StringNullableFilter<"Partner"> | string | null
   logo?: Prisma.StringNullableFilter<"Partner"> | string | null
   siteWeb?: Prisma.StringNullableFilter<"Partner"> | string | null
@@ -257,6 +265,7 @@ export type PartnerWhereInput = {
 export type PartnerOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   nom?: Prisma.SortOrder
+  categorie?: Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
   logo?: Prisma.SortOrderInput | Prisma.SortOrder
   siteWeb?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -272,6 +281,7 @@ export type PartnerWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.PartnerWhereInput[]
   NOT?: Prisma.PartnerWhereInput | Prisma.PartnerWhereInput[]
   nom?: Prisma.StringFilter<"Partner"> | string
+  categorie?: Prisma.EnumPartnerCategoryFilter<"Partner"> | $Enums.PartnerCategory
   description?: Prisma.StringNullableFilter<"Partner"> | string | null
   logo?: Prisma.StringNullableFilter<"Partner"> | string | null
   siteWeb?: Prisma.StringNullableFilter<"Partner"> | string | null
@@ -284,6 +294,7 @@ export type PartnerWhereUniqueInput = Prisma.AtLeast<{
 export type PartnerOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   nom?: Prisma.SortOrder
+  categorie?: Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
   logo?: Prisma.SortOrderInput | Prisma.SortOrder
   siteWeb?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -304,6 +315,7 @@ export type PartnerScalarWhereWithAggregatesInput = {
   NOT?: Prisma.PartnerScalarWhereWithAggregatesInput | Prisma.PartnerScalarWhereWithAggregatesInput[]
   id?: Prisma.IntWithAggregatesFilter<"Partner"> | number
   nom?: Prisma.StringWithAggregatesFilter<"Partner"> | string
+  categorie?: Prisma.EnumPartnerCategoryWithAggregatesFilter<"Partner"> | $Enums.PartnerCategory
   description?: Prisma.StringNullableWithAggregatesFilter<"Partner"> | string | null
   logo?: Prisma.StringNullableWithAggregatesFilter<"Partner"> | string | null
   siteWeb?: Prisma.StringNullableWithAggregatesFilter<"Partner"> | string | null
@@ -315,6 +327,7 @@ export type PartnerScalarWhereWithAggregatesInput = {
 
 export type PartnerCreateInput = {
   nom: string
+  categorie: $Enums.PartnerCategory
   description?: string | null
   logo?: string | null
   siteWeb?: string | null
@@ -327,6 +340,7 @@ export type PartnerCreateInput = {
 export type PartnerUncheckedCreateInput = {
   id?: number
   nom: string
+  categorie: $Enums.PartnerCategory
   description?: string | null
   logo?: string | null
   siteWeb?: string | null
@@ -338,6 +352,7 @@ export type PartnerUncheckedCreateInput = {
 
 export type PartnerUpdateInput = {
   nom?: Prisma.StringFieldUpdateOperationsInput | string
+  categorie?: Prisma.EnumPartnerCategoryFieldUpdateOperationsInput | $Enums.PartnerCategory
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   siteWeb?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -350,6 +365,7 @@ export type PartnerUpdateInput = {
 export type PartnerUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   nom?: Prisma.StringFieldUpdateOperationsInput | string
+  categorie?: Prisma.EnumPartnerCategoryFieldUpdateOperationsInput | $Enums.PartnerCategory
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   siteWeb?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -362,6 +378,7 @@ export type PartnerUncheckedUpdateInput = {
 export type PartnerCreateManyInput = {
   id?: number
   nom: string
+  categorie: $Enums.PartnerCategory
   description?: string | null
   logo?: string | null
   siteWeb?: string | null
@@ -373,6 +390,7 @@ export type PartnerCreateManyInput = {
 
 export type PartnerUpdateManyMutationInput = {
   nom?: Prisma.StringFieldUpdateOperationsInput | string
+  categorie?: Prisma.EnumPartnerCategoryFieldUpdateOperationsInput | $Enums.PartnerCategory
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   siteWeb?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -385,6 +403,7 @@ export type PartnerUpdateManyMutationInput = {
 export type PartnerUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   nom?: Prisma.StringFieldUpdateOperationsInput | string
+  categorie?: Prisma.EnumPartnerCategoryFieldUpdateOperationsInput | $Enums.PartnerCategory
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   siteWeb?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -397,6 +416,7 @@ export type PartnerUncheckedUpdateManyInput = {
 export type PartnerCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   nom?: Prisma.SortOrder
+  categorie?: Prisma.SortOrder
   description?: Prisma.SortOrder
   logo?: Prisma.SortOrder
   siteWeb?: Prisma.SortOrder
@@ -414,6 +434,7 @@ export type PartnerAvgOrderByAggregateInput = {
 export type PartnerMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   nom?: Prisma.SortOrder
+  categorie?: Prisma.SortOrder
   description?: Prisma.SortOrder
   logo?: Prisma.SortOrder
   siteWeb?: Prisma.SortOrder
@@ -426,6 +447,7 @@ export type PartnerMaxOrderByAggregateInput = {
 export type PartnerMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   nom?: Prisma.SortOrder
+  categorie?: Prisma.SortOrder
   description?: Prisma.SortOrder
   logo?: Prisma.SortOrder
   siteWeb?: Prisma.SortOrder
@@ -440,11 +462,16 @@ export type PartnerSumOrderByAggregateInput = {
   ordre?: Prisma.SortOrder
 }
 
+export type EnumPartnerCategoryFieldUpdateOperationsInput = {
+  set?: $Enums.PartnerCategory
+}
+
 
 
 export type PartnerSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   nom?: boolean
+  categorie?: boolean
   description?: boolean
   logo?: boolean
   siteWeb?: boolean
@@ -457,6 +484,7 @@ export type PartnerSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
 export type PartnerSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   nom?: boolean
+  categorie?: boolean
   description?: boolean
   logo?: boolean
   siteWeb?: boolean
@@ -469,6 +497,7 @@ export type PartnerSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
 export type PartnerSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   nom?: boolean
+  categorie?: boolean
   description?: boolean
   logo?: boolean
   siteWeb?: boolean
@@ -481,6 +510,7 @@ export type PartnerSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
 export type PartnerSelectScalar = {
   id?: boolean
   nom?: boolean
+  categorie?: boolean
   description?: boolean
   logo?: boolean
   siteWeb?: boolean
@@ -490,7 +520,7 @@ export type PartnerSelectScalar = {
   updatedAt?: boolean
 }
 
-export type PartnerOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "nom" | "description" | "logo" | "siteWeb" | "ordre" | "statut" | "createdAt" | "updatedAt", ExtArgs["result"]["partner"]>
+export type PartnerOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "nom" | "categorie" | "description" | "logo" | "siteWeb" | "ordre" | "statut" | "createdAt" | "updatedAt", ExtArgs["result"]["partner"]>
 
 export type $PartnerPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Partner"
@@ -498,6 +528,7 @@ export type $PartnerPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
     nom: string
+    categorie: $Enums.PartnerCategory
     description: string | null
     logo: string | null
     siteWeb: string | null
@@ -930,6 +961,7 @@ export interface Prisma__PartnerClient<T, Null = never, ExtArgs extends runtime.
 export interface PartnerFieldRefs {
   readonly id: Prisma.FieldRef<"Partner", 'Int'>
   readonly nom: Prisma.FieldRef<"Partner", 'String'>
+  readonly categorie: Prisma.FieldRef<"Partner", 'PartnerCategory'>
   readonly description: Prisma.FieldRef<"Partner", 'String'>
   readonly logo: Prisma.FieldRef<"Partner", 'String'>
   readonly siteWeb: Prisma.FieldRef<"Partner", 'String'>

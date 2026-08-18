@@ -57,8 +57,10 @@ export const ModelName = {
   Formation: 'Formation',
   Event: 'Event',
   Partner: 'Partner',
+  BecomePartner: 'BecomePartner',
   Media: 'Media',
   Hero: 'Hero',
+  TeamMember: 'TeamMember',
   About: 'About'
 } as const
 
@@ -154,8 +156,13 @@ export const EventScalarFieldEnum = {
   date: 'date',
   heure: 'heure',
   lieu: 'lieu',
+  organisateur: 'organisateur',
+  categorie: 'categorie',
+  nombrePlaces: 'nombrePlaces',
+  lienInscription: 'lienInscription',
   image: 'image',
   statut: 'statut',
+  publie: 'publie',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -166,6 +173,7 @@ export type EventScalarFieldEnum = (typeof EventScalarFieldEnum)[keyof typeof Ev
 export const PartnerScalarFieldEnum = {
   id: 'id',
   nom: 'nom',
+  categorie: 'categorie',
   description: 'description',
   logo: 'logo',
   siteWeb: 'siteWeb',
@@ -176,6 +184,19 @@ export const PartnerScalarFieldEnum = {
 } as const
 
 export type PartnerScalarFieldEnum = (typeof PartnerScalarFieldEnum)[keyof typeof PartnerScalarFieldEnum]
+
+
+export const BecomePartnerScalarFieldEnum = {
+  id: 'id',
+  titre: 'titre',
+  description: 'description',
+  boutonTexte: 'boutonTexte',
+  boutonLien: 'boutonLien',
+  actif: 'actif',
+  updatedAt: 'updatedAt'
+} as const
+
+export type BecomePartnerScalarFieldEnum = (typeof BecomePartnerScalarFieldEnum)[keyof typeof BecomePartnerScalarFieldEnum]
 
 
 export const MediaScalarFieldEnum = {
@@ -204,6 +225,23 @@ export const HeroScalarFieldEnum = {
 } as const
 
 export type HeroScalarFieldEnum = (typeof HeroScalarFieldEnum)[keyof typeof HeroScalarFieldEnum]
+
+
+export const TeamMemberScalarFieldEnum = {
+  id: 'id',
+  nom: 'nom',
+  prenom: 'prenom',
+  poste: 'poste',
+  photo: 'photo',
+  linkedin: 'linkedin',
+  bio: 'bio',
+  ordre: 'ordre',
+  statut: 'statut',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type TeamMemberScalarFieldEnum = (typeof TeamMemberScalarFieldEnum)[keyof typeof TeamMemberScalarFieldEnum]
 
 
 export const AboutScalarFieldEnum = {
