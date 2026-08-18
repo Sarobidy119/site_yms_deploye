@@ -1,7 +1,11 @@
 import ffmpeg from "fluent-ffmpeg";
+import ffmpegPath from "ffmpeg-static";
 import path from "path";
 import fs from "fs";
 import { randomUUID } from "crypto";
+
+// Utilise le binaire FFmpeg fourni avec le projet, sans installation globale.
+ffmpeg.setFfmpegPath(ffmpegPath);
 
 const UPLOAD_DIR = path.join(__dirname, "..", "..", "uploads", "videos");
 const TEMP_DIR = path.join(__dirname, "..", "..", "uploads", "temp");
@@ -9,6 +13,10 @@ const TEMP_DIR = path.join(__dirname, "..", "..", "uploads", "temp");
 // Crée le dossier temp s'il n'existe pas encore
 if (!fs.existsSync(TEMP_DIR)) {
   fs.mkdirSync(TEMP_DIR, { recursive: true });
+}
+
+if (!fs.existsSync(UPLOAD_DIR)) {
+  fs.mkdirSync(UPLOAD_DIR, { recursive: true });
 }
 
 /**

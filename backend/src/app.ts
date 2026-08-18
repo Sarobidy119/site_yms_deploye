@@ -4,6 +4,7 @@ import path from "path";
 import { authRoutes } from "./routes/authRoutes";
 import { dashboardRoutes } from "./routes/dashboardRoutes";
 import { serviceRoutes } from "./routes/serviceRoutes";
+import { getPublicServices } from "./controllers/serviceController";
 import { opportunityRoutes } from "./routes/opportunityRoutes";
 import { getPublicOpportunities } from "./controllers/opportunityController";
 import { formationRoutes } from "./routes/formationRoutes";
@@ -46,13 +47,11 @@ app.get("/api/health", (_req, res) => {
 
 // Routes API publiques
 app.get("/api/hero", getPublicHero);
+app.get("/api/services", getPublicServices);
 app.get("/api/opportunities", getPublicOpportunities);
-<<<<<<< HEAD
-app.get("/api/team", getAllTeamMembers); // <- 2. ROUTE PUBLIQUE POUR LA VITRINE
-=======
 app.get("/api/formations", getPublicFormations);
 app.get("/api/events", getPublicEvents);
->>>>>>> b779f69e0366b597a7c93959133b51d71be05818
+app.get("/api/team", getAllTeamMembers);
 app.use("/api/contact", contactRoutes);
 app.use("/api", publicPartnerRoutes);
 app.use("/api/about", aboutRoutes);

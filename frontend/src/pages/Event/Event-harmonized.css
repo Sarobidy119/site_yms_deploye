@@ -152,6 +152,68 @@
   color: var(--color-text-muted);
 }
 
+/* Fonds clairs : titres bruns et accents dorés plutôt que du texte blanc. */
+.event-agenda .event-heading h2,
+.event-community h2 {
+  color: #4b3529;
+}
+
+.event-agenda .event-heading h2 em,
+.event-community h2 em {
+  color: #a46c25;
+}
+
+.event-agenda .event-state,
+.event-community__content > p,
+.event-agenda .event-page__tab {
+  color: #6c5b4f;
+}
+
+/* Fonds bruns : texte blanc et repères dorés. */
+.event-rhythm h2,
+.event-rhythm__cards h3,
+.event-cta h2 {
+  color: #fffaf0;
+}
+
+.event-rhythm h2 em,
+.event-rhythm__cards span,
+.event-cta .event-kicker,
+.event-cta h2 em {
+  color: var(--color-gold-light);
+}
+
+/* Remplacement des surfaces blanches par des fonds bruns. */
+.event-agenda,
+.event-community {
+  background: #1a0c07;
+  color: #fffaf0;
+}
+
+.event-agenda .event-heading h2,
+.event-community h2 {
+  color: #fffaf0;
+}
+
+.event-agenda .event-heading h2 em,
+.event-community h2 em,
+.event-agenda .event-heading p,
+.event-community .event-kicker,
+.event-community__content > span {
+  color: var(--color-gold-light);
+}
+
+.event-agenda .event-state,
+.event-community__content > p,
+.event-agenda .event-page__tab {
+  color: #d7c9ba;
+}
+
+.event-agenda .event-page__tabs {
+  background: #241108;
+  border-color: rgba(232, 199, 102, 0.35);
+}
+
 /* ========================================
    RESPONSIVE ADJUSTMENTS
    ======================================== */

@@ -141,3 +141,17 @@ export async function deleteService(req: Request, res: Response) {
     res.status(500).json({ message: "Erreur lors de la suppression du service." });
   }
 }
+
+/** GET /api/services - services actifs affichés sur le site public. */
+export async function getPublicServices(_req: Request, res: Response) {
+  try {
+    const services = await prisma.service.findMany({
+      where: { statut: true },
+      orderBy: { ordre: "asc" },
+    });
+    res.json(services);
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ message: "Erreur lors de la récupération des services." });
+  }
+}

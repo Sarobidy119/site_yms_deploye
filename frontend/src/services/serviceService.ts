@@ -5,6 +5,11 @@ export function fetchServices(): Promise<Service[]> {
   return apiClient<Service[]>("/admin/services");
 }
 
+/** Services visibles sur la page publique (sans authentification). */
+export function fetchPublicServices(): Promise<Service[]> {
+  return apiClient<Service[]>("/services");
+}
+
 export function createService(data: ServiceFormData): Promise<Service> {
   return apiClient<Service>("/admin/services", {
     method: "POST",

@@ -146,6 +146,69 @@
   color: var(--color-text-muted);
 }
 
+/* Fonds clairs : remplace le blanc par une hiérarchie brun / or. */
+.formation-catalogue .formation-heading h2,
+.formation-promise h2 {
+  color: #4b3529;
+}
+
+.formation-catalogue .formation-heading h2 em,
+.formation-promise h2 em {
+  color: #a46c25;
+}
+
+.formation-catalogue .formation-heading span,
+.formation-promise .formation-promise__content > p,
+.formation-catalogue .formation-state {
+  color: #6c5b4f;
+}
+
+/* Fonds bruns : texte blanc et accents dorés, comme le reste du site. */
+.formation-method h2,
+.formation-method__steps h3,
+.formation-cta h2 {
+  color: #fffaf0;
+}
+
+.formation-method h2 em,
+.formation-method__steps span,
+.formation-promise__content strong,
+.formation-cta .formation-kicker,
+.formation-cta h2 em {
+  color: var(--color-gold-light);
+}
+
+/* Remplacement des surfaces blanches par des fonds bruns. */
+.formation-catalogue,
+.formation-promise {
+  background: #1a0c07;
+  color: #fffaf0;
+}
+
+.formation-catalogue .formation-heading h2,
+.formation-promise h2 {
+  color: #fffaf0;
+}
+
+.formation-catalogue .formation-heading h2 em,
+.formation-promise h2 em,
+.formation-catalogue .formation-heading p,
+.formation-promise .formation-kicker {
+  color: var(--color-gold-light);
+}
+
+.formation-catalogue .formation-heading span,
+.formation-promise .formation-promise__content > p,
+.formation-catalogue .formation-state {
+  color: #d7c9ba;
+}
+
+.formation-catalogue .filter-bar,
+.formation-catalogue .filter-bar__search,
+.formation-catalogue .filter-bar__select {
+  background: #241108;
+}
+
 /* ========================================
    RESPONSIVE ADJUSTMENTS
    ======================================== */

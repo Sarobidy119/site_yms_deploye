@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
 /**
  * Opportunity Page - Style Harmonization
  * Aligns Opportunity page with Services page design system
@@ -184,4 +186,141 @@
 /* CTA section */
 .opportunity-cta .opportunity-kicker {
   color: var(--color-gold-light);
+}
+
+/* Sections à partir des offres : texte sombre, sans utiliser un noir trop marqué. */
+.opportunity-offers,
+.opportunity-process,
+.opportunity-support,
+.opportunity-cta {
+  color: #514a43;
+}
+
+.opportunity-offers .opportunity-heading h2,
+.opportunity-process .opportunity-heading h2,
+.opportunity-support h2 {
+  color: #4b4540;
+}
+
+.opportunity-offers .opportunity-heading em,
+.opportunity-process .opportunity-heading em,
+.opportunity-support h2 em {
+  color: #9b6f31;
+}
+
+.opportunity-offers .opportunity-row,
+.opportunity-process .opportunity-steps li,
+.opportunity-support article {
+  background: rgba(255, 253, 249, 0.9);
+}
+
+.opportunity-offers .opportunity-row h3,
+.opportunity-process .opportunity-steps h3,
+.opportunity-support h3 {
+  color: #4b4540;
+}
+
+.opportunity-offers .opportunity-row p,
+.opportunity-process .opportunity-heading--process > p:last-child,
+.opportunity-process .opportunity-steps p,
+.opportunity-support__intro > p:not(.opportunity-kicker),
+.opportunity-support article p {
+  color: #6a625a;
+}
+
+.opportunity-offers .opportunity-filters button,
+.opportunity-offers .opportunity-state,
+.opportunity-offers .opportunity-row__meta,
+.opportunity-support__figures span,
+.opportunity-support article small {
+  color: #665d54;
+}
+
+/* Le panneau final est foncé : il conserve son texte clair pour rester lisible. */
+.opportunity-cta__panel,
+.opportunity-cta .opportunity-cta__panel h2 {
+  color: #fff;
+}
+
+/* Même duo typographique que la page À propos, à partir des offres. */
+.opportunity-offers,
+.opportunity-process,
+.opportunity-support,
+.opportunity-cta {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.opportunity-offers .opportunity-heading h2,
+.opportunity-process .opportunity-heading h2,
+.opportunity-support h2,
+.opportunity-cta h2,
+.opportunity-offers .opportunity-row h3,
+.opportunity-process .opportunity-steps h3,
+.opportunity-support h3 {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+/* Fonds blancs remplacés par la palette brune de la marque. */
+.opportunity-offers,
+.opportunity-process,
+.opportunity-support {
+  color: #fffaf0;
+}
+
+.opportunity-offers,
+.opportunity-support {
+  background: #1a0c07;
+}
+
+.opportunity-process {
+  background: linear-gradient(130deg, #160a04, #2a160a);
+}
+
+.opportunity-offers .opportunity-heading h2,
+.opportunity-process .opportunity-heading h2,
+.opportunity-support h2,
+.opportunity-offers .opportunity-row h3,
+.opportunity-process .opportunity-steps h3,
+.opportunity-support h3 {
+  color: #fffaf0;
+}
+
+.opportunity-offers .opportunity-heading em,
+.opportunity-process .opportunity-heading em,
+.opportunity-support h2 em,
+.opportunity-offers .opportunity-kicker,
+.opportunity-process .opportunity-kicker,
+.opportunity-support .opportunity-kicker {
+  color: var(--color-gold-light);
+}
+
+.opportunity-offers .opportunity-row,
+.opportunity-process .opportunity-steps li,
+.opportunity-support article {
+  background: #241108;
+  border-color: rgba(232, 199, 102, 0.28);
+}
+
+.opportunity-offers .opportunity-row p,
+.opportunity-process .opportunity-heading--process > p:last-child,
+.opportunity-process .opportunity-steps p,
+.opportunity-support__intro > p:not(.opportunity-kicker),
+.opportunity-support article p,
+.opportunity-offers .opportunity-row__meta,
+.opportunity-support__figures span,
+.opportunity-support article small,
+.opportunity-offers .opportunity-filters button,
+.opportunity-offers .opportunity-state {
+  color: #d7c9ba;
+}
+
+.opportunity-offers .opportunity-filters button {
+  background: #241108;
+  border-color: rgba(232, 199, 102, 0.45);
+}
+
+.opportunity-offers .opportunity-filters button:hover,
+.opportunity-offers .opportunity-filters button.is-active {
+  background: var(--color-gold);
+  color: #1a0c07;
 }
