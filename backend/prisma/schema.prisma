@@ -173,6 +173,7 @@ model Media {
   url       String
   taille    Int?
   format    String?
+  imageData Bytes?
   eventId   Int?
   event     Event?    @relation(fields: [eventId], references: [id], onDelete: SetNull)
   createdAt DateTime  @default(now())

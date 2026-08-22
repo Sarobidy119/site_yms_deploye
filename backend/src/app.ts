@@ -49,6 +49,7 @@ app.get("/api/opportunities", getPublicOpportunities);
 app.get("/api/formations", getPublicFormations);
 app.get("/api/events", getPublicEvents);
 app.get("/api/team", getAllTeamMembers);
+app.use("/api/media", mediaRoutes);
 app.use("/api/contact", contactRoutes);
 app.use("/api", publicPartnerRoutes);
 app.use("/api/about", aboutRoutes);

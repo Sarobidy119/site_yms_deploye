@@ -19,13 +19,14 @@ export async function uploadImageMedia(req: Request, res: Response) {
     const media = await prisma.media.create({
       data: {
         type: "PHOTO",
-        url: result.url,
+        url: "",
         taille: result.size,
         format: result.format,
+        imageData: result.data,
       },
     });
 
-    res.status(201).json(media);
+    res.status(201).json({ ...media, imageData: undefined, url: `/api/media/${media.id}` });
   } catch (error) {
     console.error(error);
     res.status(500).json({ message: "Erreur lors de l'upload de l'image." });
@@ -45,7 +46,11 @@ export async function getAllMedia(req: Request, res: Response) {
       orderBy: { createdAt: "desc" },
     });
 
-    res.json(media);
+    res.json(media.map((item) => ({
+      ...item,
+      imageData: undefined,
+      url: item.type === "PHOTO" && item.imageData ? `/api/media/${item.id}` : item.url,
+    })));
   } catch (error) {
     console.error(error);
     res.status(500).json({ message: "Erreur lors de la récupération des médias." });
@@ -143,5 +148,25 @@ export async function addYoutubeMedia(req: Request, res: Response) {
   } catch (error) {
     console.error(error);
     res.status(500).json({ message: "Erreur lors de l'ajout de la vidéo YouTube." });
+  }
+}
+
+/** Image publique optimisée : chargée séparément et mise en cache. */
+export async function getImageMedia(req: Request, res: Response) {
+  try {
+    const id = Number(req.params.id);
+    const media = await prisma.media.findUnique({ where: { id } });
+    if (!media?.imageData || media.type !== "PHOTO") {
+      return res.status(404).json({ message: "Image introuvable." });
+    }
+    res.set({
+      "Content-Type": "image/webp",
+      "Cache-Control": "public, max-age=31536000, immutable",
+      "Content-Length": String(media.imageData.length),
+    });
+    res.send(Buffer.from(media.imageData));
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ message: "Erreur lors du chargement de l'image." });
   }
 }

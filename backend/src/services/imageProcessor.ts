@@ -6,12 +6,13 @@ import sharp from "sharp";
  */
 export async function processAndSaveImage(buffer: Buffer) {
   const { data, info } = await sharp(buffer)
-    .webp({ quality: 80 })
+    .rotate()
+    .resize({ width: 1600, height: 1600, fit: "inside", withoutEnlargement: true })
+    .webp({ quality: 72, effort: 4 })
     .toBuffer({ resolveWithObject: true });
 
   return {
-    url: `data:image/webp;base64,${data.toString("base64")}`,
-    filename: "",
+    data,
     width: info.width,
     height: info.height,
     size: info.size,
