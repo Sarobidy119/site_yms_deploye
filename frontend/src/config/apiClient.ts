@@ -1,5 +1,15 @@
 import { API_BASE_URL } from "./api";
 
+const TOKEN_KEY = "yms_admin_token";
+const ADMIN_KEY = "yms_admin_user";
+export const ADMIN_SESSION_EXPIRED_EVENT = "yms:admin-session-expired";
+
+function clearExpiredAdminSession() {
+  localStorage.removeItem(TOKEN_KEY);
+  localStorage.removeItem(ADMIN_KEY);
+  window.dispatchEvent(new Event(ADMIN_SESSION_EXPIRED_EVENT));
+}
+
 /**
  * Wrapper autour de fetch qui ajoute automatiquement :
  * - l'URL de base de l'API
@@ -11,7 +21,7 @@ export async function apiClient<T = unknown>(
   path: string,
   options: RequestInit = {}
 ): Promise<T> {
-  const token = localStorage.getItem("yms_admin_token");
+  const token = localStorage.getItem(TOKEN_KEY);
 
   const headers: HeadersInit = {
     ...(options.body ? { "Content-Type": "application/json" } : {}),
@@ -32,6 +42,9 @@ export async function apiClient<T = unknown>(
   const data = await response.json().catch(() => null);
 
   if (!response.ok) {
+    if (response.status === 401 && token) {
+      clearExpiredAdminSession();
+    }
     const message = data?.message || "Une erreur est survenue.";
     throw new Error(message);
   }
@@ -44,7 +57,7 @@ export async function apiClient<T = unknown>(
  * (le navigateur le définit automatiquement avec la bonne boundary multipart).
  */
 export async function apiUpload<T = unknown>(path: string, formData: FormData): Promise<T> {
-  const token = localStorage.getItem("yms_admin_token");
+  const token = localStorage.getItem(TOKEN_KEY);
 
   const response = await fetch(`${API_BASE_URL}${path}`, {
     method: "POST",
@@ -55,6 +68,9 @@ export async function apiUpload<T = unknown>(path: string, formData: FormData): 
   const data = await response.json().catch(() => null);
 
   if (!response.ok) {
+    if (response.status === 401 && token) {
+      clearExpiredAdminSession();
+    }
     throw new Error(data?.message || "Erreur lors de l'upload.");
   }
 

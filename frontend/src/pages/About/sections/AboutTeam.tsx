@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
+import { API_BASE_URL } from '@/config/api';
 import './AboutTeam.css';
 
 interface TeamMember {
@@ -27,11 +28,7 @@ export const AboutTeam: React.FC = () => {
         setIsLoading(true);
         setError(null);
         
-        // Tester l'endpoint d'abord, fallback automatique si besoin
-        let response = await fetch('http://localhost:4000/api/team'); 
-        if (response.status === 404) {
-          response = await fetch('http://localhost:4000/api/team-members');
-        }
+        const response = await fetch(`${API_BASE_URL}/team`);
 
         if (!response.ok) {
           throw new Error(`Erreur HTTP: ${response.status}`);
@@ -137,7 +134,7 @@ export const AboutTeam: React.FC = () => {
 
             const fullName = `${m.prenom} ${m.nom}`;
             const avatarUrl = m.photo
-              ? (m.photo.startsWith('http') ? m.photo : `http://localhost:4000${m.photo}`)
+              ? (m.photo.startsWith('http') ? m.photo : `${API_BASE_URL.replace(/\/api$/, '')}${m.photo}`)
               : 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80';
 
             return (

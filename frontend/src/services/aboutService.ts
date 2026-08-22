@@ -2,6 +2,10 @@ import { apiClient, apiUpload } from "@/config/apiClient";
 import type { About, AboutFormData } from "@/interfaces/about.types";
 
 export function fetchAbout(): Promise<About> {
+  return apiClient<About>("/about");
+}
+
+export function fetchAdminAbout(): Promise<About> {
   return apiClient<About>("/admin/about");
 }
 

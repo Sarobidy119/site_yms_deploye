@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
+import { API_BASE_URL } from '@/config/api';
 import './PartnersSection.css';
 
-const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:4000';
 
 export interface PartnerData {
   id: number;
@@ -55,22 +55,13 @@ export const PartnersSection: React.FC = () => {
   useEffect(() => {
     const fetchPartners = async () => {
       try {
-        const token = localStorage.getItem('token') || sessionStorage.getItem('token');
-        const headers: HeadersInit = { 'Content-Type': 'application/json' };
-
-        if (token) {
-          headers['Authorization'] = `Bearer ${token}`;
-        }
-
-        const response = await fetch(`${API_BASE_URL}/api/admin/partners`, {
-          method: 'GET',
-          headers,
-        });
+        const response = await fetch(`${API_BASE_URL}/partners`);
 
         if (response.ok) {
-          const data: PartnerData[] = await response.json();
-          if (Array.isArray(data) && data.length > 0) {
-            const activePartners = data.filter((p) => !p.statut || p.statut === 'ACTIF');
+          const data: { tous?: PartnerData[] } = await response.json();
+          const publicPartners = data.tous ?? [];
+          if (publicPartners.length > 0) {
+            const activePartners = publicPartners.filter((p) => !p.statut || p.statut === 'ACTIF');
             if (activePartners.length > 0) {
               setPartners(activePartners);
             }

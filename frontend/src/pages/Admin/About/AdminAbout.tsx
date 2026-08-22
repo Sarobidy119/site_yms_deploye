@@ -1,5 +1,6 @@
 import { useEffect, useState, type FormEvent } from "react";
-import { fetchAbout, updateAbout, uploadAboutImage } from "@/services/aboutService";
+import { fetchAdminAbout, updateAbout, uploadAboutImage } from "@/services/aboutService";
+import { API_BASE_URL } from "@/config/api";
 import type { AboutFormData } from "@/interfaces/about.types";
 import "./AdminAbout.css";
 
@@ -21,7 +22,7 @@ export function AdminAbout() {
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
 
   useEffect(() => {
-    fetchAbout()
+    fetchAdminAbout()
       .then((about) => {
         setForm({
           titre: about.titre,
@@ -143,7 +144,7 @@ export function AdminAbout() {
 
           {form.image && (
             <div className="admin-about__preview">
-              <img src={`http://localhost:4000${form.image}`} alt="Aperçu" />
+              <img src={`${API_BASE_URL.replace(/\/api$/, "")}${form.image}`} alt="Aperçu" />
             </div>
           )}
         </div>

@@ -1,5 +1,5 @@
 import { createContext, useContext, useState, useEffect, type ReactNode } from "react";
-import { apiClient } from "@/config/apiClient";
+import { ADMIN_SESSION_EXPIRED_EVENT, apiClient } from "@/config/apiClient";
 
 interface AdminUser {
   id: number;
@@ -32,6 +32,12 @@ export function AdminAuthProvider({ children }: { children: ReactNode }) {
       setAdmin(JSON.parse(storedAdmin));
     }
     setIsLoading(false);
+  }, []);
+
+  useEffect(() => {
+    const handleSessionExpired = () => setAdmin(null);
+    window.addEventListener(ADMIN_SESSION_EXPIRED_EVENT, handleSessionExpired);
+    return () => window.removeEventListener(ADMIN_SESSION_EXPIRED_EVENT, handleSessionExpired);
   }, []);
 
   async function login(email: string, password: string) {

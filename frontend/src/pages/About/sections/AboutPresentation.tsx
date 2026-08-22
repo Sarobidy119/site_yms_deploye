@@ -1,4 +1,5 @@
 import React from 'react';
+import { API_BASE_URL } from '@/config/api';
 import './AboutPresentation.css';
 
 interface Props {
@@ -10,7 +11,7 @@ interface Props {
 export const AboutPresentation: React.FC<Props> = ({ titre, description, image }) => {
   // Prise en charge de l'image de l'admin avec fallback
   const imageUrl = image 
-    ? (image.startsWith('http') ? image : `http://localhost:4000${image}`) 
+    ? (image.startsWith('http') ? image : `${API_BASE_URL.replace(/\/api$/, '')}${image}`)
     : '/default-about.jpg';
 
   return (

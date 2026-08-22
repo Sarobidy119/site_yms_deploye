@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { fetchAbout } from '@/services/aboutService';
 import './About.css';
 import { AboutPresentation } from './sections/AboutPresentation';
 import { AboutMission } from './sections/AboutMission';
@@ -24,14 +25,7 @@ export const About: React.FC = () => {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    // Utilise la variable d'environnement si elle existe, sinon retombe sur localhost
-    const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:4000';
-
-    fetch(`${API_URL}/api/about`)
-      .then((res) => {
-        if (!res.ok) throw new Error('Erreur de chargement');
-        return res.json();
-      })
+    fetchAbout()
       .then((data: AboutData) => {
         setAboutData(data);
         setLoading(false);
