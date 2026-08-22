@@ -1,6 +1,7 @@
 import express from "express";
 import cors from "cors";
 import path from "path";
+import { UPLOADS_DIR, ensureUploadsDirectories } from "./config/uploads";
 import { authRoutes } from "./routes/authRoutes";
 import { dashboardRoutes } from "./routes/dashboardRoutes";
 import { serviceRoutes } from "./routes/serviceRoutes";
@@ -37,8 +38,8 @@ app.use(
 app.use(express.json());
 
 // Distribution des fichiers statiques d'uploads
-const uploadsPath = path.resolve(__dirname, "../uploads");
-app.use("/uploads", express.static(uploadsPath));
+ensureUploadsDirectories();
+app.use("/uploads", express.static(UPLOADS_DIR));
 
 // Endpoint de santé
 app.get("/api/health", (_req, res) => {

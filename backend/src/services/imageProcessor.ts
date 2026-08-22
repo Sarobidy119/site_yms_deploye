@@ -2,14 +2,16 @@ import sharp from "sharp";
 import path from "path";
 import fs from "fs";
 import { randomUUID } from "crypto";
+import { IMAGE_UPLOADS_DIR, ensureUploadsDirectories } from "../config/uploads";
 
-const UPLOAD_DIR = path.join(__dirname, "..", "..", "uploads", "images");
+const UPLOAD_DIR = IMAGE_UPLOADS_DIR;
 
 /**
  * Convertit un buffer d'image (JPG/PNG) en WebP et l'enregistre sur disque.
  * Retourne l'URL relative et les métadonnées du fichier créé.
  */
 export async function processAndSaveImage(buffer: Buffer) {
+  ensureUploadsDirectories();
   const filename = `${randomUUID()}.webp`;
   const filepath = path.join(UPLOAD_DIR, filename);
 
