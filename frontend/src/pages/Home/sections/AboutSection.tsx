@@ -1,14 +1,13 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { fetchAbout } from '@/services/aboutService';
+import { resolveMediaUrl } from '@/utils/media';
 import type { AboutFormData } from '@/interfaces/about.types';
 
 // Importation du logo par défaut
 import logoYms from '@/assets/logo.png';
 
 import './AboutSection.css';
-
-const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:4000';
 
 export const AboutSection: React.FC = () => {
   const [aboutData, setAboutData] = useState<AboutFormData | null>(null);
@@ -28,13 +27,7 @@ export const AboutSection: React.FC = () => {
     if (!aboutData?.image) return logoYms;
 
     // Si l'URL renvoyée par l'API est déjà absolue (http/https)
-    if (aboutData.image.startsWith('http://') || aboutData.image.startsWith('https://')) {
-      return aboutData.image;
-    }
-
-    // Si c'est un chemin relatif (ex: /uploads/image.png)
-    const cleanPath = aboutData.image.startsWith('/') ? aboutData.image : `/${aboutData.image}`;
-    return `${API_BASE_URL}${cleanPath}`;
+    return resolveMediaUrl(aboutData.image);
   };
 
   if (isLoading) {

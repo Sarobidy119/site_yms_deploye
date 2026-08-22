@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { API_BASE_URL } from '@/config/api';
+import { resolveMediaUrl } from '@/utils/media';
 import './AboutTeam.css';
 
 interface TeamMember {
@@ -134,7 +135,7 @@ export const AboutTeam: React.FC = () => {
 
             const fullName = `${m.prenom} ${m.nom}`;
             const avatarUrl = m.photo
-              ? (m.photo.startsWith('http') ? m.photo : `${API_BASE_URL.replace(/\/api$/, '')}${m.photo}`)
+              ? resolveMediaUrl(m.photo)
               : 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80';
 
             return (

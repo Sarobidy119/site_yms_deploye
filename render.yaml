@@ -6,17 +6,11 @@ services:
     buildCommand: npm ci && npx prisma generate && npm run build
     startCommand: npx prisma migrate deploy && npm start
     healthCheckPath: /api/health
-    disk:
-      name: yms-uploads
-      mountPath: /var/data
-      sizeGB: 1
     envVars:
       - key: DATABASE_URL
         sync: false
       - key: JWT_SECRET
         sync: false
-      - key: UPLOADS_DIR
-        value: /var/data/uploads
       - key: GMAIL_USER
         sync: false
       - key: GMAIL_APP_PASSWORD

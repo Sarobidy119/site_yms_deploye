@@ -8,6 +8,7 @@ import {
 } from "@/services/teamMemberService";
 import type { TeamMember, TeamMemberFormData } from "@/interfaces/teamMember.types";
 import { ConfirmDialog } from "@/components/ConfirmDialog/ConfirmDialog";
+import { resolveMediaUrl } from "@/utils/media";
 import "./AdminTeam.css";
 
 const EMPTY_FORM: TeamMemberFormData = {
@@ -144,7 +145,7 @@ export function AdminTeam() {
               <div>
                 <div className="admin-team__card-photo">
                   {member.photo ? (
-                    <img src={`http://localhost:4000${member.photo}`} alt={`${member.prenom} ${member.nom}`} />
+                    <img src={resolveMediaUrl(member.photo)} alt={`${member.prenom} ${member.nom}`} />
                   ) : (
                     <span>{member.prenom[0]}{member.nom[0]}</span>
                   )}
@@ -268,7 +269,7 @@ export function AdminTeam() {
 
             {form.photo && (
               <div className="admin-team__preview">
-                <img src={`http://localhost:4000${form.photo}`} alt="Aperçu" />
+                <img src={resolveMediaUrl(form.photo)} alt="Aperçu" />
               </div>
             )}
 

@@ -3,7 +3,6 @@ import ffmpegPath from "ffmpeg-static";
 import path from "path";
 import fs from "fs";
 import { randomUUID } from "crypto";
-import { TEMP_UPLOADS_DIR, VIDEO_UPLOADS_DIR, ensureUploadsDirectories } from "../config/uploads";
 
 // Utilise le binaire FFmpeg fourni avec le projet, sans installation globale.
 if (!ffmpegPath) {
@@ -12,11 +11,17 @@ if (!ffmpegPath) {
 
 ffmpeg.setFfmpegPath(ffmpegPath);
 
-const UPLOAD_DIR = VIDEO_UPLOADS_DIR;
-const TEMP_DIR = TEMP_UPLOADS_DIR;
+const UPLOAD_DIR = path.join(__dirname, "..", "..", "uploads", "videos");
+const TEMP_DIR = path.join(__dirname, "..", "..", "uploads", "temp");
 
 // Crée le dossier temp s'il n'existe pas encore
-ensureUploadsDirectories();
+if (!fs.existsSync(TEMP_DIR)) {
+  fs.mkdirSync(TEMP_DIR, { recursive: true });
+}
+
+if (!fs.existsSync(UPLOAD_DIR)) {
+  fs.mkdirSync(UPLOAD_DIR, { recursive: true });
+}
 
 /**
  * Compresse une vidéo en MP4/H.264 via FFmpeg et l'enregistre sur disque.

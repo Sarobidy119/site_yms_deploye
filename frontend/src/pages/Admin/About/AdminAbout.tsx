@@ -1,6 +1,6 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { fetchAdminAbout, updateAbout, uploadAboutImage } from "@/services/aboutService";
-import { API_BASE_URL } from "@/config/api";
+import { resolveMediaUrl } from "@/utils/media";
 import type { AboutFormData } from "@/interfaces/about.types";
 import "./AdminAbout.css";
 
@@ -144,7 +144,7 @@ export function AdminAbout() {
 
           {form.image && (
             <div className="admin-about__preview">
-              <img src={`${API_BASE_URL.replace(/\/api$/, "")}${form.image}`} alt="Aperçu" />
+              <img src={resolveMediaUrl(form.image)} alt="Aperçu" />
             </div>
           )}
         </div>
