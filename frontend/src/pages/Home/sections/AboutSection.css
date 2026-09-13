@@ -142,7 +142,7 @@
 
 .yms-about-section-title {
   font-family: var(--font-display, 'Playfair Display', Georgia, serif);
-  font-size: clamp(2.7rem, 4.5vw, 5rem);
+  font-size: clamp(2rem, 3.5vw, 3.2rem);
   font-weight: 700;
   color: var(--color-text-primary, #f5efe1);
   margin: 0 0 20px 0;
@@ -242,12 +242,23 @@
 .reveal-on-scroll:nth-child(5) { transition-delay: 0.4s; }
 
 /* ── RESPONSIVE ─────────────────────────────────────── */
+/* Responsive Mobile Order */
 @media (max-width: 1024px) {
   .yms-about-inner {
     grid-template-columns: 1fr;
     gap: 50px;
   }
+  
+  /* Le texte passe avant l'image sur mobile */
+  .yms-about-text-col {
+    order: -1;
+  }
+  .yms-about-img-col {
+    order: 2;
+  }
+
   .yms-about-float-badge {
     right: 20px; bottom: 20px;
   }
+  .yms-about-stat-label { font-size: 0.8rem; }
 }
