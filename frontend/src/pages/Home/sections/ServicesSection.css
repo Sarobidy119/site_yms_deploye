@@ -1,100 +1,206 @@
-/* ============================================================
-    SERVICES SECTION - DESIGN DORE & SOMBRE
-============================================================ */
-.yms-services-container {
-  background: #0a0a0a;
-  padding: 3rem 2rem 5rem 2rem;
-  color: #ffffff;
+/* ── SECTION ────────────────────────────────────────── */
+.yms-svc-section {
+  position: relative;
+  width: 100%;
+  padding: 110px 0;
+  background-color: #110702;
+  overflow: hidden;
+  font-family: var(--font-body, 'Plus Jakarta Sans', sans-serif);
 }
 
-.yms-services-max-width {
-  max-width: 1200px;
+.yms-svc-bg-circle {
+  position: absolute;
+  width: 700px; height: 700px;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(197,152,58,0.06) 0%, transparent 65%);
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(40px);
+}
+
+.yms-svc-inner {
+  width: 100%;
+  max-width: 1400px;
   margin: 0 auto;
+  padding: 0 clamp(1.5rem, 5vw, 5rem);
+  box-sizing: border-box;
 }
 
-/* Grille principale à 2 colonnes sur PC (4 cartes au total) */
-.yms-services-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 2rem;
-}
-
-/* Cartes individuelles */
-.yms-service-card {
-  background: rgba(255, 255, 255, 0.02);
-  border: 1px solid rgba(197, 160, 89, 0.15);
-  border-radius: 12px;
-  padding: 2.5rem 2rem;
-  transition: all 0.3s ease;
+/* ── HEADER ─────────────────────────────────────────── */
+.yms-svc-header {
+  text-align: center;
+  margin-bottom: 60px;
   display: flex;
   flex-direction: column;
+  align-items: center;
 }
 
-.yms-service-card:hover {
-  transform: translateY(-5px);
-  border-color: rgba(197, 160, 89, 0.4);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-  background: rgba(197, 160, 89, 0.03);
+.yms-section-badge {
+  display: inline-block;
+  padding: 6px 18px;
+  border-radius: 20px;
+  background: rgba(197,152,58,0.1);
+  border: 1px solid rgba(197,152,58,0.35);
+  color: #c5983a;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  margin-bottom: 16px;
 }
 
-.yms-service-card-header {
-  margin-bottom: 1.5rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  padding-bottom: 1rem;
+.yms-svc-title {
+  font-family: var(--font-display, 'Playfair Display', Georgia, serif);
+  font-size: clamp(2.2rem, 4vw, 3.5rem);
+  font-weight: 700;
+  color: #fff;
+  margin: 0 0 14px 0;
+  line-height: 1.1;
 }
 
-.yms-service-icon {
-  font-size: 2rem;
-  color: #c5a059;
-  margin-bottom: 0.8rem;
+.text-gold { color: #c5983a; }
+
+.yms-svc-subtitle {
+  color: rgba(255,255,255,0.55);
+  font-size: 1rem;
+  line-height: 1.7;
+  max-width: 520px;
+  margin: 0;
+}
+
+/* ── GRID ───────────────────────────────────────────── */
+.yms-svc-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+}
+
+/* ── CARD ───────────────────────────────────────────── */
+.yms-svc-card {
+  position: relative;
+  background: #1c0d04;
+  border: 1px solid rgba(197,152,58,0.15);
+  border-left: 3px solid #c5983a;
+  border-radius: 20px;
+  padding: 32px 24px 28px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.yms-svc-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(197,152,58,0.6);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.6), 0 0 30px rgba(197,152,58,0.1);
+}
+
+/* Grand numéro en fond */
+.yms-svc-num {
+  position: absolute;
+  top: 16px; right: 20px;
+  font-family: var(--font-display, 'Playfair Display', serif);
+  font-size: 4rem;
+  font-weight: 800;
+  color: rgba(197,152,58,0.08);
+  line-height: 1;
+  user-select: none;
+  pointer-events: none;
+  transition: color 0.3s ease;
+}
+
+.yms-svc-card:hover .yms-svc-num {
+  color: rgba(197,152,58,0.14);
+}
+
+/* Icône */
+.yms-svc-icon-box {
+  width: 48px; height: 48px;
+  border-radius: 12px;
+  background: rgba(197,152,58,0.12);
+  border: 1px solid rgba(197,152,58,0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  color: #c5983a;
+  margin-bottom: 18px;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.yms-svc-card:hover .yms-svc-icon-box {
+  background: rgba(197,152,58,0.2);
+  transform: rotate(-5deg) scale(1.1);
+}
+
+.yms-svc-badge {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: rgba(197,152,58,0.7);
+  margin-bottom: 10px;
   display: block;
 }
 
-.yms-service-category-badge {
-  font-size: 0.7rem;
+.yms-svc-card-title {
+  font-family: var(--font-display, 'Playfair Display', Georgia, serif);
+  font-size: 1.2rem;
   font-weight: 700;
-  letter-spacing: 2px;
-  color: #c5a059;
-  text-transform: uppercase;
-  background: rgba(197, 160, 89, 0.1);
-  padding: 0.2rem 0.6rem;
-  border-radius: 4px;
+  color: #fff;
+  margin: 0 0 16px 0;
+  line-height: 1.3;
 }
 
-.yms-service-card-title {
-  font-family: 'Playfair Display', Georgia, serif;
-  font-size: 1.8rem;
-  color: #ffffff;
-  margin: 0.6rem 0 0 0;
+.yms-svc-divider {
+  width: 36px; height: 2px;
+  background: linear-gradient(90deg, #c5983a, transparent);
+  border-radius: 2px;
+  margin-bottom: 18px;
 }
 
-/* Liste des items */
-.yms-service-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
+/* Tags */
+.yms-svc-tags {
   display: flex;
-  flex-direction: column;
-  gap: 0.8rem;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
 }
 
-.yms-service-item {
-  display: flex;
-  align-items: center;
-  gap: 0.8rem;
-  font-size: 0.95rem;
-  color: #cccccc;
+.yms-svc-tag {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 20px;
+  background: rgba(197,152,58,0.08);
+  border: 1px solid rgba(197,152,58,0.2);
+  color: rgba(255,255,255,0.75);
+  font-size: 0.78rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
 }
 
-.yms-check-icon {
-  color: #c5a059;
-  font-size: 0.85rem;
+.yms-svc-card:hover .yms-svc-tag {
+  background: rgba(197,152,58,0.14);
+  border-color: rgba(197,152,58,0.4);
 }
 
-/* Responsive Mobile */
-@media (max-width: 992px) {
-  .yms-services-grid {
-    grid-template-columns: 1fr;
-    gap: 1.5rem;
-  }
+/* ── SCROLL ANIMATION ───────────────────────────────── */
+.reveal-svc {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+
+.reveal-svc.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── RESPONSIVE ─────────────────────────────────────── */
+@media (max-width: 1100px) {
+  .yms-svc-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 600px) {
+  .yms-svc-grid { grid-template-columns: 1fr; }
 }

@@ -2,26 +2,26 @@ import React from 'react';
 import './AboutMission.css';
 
 // 📁 Remonte de 3 dossiers (sections -> About -> pages -> src)
-import logoImg from '../../../assets/logo.png';
+import groupImg from '../../../assets/partenaire-bg.jpg';
 
 interface Props {
   mission?: string | null;
   logoUrl?: string;
 }
 
-export const AboutMission: React.FC<Props> = ({ mission, logoUrl }) => {
+export const AboutMission: React.FC<Props> = ({ mission }) => {
   return (
     <section className="yms-mission-section">
       <div className="yms-mission-container">
         
-        {/* BLOC GAUCHE : Logo YMS */}
+        {/* BLOC GAUCHE : Image de l'équipe */}
         <div className="yms-mission-image-wrapper">
-          <div className="yms-mission-logo-card">
+          <div className="yms-mission-photo-card">
             <div className="yms-logo-glow" />
             <img 
-              src={logoUrl || logoImg} 
-              alt="Youth Malagasy Service Logo" 
-              className="yms-mission-logo"
+              src={groupImg} 
+              alt="YMS Équipe" 
+              className="yms-mission-photo"
             />
           </div>
         </div>

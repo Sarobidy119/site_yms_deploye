@@ -1,5 +1,5 @@
 import React from 'react';
-import { resolveMediaUrl } from '@/utils/media';
+import heroBg from '../../../assets/about-hero-bg.jpg';
 import './AboutPresentation.css';
 
 interface Props {
@@ -8,58 +8,56 @@ interface Props {
   image?: string | null;
 }
 
-export const AboutPresentation: React.FC<Props> = ({ titre, description, image }) => {
-  // Prise en charge de l'image de l'admin avec fallback
-  const imageUrl = image 
-    ? resolveMediaUrl(image)
-    : '/default-about.jpg';
+export const AboutPresentation: React.FC<Props> = ({ titre, description }) => {
+  // On force l'image de fond floutée (photo d'équipe) au lieu du logo de l'API
+  const bgUrl = heroBg;
 
   return (
     <section className="yms-about-hero-container">
-      {/* 1. FOND : Image de l'admin floutée */}
-      <div 
-        className="yms-about-bg-image" 
-        style={{ backgroundImage: `url(${imageUrl})` }} 
+
+      {/* 1. FOND : photo d'équipe floutée */}
+      <img
+        src={bgUrl}
+        alt=""
+        aria-hidden="true"
+        className="yms-about-bg-image"
+        onError={(e) => { (e.target as HTMLImageElement).src = heroBg; }}
       />
 
-      {/* 2. EFFETS DÉCORATIFS : Cercles dorés & Masque sombre */}
+      {/* 2. OVERLAY SOMBRE + dégradé doré */}
       <div className="yms-about-bg-overlay" />
+
+      {/* 3. TACHES DE FLOU DORÉES */}
+      <div className="yms-blur-spot yms-blur-spot--tl" />
+      <div className="yms-blur-spot yms-blur-spot--br" />
+
+      {/* 4. CERCLES DÉCORATIFS */}
       <div className="yms-gold-circle-glow circle-top-left" />
       <div className="yms-gold-circle-glow circle-bottom-left" />
 
-      {/* 3. CONTENU EN AVANT-PLAN */}
-      <div className="yms-about-hero-content">
-        
-        {/* CÔTÉ GAUCHE : Textes */}
-        <div className="yms-about-text-col">
-          <h1 className="yms-about-title">{titre}</h1>
+      {/* 5. CONTENU CENTRÉ */}
+      <div className="yms-about-hero-content-centered">
 
-          <div className="yms-motto-bar">
-            <span>Accompagner</span> • <span>Former</span> • <span className="text-gold">Propulser</span>
-          </div>
-
-          <p className="yms-about-description">
-            {description}
-          </p>
-
-          <div className="yms-about-actions">
-            <a href="#contact" className="yms-btn-gold-outline">
-              Rejoignez-nous
-            </a>
-          </div>
+        <div className="yms-about-badge-row">
+          <span className="yms-badge-about">À propos de nous</span>
         </div>
 
-        {/* CÔTÉ DROIT : Photo de l'admin mise en valeur (Capsule Glass) */}
-        <div className="yms-about-image-col">
-          <div className="yms-hero-card-frame">
-            <div className="yms-hero-card-inner">
-              <img 
-                src={imageUrl} 
-                alt={titre} 
-                className="yms-hero-featured-img"
-              />
-            </div>
-          </div>
+        <h1 className="yms-about-title">{titre}</h1>
+
+        <div className="yms-motto-bar">
+          <span>Accompagner</span>
+          <span className="yms-motto-dot">•</span>
+          <span>Former</span>
+          <span className="yms-motto-dot">•</span>
+          <span className="text-gold">Propulser</span>
+        </div>
+
+        <p className="yms-about-description">{description}</p>
+
+        <div className="yms-about-actions">
+          <a href="/#contact" className="yms-btn-gold-outline">
+            Rejoignez-nous
+          </a>
         </div>
 
       </div>

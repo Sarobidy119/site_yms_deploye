@@ -1,7 +1,5 @@
-import { useState, useEffect } from 'react';
+import heroImage from '@/assets/home-about-bg.jpg';
 import './HomeHero.css';
-
-const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:4000';
 
 export interface HeroData {
   id?: number;
@@ -14,132 +12,81 @@ export interface HeroData {
   actif: boolean;
 }
 
-function buildMediaUrl(url: string | null | undefined): string {
-  if (!url) return '';
-  if (url.startsWith('http://') || url.startsWith('https://') || url.startsWith('data:')) {
-    return url;
-  }
-  const cleanPath = url.replace(/\\/g, '/');
-  const leadingSlash = cleanPath.startsWith('/') ? '' : '/';
-  return `${API_BASE_URL}${leadingSlash}${cleanPath}`;
-}
-
-function getYoutubeEmbedUrl(url: string | null | undefined): string | null {
-  if (!url) return null;
-  const match = url.match(/^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|&v=)([^#&?]*).*/);
-  return match && match[2].length === 11
-    ? `https://www.youtube.com/embed/${match[2]}?autoplay=1&mute=1&loop=1&playlist=${match[2]}&controls=0`
-    : url;
-}
+const DEFAULT_HERO: HeroData = {
+  titre: 'Un service, une équipe, mille possibilités',
+  sousTitre: "Youth Malagasy Service, communément désignée sous le sigle YMS, est une startup malagasy spécialisée dans la révélation, la valorisation et l'accompagnement des jeunes talents. Fondée sur la conviction que chaque jeune possède un potentiel unique, YMS s'est donnée pour mission de transformer ces talents bruts en compétences professionnelles concrètes et en opportunités d'insertion réelle. Notre entreprise s'inscrit dans l'écosystème malagasy comme un acteur de changement.",
+  mediaType: 'IMAGE',
+  mediaUrl: null,
+  boutonTexte: 'Découvrir nos services',
+  boutonLien: '/services',
+  actif: true,
+};
 
 export function HomeHero() {
-  const [hero, setHero] = useState<HeroData | null>(null);
-  const [loading, setLoading] = useState<boolean>(true);
+  // On utilise directement les données statiques parfaites (sans appeler l'API)
+  const hero = DEFAULT_HERO;
 
-  useEffect(() => {
-    const controller = new AbortController();
+  // L'image de l'équipe par défaut
+  const displayImage = heroImage;
 
-    fetch(`${API_BASE_URL}/api/hero`, { signal: controller.signal })
-      .then((res) => (res.ok ? res.json() : Promise.reject(new Error('Erreur chargement Hero'))))
-      .then((data: HeroData | HeroData[]) => {
-        const item = Array.isArray(data) ? data[0] : data;
-        setHero(item);
-      })
-      .catch((err) => {
-        if (err.name !== 'AbortError') {
-          console.warn('Hero dynamique indisponible:', err);
-        }
-      })
-      .finally(() => setLoading(false));
-
-    return () => controller.abort();
-  }, []);
-
-  if (loading) {
-    return (
-      <section className="yms-hero-glass d-flex justify-content-center align-items-center" style={{ minHeight: '400px' }}>
-        <div className="spinner-border text-light me-2" role="status" />
-        <span className="text-white">Chargement...</span>
-      </section>
-    );
-  }
-
-  if (!hero || hero.actif === false) {
-    return null;
-  }
-
-  const isYoutube = hero.mediaType === 'VIDEO_YOUTUBE';
-  const isVideoUpload = hero.mediaType === 'VIDEO_UPLOAD';
-  const isImage = hero.mediaType === 'IMAGE';
-
-  const youtubeEmbedUrl = isYoutube ? getYoutubeEmbedUrl(hero.mediaUrl) : null;
-  const fullMediaUrl = buildMediaUrl(hero.mediaUrl);
+  // Séparation intelligente du titre
+  const words = hero.titre.split(' ');
+  const splitIndex = words.length > 2 ? words.length - 2 : words.length - 1;
+  const titlePart1 = words.slice(0, splitIndex).join(' ');
+  const titlePart2 = words.slice(splitIndex).join(' ');
 
   return (
-    <section className="yms-hero-glass">
-      {/* 1. ARRIÈRE-PLAN MÉDIA */}
-      <div className="yms-hero-bg-carousel">
-        {isYoutube && youtubeEmbedUrl && (
-          <iframe
-            src={youtubeEmbedUrl}
-            title="Vidéo YouTube Hero"
-            className="hero-bg-video"
-            allow="autoplay; encrypted-media"
-            style={{ width: '100%', height: '100%', border: 'none', pointerEvents: 'none' }}
-          />
-        )}
+    <section className="yms-hero-split">
+      <div className="yms-hero-split-glow" />
 
-        {isVideoUpload && fullMediaUrl && (
-          <video
-            key={fullMediaUrl}
-            src={fullMediaUrl}
-            autoPlay
-            loop
-            muted
-            playsInline
-            className="hero-bg-video"
-            style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-          />
-        )}
-
-        {isImage && fullMediaUrl && (
-          <div
-            className="hero-bg-slide active"
-            style={{ backgroundImage: `url("${fullMediaUrl}")` }}
-            role="img"
-            aria-label="Image d'arrière-plan Hero"
-          />
-        )}
-
-        <div className="yms-hero-dark-overlay" />
-      </div>
-
-      {/* 2. CONTENU DU HERO (TITRE + SOUS-TITRE + UNIQUE BOUTON) */}
-      <div className="yms-hero-container">
-        <div className="yms-glass-card">
+      <div className="yms-hero-split-inner">
+        {/* COLONNE GAUCHE : TEXTE */}
+        <div className="yms-hero-split-content">
           
-          {/* Titre */}
-          <div className="yms-hero-header">
-            <h1 className="yms-hero-title">{hero.titre}</h1>
+          <div className="yms-hero-split-badge">
+            <span className="star-icon">★</span>
+            <span className="star-icon">★</span>
+            <span className="star-icon">★</span>
+            <span className="star-icon">★</span>
+            <span className="star-icon">★</span>
+            <span className="badge-text">YOUTH MALAGASY SERVICE</span>
           </div>
 
-          {/* Sous-titre / Description */}
-          {hero.sousTitre?.trim() && (
-            <p className="yms-hero-description">
+          <h1 className="yms-hero-split-title">
+            {titlePart1} <span className="text-gold">{titlePart2}</span>
+          </h1>
+
+          {hero.sousTitre && (
+            <p className="yms-hero-split-desc">
               {hero.sousTitre}
             </p>
           )}
 
-          {/* UN UNIQUE BOUTON D'ACTION */}
-          {hero.boutonTexte?.trim() && hero.boutonLien && (
-            <div className="yms-hero-actions">
-              <a href={hero.boutonLien} className="btn-glass-primary">
-                <span>{hero.boutonTexte}</span>
-                <i className="fas fa-arrow-right btn-icon" aria-hidden="true" />
+          <div className="yms-hero-split-actions">
+            {hero.boutonTexte && hero.boutonLien && (
+              <a href={hero.boutonLien} className="yms-hero-split-btn">
+                {hero.boutonTexte}
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
               </a>
+            )}
+            
+            {/* Élément de contact secondaire copié sur la maquette */}
+            <div className="yms-hero-split-contact">
+              <div className="contact-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+              </div>
+              <div className="contact-texts">
+                <span className="contact-label">APPELEZ-NOUS</span>
+                <span className="contact-number">038 53 283 61</span>
+              </div>
             </div>
-          )}
+          </div>
 
+        </div>
+
+        {/* COLONNE DROITE : VISUEL DÉTOURÉ */}
+        <div className="yms-hero-split-visual">
+          <img src={displayImage} alt="YMS Hero" className="yms-hero-cutout-img" />
         </div>
       </div>
     </section>

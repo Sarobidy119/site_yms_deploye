@@ -1,23 +1,23 @@
 /* Variables de thèmes : Doré, Noir, Blanc */
 :root {
-  --yms-gold: #dfb23f;
-  --yms-gold-dark: #b88d22;
-  --yms-gold-glow: rgba(223, 178, 63, 0.12);
-  --yms-black: #0d0d0d;
-  --yms-card-dark: #161616;
+  --yms-gold: #c5983a;
+  --yms-gold-dark: #8b6615;
+  --yms-gold-glow: rgba(197, 152, 58, 0.12);
+  --yms-black: #160a03;
+  --yms-card-dark: #231207;
   --yms-white: #ffffff;
   --yms-gray-light: #f8f9fa;
   --yms-text-dark: #1a1a1a;
-  --yms-text-muted: #888888;
-  --yms-border-dark: rgba(255, 255, 255, 0.08);
+  --yms-text-muted: rgba(255, 255, 255, 0.7);
+  --yms-border-dark: rgba(197, 152, 58, 0.25);
   --yms-border-light: rgba(0, 0, 0, 0.08);
 }
 
 .yms-about-page {
   width: 100%;
   overflow-x: hidden;
-  font-family: 'Inter', system-ui, -apple-system, sans-serif;
-  background-color: var(--yms-black);
+  font-family: var(--font-body, 'Inter', system-ui, -apple-system, sans-serif);
+  background-color: #160a03;
   color: var(--yms-white);
 }
 

@@ -1,20 +1,21 @@
 @import '../About.css';
 
-/* Conteneurs Full Width sans padding supérieur exagéré */
+/* Conteneurs */
 .yms-section {
-  width: 100vw;
+  width: 100%;
   position: relative;
-  left: 50%;
-  right: 50%;
-  margin-left: -50vw;
-  margin-right: -50vw;
-  padding: 60px 8% 80px 8%;
+  padding: 80px 0;
   box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 .section-dark {
-  background-color: var(--yms-black);
+  background-color: #160a03;
   color: var(--yms-white);
+  border-top: 1px solid var(--yms-border-dark);
+  border-bottom: 1px solid var(--yms-border-dark);
 }
 
 .section-light {
@@ -43,10 +44,15 @@
 .yms-grid-2 {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 40px;
+  gap: 60px;
   align-items: center;
-  max-width: 1300px;
+  width: min(100%, var(--container-width, 1400px));
+  width: 100%;
+  max-width: 1400px;
   margin: 0 auto;
+  padding: 0 var(--container-padding, clamp(1.25rem, 3vw, 3rem));
+  padding: 0 clamp(1.5rem, 5vw, 5rem);
+  box-sizing: border-box;
 }
 
 .yms-grid-3 {
@@ -80,7 +86,7 @@
 }
 
 .yms-left-box {
-  background: var(--yms-card-dark);
+  background: #231207;
   padding: 40px;
   border-radius: 16px;
   border: 1px solid var(--yms-border-dark);
@@ -212,8 +218,64 @@
   font-weight: 600;
 }
 
-/* Responsive */
-@media (max-width: 992px) {
+.yms-left-box::before,
+.yms-right-box::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; height: 4px;
+  background: linear-gradient(90deg, #c5983a, transparent);
+}
+
+.yms-badge-gold {
+  display: inline-block;
+  padding: 6px 18px;
+  border-radius: 20px;
+  background: rgba(197, 152, 58, 0.1);
+  border: 1px solid rgba(197, 152, 58, 0.3);
+  color: var(--yms-gold);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+/* Typography for Vision */
+.yms-vision-title {
+  font-family: var(--font-display, 'Playfair Display', Georgia, serif);
+  font-size: clamp(2.4rem, 4vw, 3.4rem);
+  font-weight: 600;
+  color: #ffffff;
+  margin: 0 0 20px 0;
+  line-height: 1.15;
+}
+
+.yms-vision-desc {
+  color: var(--yms-text-muted);
+  font-size: 1.1rem;
+  line-height: 1.8;
+  white-space: pre-line;
+  max-width: 650px;
+}
+
+.yms-vision-subtext {
+  color: var(--yms-gold);
+  font-size: 1.3rem;
+  margin-bottom: 20px;
+  font-family: var(--font-display, serif);
+}
+
+.yms-vision-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  color: #e3ded8;
+  line-height: 2.2;
+  font-size: 1.05rem;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
   .yms-grid-2, .yms-grid-3, .yms-grid-4 {
     grid-template-columns: 1fr;
   }

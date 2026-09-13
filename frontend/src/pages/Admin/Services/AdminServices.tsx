@@ -8,6 +8,7 @@ import {
 } from "@/services/serviceService";
 import type { Service, ServiceFormData } from "@/interfaces/service.types";
 import { ConfirmDialog } from "@/components/ConfirmDialog/ConfirmDialog";
+import { resolveMediaUrl } from "@/utils/media";
 import "./AdminServices.css";
 
 const EMPTY_FORM: ServiceFormData = {
@@ -159,7 +160,7 @@ export function AdminServices() {
                   <div className="admin-services__card-media">
                     {service.image ? (
                       <img
-                        src={`http://localhost:4000${service.image}`}
+                        src={resolveMediaUrl(service.image)}
                         alt={service.titre}
                         className="admin-services__card-img"
                       />
@@ -307,7 +308,7 @@ export function AdminServices() {
 
             {form.image && (
               <div className="admin-services__preview">
-                <img src={`http://localhost:4000${form.image}`} alt="Aperçu" />
+                <img src={resolveMediaUrl(form.image)} alt="Aperçu" />
               </div>
             )}
 

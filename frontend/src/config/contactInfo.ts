@@ -12,5 +12,5 @@ export const CONTACT_INFO: ContactEntry[] = [
   { icon: "mail", label: "youthmalagasyserviceyms@gmail.com", href: "mailto:youthmalagasyserviceyms@gmail.com" },
 ];
 
-/** Coordonnées géographiques utilisées pour la mini-carte (Antananarivo) */
-export const MAP_COORDINATES = { lat: -21.4667, lng: 47.1167 };
+/** Coordonnées géographiques utilisées pour la mini-carte */
+export const MAP_COORDINATES = { lat: -21.4608889, lng: 47.1065556 };

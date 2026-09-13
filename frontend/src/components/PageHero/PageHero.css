@@ -45,6 +45,10 @@
   color: var(--color-text-primary);
 }
 
+.page-hero__title-accent {
+  color: var(--color-gold);
+}
+
 .page-hero__description {
   font-size: 1.05rem;
   line-height: 1.65;

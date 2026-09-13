@@ -1,138 +1,247 @@
-/* ============================================================
-   PARTNERS SECTION - DESIGN ÉLÉGANT NOIR ET OR YMS
-============================================================ */
-.yms-partners-section {
-  background-color: #0a0a0a;
-  padding: 4rem 1.5rem 5rem 1.5rem;
-  color: #ffffff;
+/* ── SECTION ────────────────────────────────────────── */
+.yms-part-section {
+  position: relative;
+  width: 100%;
+  padding: 100px 0;
+  background-color: #110702;
+  overflow: hidden;
+  font-family: var(--font-body, 'Plus Jakarta Sans', sans-serif);
 }
 
-.yms-partners-container {
+.yms-part-bg-glow {
+  position: absolute;
+  width: 600px; height: 600px;
+  top: -200px; left: 50%;
+  transform: translateX(-50%);
+  background: radial-gradient(circle, rgba(197,152,58,0.06) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(50px);
+}
+
+.yms-part-inner {
+  width: 100%;
   max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 clamp(1.5rem, 5vw, 5rem);
+  box-sizing: border-box;
+  position: relative;
+  z-index: 2;
+}
+
+/* ── HEADER ─────────────────────────────────────────── */
+.yms-part-header {
+  text-align: center;
+  margin-bottom: 50px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.yms-section-badge-part {
+  display: inline-block;
+  padding: 6px 18px;
+  border-radius: 20px;
+  background: rgba(197,152,58,0.1);
+  border: 1px solid rgba(197,152,58,0.35);
+  color: #c5983a;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.yms-part-title {
+  font-family: var(--font-display, 'Playfair Display', Georgia, serif);
+  font-size: clamp(2.2rem, 4vw, 3.5rem);
+  font-weight: 700;
+  color: #fff;
+  margin: 0 0 14px 0;
+  line-height: 1.1;
+}
+
+.text-gold-part { color: #c5983a; }
+
+.yms-part-subtitle {
+  color: rgba(255,255,255,0.55);
+  font-size: 1rem;
+  line-height: 1.7;
+  max-width: 520px;
+  margin: 0;
+}
+
+/* ── MARQUEE TICKER ─────────────────────────────────── */
+.yms-part-ticker-wrapper {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  padding: 20px 0;
+  margin-bottom: 60px;
+  background: linear-gradient(90deg, #110702 0%, transparent 15%, transparent 85%, #110702 100%);
+  /* The gradient mask on the wrapper gives faded edges */
+}
+
+/* Ticker gradient mask trick using ::before/::after */
+.yms-part-ticker-wrapper::before,
+.yms-part-ticker-wrapper::after {
+  content: '';
+  position: absolute;
+  top: 0; bottom: 0;
+  width: 15vw;
+  z-index: 3;
+  pointer-events: none;
+}
+.yms-part-ticker-wrapper::before {
+  left: 0;
+  background: linear-gradient(90deg, #110702 0%, transparent 100%);
+}
+.yms-part-ticker-wrapper::after {
+  right: 0;
+  background: linear-gradient(270deg, #110702 0%, transparent 100%);
+}
+
+.yms-part-ticker-track {
+  display: flex;
+  gap: 30px;
+  width: max-content;
+  animation: scrollMarquee 30s linear infinite;
+}
+
+.yms-part-ticker-wrapper:hover .yms-part-ticker-track {
+  animation-play-state: paused;
+}
+
+@keyframes scrollMarquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(calc(-33.33% - 10px)); } /* 1/3 of the width since we tripled the array */
+}
+
+/* Card */
+.yms-part-card {
+  background: #1c0d04;
+  border: 1px solid rgba(197,152,58,0.2);
+  border-radius: 12px;
+  height: 90px;
+  min-width: 260px;
+  padding: 0 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.yms-part-card:hover {
+  border-color: rgba(197,152,58,0.6);
+  box-shadow: 0 10px 30px rgba(197,152,58,0.15);
+  transform: translateY(-3px);
+}
+
+.yms-part-img {
+  max-height: 55px;
+  max-width: 180px;
+  object-fit: contain;
+  filter: grayscale(100%) brightness(1.5);
+  opacity: 0.7;
+  transition: all 0.3s ease;
+}
+
+.yms-part-card:hover .yms-part-img {
+  filter: grayscale(0%) brightness(1);
+  opacity: 1;
+}
+
+/* Fallback Text if no logo */
+.yms-part-text-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.yms-part-dot {
+  width: 8px; height: 8px;
+  background: #c5983a;
+  border-radius: 50%;
+  box-shadow: 0 0 10px rgba(197,152,58,0.5);
+}
+
+.yms-part-name {
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.9rem;
+  letter-spacing: 0.5px;
+}
+
+.yms-part-link {
+  text-decoration: none;
+}
+
+/* ── STATS ROW ──────────────────────────────────────── */
+.yms-part-stats-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 50px;
+  padding: 30px 40px;
+  background: #1c0d04;
+  border: 1px solid rgba(197,152,58,0.15);
+  border-radius: 20px;
+  max-width: 900px;
   margin: 0 auto;
 }
 
-/* En-tête */
-.yms-partners-header {
+.yms-part-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   text-align: center;
-  margin-bottom: 3rem;
 }
 
-.yms-partners-badge {
-  display: inline-block;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 2px;
-  color: #c5a059;
-  text-transform: uppercase;
-  margin-bottom: 0.5rem;
+.yms-part-stat-num {
+  font-family: var(--font-display, 'Playfair Display', serif);
+  font-size: 2.8rem;
+  font-weight: 800;
+  color: #c5983a;
+  line-height: 1;
+  margin-bottom: 8px;
 }
 
-.yms-partners-title {
-  font-family: 'Playfair Display', Georgia, serif;
-  font-size: 2rem;
-  color: #ffffff;
-  margin: 0 0 1rem 0;
+.yms-part-stat-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: rgba(255,255,255,0.7);
   text-transform: uppercase;
   letter-spacing: 1px;
 }
 
-.yms-partners-gold-line {
-  width: 60px;
-  height: 2px;
-  background: #c5a059;
-  margin: 0 auto;
+.yms-part-stat-divider {
+  width: 1px;
+  height: 60px;
+  background: linear-gradient(to bottom, transparent, rgba(197,152,58,0.3), transparent);
 }
 
-/* Grille des Partenaires */
-.yms-partners-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 1.5rem;
-  align-items: stretch;
+/* ── SCROLL ANIMATION ───────────────────────────────── */
+.reveal-part {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
 }
 
-/* Cartes et Liens */
-.yms-partner-card-link,
-.yms-partner-card-static {
-  text-decoration: none;
-  display: block;
-  height: 100%;
+.reveal-part.is-visible {
+  opacity: 1;
+  transform: translateY(0);
 }
 
-/* Boîte du Partenaire */
-.yms-partner-box {
-  background: rgba(255, 255, 255, 0.02);
-  border: 1px solid rgba(197, 160, 89, 0.25);
-  border-radius: 8px;
-  padding: 1.5rem 1.25rem;
-  min-height: 100px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  transition: all 0.3s ease;
-  box-sizing: border-box;
-}
-
-.yms-partner-card-link .yms-partner-box:hover {
-  transform: translateY(-4px);
-  background: rgba(197, 160, 89, 0.08);
-  border-color: #c5a059;
-  box-shadow: 0 8px 20px rgba(197, 160, 89, 0.15);
-}
-
-/* Images / Logos */
-.yms-partner-img {
-  max-width: 100%;
-  max-height: 60px;
-  object-fit: contain;
-  filter: grayscale(100%) brightness(1.2);
-  transition: filter 0.3s ease;
-}
-
-.yms-partner-card-link:hover .yms-partner-img {
-  filter: grayscale(0%);
-}
-
-/* Style sans logo */
-.yms-partner-text-wrapper {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.6rem;
-}
-
-.yms-partner-icon-dot {
-  width: 7px;
-  height: 7px;
-  background-color: #c5a059;
-  border-radius: 50%;
-  display: inline-block;
-  flex-shrink: 0;
-}
-
-.yms-partner-name-text {
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: #e0e0e0;
-  letter-spacing: 0.5px;
-  line-height: 1.4;
-}
-
-.yms-partner-card-link:hover .yms-partner-name-text {
-  color: #c5a059;
-}
-
-/* Responsive */
+/* ── RESPONSIVE ─────────────────────────────────────── */
 @media (max-width: 768px) {
-  .yms-partners-grid {
-    grid-template-columns: repeat(2, 1fr);
+  .yms-part-stats-row {
+    flex-direction: column;
+    gap: 30px;
   }
-}
-
-@media (max-width: 480px) {
-  .yms-partners-grid {
-    grid-template-columns: 1fr;
+  .yms-part-stat-divider {
+    width: 60px;
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(197,152,58,0.3), transparent);
   }
 }

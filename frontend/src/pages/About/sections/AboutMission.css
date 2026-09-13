@@ -1,43 +1,26 @@
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
 
-/* Section globale : suppression complète des paddings et margins externes */
+/* Section globale */
 .yms-mission-section {
   width: 100%;
-  padding: 0;          /* ❌ Pas d'espace au-dessus ni en dessous */
-  margin: 0;           /* ❌ Pas de marge externe */
+  padding: 80px 0;
   display: flex;
   justify-content: center;
   align-items: center;
-  background-color: #0b0907;
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  box-sizing: border-box;
+  background: radial-gradient(circle at 50% 50%, #1a0b04 0%, #110702 100%);
+  font-family: var(--font-body, 'Plus Jakarta Sans', sans-serif);
 }
 
-/* 📏 Cadre principal collé à la section précédente */
+/* 📏 Cadre principal */
 .yms-mission-container {
-  position: relative;
-  width: 100%;
-  min-height: 85vh;
-  background: #14110e;
-  
-  /* Bordures : On retire la bordure du haut (border-top: none) pour un raccord invisible */
-  border-left: 1px solid rgba(223, 178, 63, 0.22);
-  border-right: 1px solid rgba(223, 178, 63, 0.22);
-  border-bottom: 1px solid rgba(223, 178, 63, 0.22);
-  border-top: none; 
-  
-  /* Arrondis : On met 0 en haut (gauche et droite) */
-  border-radius: 0 0 28px 28px; 
-  
-  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.85);
+  width: min(100%, var(--container-width, 1400px));
+  margin: auto;
+  padding: 0 var(--container-padding, clamp(1.25rem, 3vw, 3rem));
   display: grid;
-  grid-template-columns: 0.8fr 1.2fr;
-  gap: 50px;
-  padding: 60px 80px 60px 0;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 60px;
   align-items: center;
   box-sizing: border-box;
-  overflow: hidden;
-  margin: 0;
 }
 
 /* BLOC GAUCHE */
@@ -46,44 +29,40 @@
   height: 100%;
   display: flex;
   align-items: center;
+  justify-content: center;
 }
 
-.yms-mission-logo-card {
+.yms-mission-photo-card {
   position: relative;
   width: 100%;
-  max-width: 440px;
-  height: 85%;
-  min-height: 420px;
-  background: linear-gradient(145deg, rgba(223, 178, 63, 0.12) 0%, rgba(20, 17, 14, 0.95) 100%);
-  border: 1px solid rgba(223, 178, 63, 0.3);
-  border-radius: 0 28px 28px 0;
-  backdrop-filter: blur(15px);
-  box-shadow: 15px 20px 40px rgba(0, 0, 0, 0.7);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 40px;
-  box-sizing: border-box;
+  max-width: 500px;
+  aspect-ratio: 4/5;
+  background: #231207;
+  border: 1px solid var(--yms-border-dark);
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.7);
 }
 
 .yms-logo-glow {
   position: absolute;
-  width: 220px;
-  height: 220px;
-  background: rgba(223, 178, 63, 0.18);
-  filter: blur(60px);
-  border-radius: 50%;
+  width: 100%;
+  height: 100%;
+  background: rgba(197, 152, 58, 0.1);
   pointer-events: none;
 }
 
-.yms-mission-logo {
-  width: 85%;
-  height: auto;
-  max-height: 340px;
-  object-fit: contain;
+.yms-mission-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
   position: relative;
   z-index: 2;
-  filter: drop-shadow(0 10px 15px rgba(0, 0, 0, 0.6));
+  transition: transform 0.4s ease;
+}
+
+.yms-mission-photo-card:hover .yms-mission-photo {
+  transform: scale(1.05);
 }
 
 /* BLOC DROIT */

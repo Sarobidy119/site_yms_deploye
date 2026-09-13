@@ -1,9 +1,10 @@
+import { ReactNode } from "react";
 import "./PageHero.css";
 
 interface PageHeroProps {
-  eyebrow: string;
-  title: string;
-  description: string;
+  eyebrow: ReactNode;
+  title: ReactNode;
+  description: ReactNode;
 }
 
 /**

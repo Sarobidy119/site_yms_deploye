@@ -1,4 +1,5 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useCallback } from 'react';
+import { useEffect } from 'react';
 import { API_BASE_URL } from '@/config/api';
 import { resolveMediaUrl } from '@/utils/media';
 import './AboutTeam.css';
@@ -15,101 +16,67 @@ interface TeamMember {
   statut: boolean;
 }
 
+const CARDS_PER_PAGE = 6; // 2 lignes × 3 colonnes
+
 export const AboutTeam: React.FC = () => {
   const [members, setMembers] = useState<TeamMember[]>([]);
-  const [activeIndex, setActiveIndex] = useState<number>(0);
-  const [isLoading, setIsLoading] = useState<boolean>(true);
+  const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-
-  const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const [page, setPage] = useState(0);
 
   useEffect(() => {
     const fetchMembers = async () => {
       try {
         setIsLoading(true);
-        setError(null);
-        
         const response = await fetch(`${API_BASE_URL}/team`);
-
-        if (!response.ok) {
-          throw new Error(`Erreur HTTP: ${response.status}`);
-        }
-
+        if (!response.ok) throw new Error(`Erreur HTTP: ${response.status}`);
         const data: TeamMember[] = await response.json();
-
-        if (!Array.isArray(data)) {
-          throw new Error('Format de données reçu invalide');
-        }
-        
-        // Conserver les membres actifs
-        const activeMembers = data.filter((m) => m.statut !== false);
-        setMembers(activeMembers);
-
-        // Sélectionner l'élément du milieu
-        if (activeMembers.length > 0) {
-          const middleIndex = Math.floor(activeMembers.length / 2);
-          setActiveIndex(middleIndex);
-        }
+        if (!Array.isArray(data)) throw new Error('Format de données invalide');
+        setMembers(data.filter((m) => m.statut !== false));
       } catch (err: any) {
-        console.error('Détails de l’erreur API:', err);
-        setError(err.message || 'Impossible de charger l\'équipe');
+        setError(err.message || "Impossible de charger l'équipe");
       } finally {
         setIsLoading(false);
       }
     };
-
     fetchMembers();
   }, []);
 
-  // Déclencher le centrage automatique une fois les cartes créées dans le DOM
-  useEffect(() => {
-    if (members.length > 0 && !isLoading) {
-      const timer = setTimeout(() => {
-        cardRefs.current[activeIndex]?.scrollIntoView({
-          behavior: 'auto', // 'auto' pour un centrage instantané dès le chargement
-          block: 'nearest',
-          inline: 'center'
-        });
-      }, 100);
+  const totalPages = Math.ceil(members.length / CARDS_PER_PAGE);
+  const visibleMembers = members.slice(page * CARDS_PER_PAGE, (page + 1) * CARDS_PER_PAGE);
 
-      return () => clearTimeout(timer);
+  const prev = useCallback(() => setPage((p) => Math.max(0, p - 1)), []);
+  const next = useCallback(() => setPage((p) => Math.min(totalPages - 1, p + 1)), [totalPages]);
+
+  const getAvatarUrl = (m: TeamMember) => {
+    if (m.photo) {
+      // resolveMediaUrl gère les URL absolues ET les chemins relatifs /uploads/...
+      return resolveMediaUrl(m.photo);
     }
-  }, [members, isLoading, activeIndex]);
-
-  const handleSelect = (index: number) => {
-    setActiveIndex(index);
-    cardRefs.current[index]?.scrollIntoView({
-      behavior: 'smooth',
-      block: 'nearest',
-      inline: 'center'
-    });
+    const fullName = encodeURIComponent(`${m.prenom} ${m.nom}`);
+    return `https://ui-avatars.com/api/?name=${fullName}&background=2c1408&color=c5983a&size=200&bold=true&font-size=0.4`;
   };
 
   if (isLoading) {
     return (
       <section className="yms-team-section">
-        <div className="yms-team-container" style={{ textAlign: 'center', color: '#fff', padding: '50px 0' }}>
-          Chargement de l'équipe...
+        <div className="yms-team-inner">
+          <div className="yms-team-loading">
+            <div className="yms-loading-spinner" />
+            <p>Chargement de l'équipe...</p>
+          </div>
         </div>
       </section>
     );
   }
 
-  if (error) {
+  if (error || members.length === 0) {
     return (
       <section className="yms-team-section">
-        <div className="yms-team-container" style={{ textAlign: 'center', color: '#ff4d4d', padding: '50px 0' }}>
-          <p>Erreur lors de la récupération des membres ({error})</p>
-        </div>
-      </section>
-    );
-  }
-
-  if (members.length === 0) {
-    return (
-      <section className="yms-team-section">
-        <div className="yms-team-container" style={{ textAlign: 'center', color: '#fff', padding: '50px 0' }}>
-          Aucun membre d'équipe actif à afficher.
+        <div className="yms-team-inner">
+          <p className="yms-team-error">
+            {error ?? 'Aucun membre actif à afficher.'}
+          </p>
         </div>
       </section>
     );
@@ -117,63 +84,111 @@ export const AboutTeam: React.FC = () => {
 
   return (
     <section className="yms-team-section">
-      <div className="yms-team-container">
-        
-        {/* EN-TÊTE */}
+      <div className="yms-team-inner">
+
+        {/* ── EN-TÊTE ── */}
         <div className="yms-team-header">
           <span className="yms-badge-gold">LES VISAGES YMS</span>
           <h2 className="yms-team-title">
             Notre <span className="text-gold">Équipe</span>
           </h2>
+          <p className="yms-team-desc">
+            Derrière chaque initiative de Youth Malagasy Service se cache une équipe passionnée,
+            engagée et résolument tournée vers l'avenir de la jeunesse malagasy.
+          </p>
         </div>
 
-        {/* CARROUSEL D'ÉQUIPE */}
-        <div className="yms-team-grid">
-          {members.map((m, index) => {
-            const isActive = activeIndex === index;
-            const offset = index - activeIndex;
+        {/* ── ZONE CARROUSEL ── */}
+        <div className="yms-team-carousel-wrap">
 
-            const fullName = `${m.prenom} ${m.nom}`;
-            const avatarUrl = m.photo
-              ? resolveMediaUrl(m.photo)
-              : 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80';
+          {/* Bouton précédent */}
+          <button
+            className="yms-carousel-btn yms-carousel-btn--prev"
+            onClick={prev}
+            disabled={page === 0}
+            aria-label="Page précédente"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+              <polyline points="15 18 9 12 15 6" />
+            </svg>
+          </button>
 
-            return (
-              <div 
-                key={m.id || index} 
-                ref={(el) => (cardRefs.current[index] = el)}
-                className={`yms-team-card ${isActive ? 'active' : ''}`}
-                onClick={() => handleSelect(index)}
-                style={{
-                  '--offset': offset,
-                  '--abs-offset': Math.abs(offset)
-                } as React.CSSProperties}
-              >
-                <div className="yms-team-img-wrapper">
-                  <img src={avatarUrl} alt={fullName} className="yms-team-avatar" />
-                  <div className="yms-avatar-border-glow" />
+          {/* Grille 3×2 */}
+          <div className="yms-team-grid">
+            {visibleMembers.map((m, index) => {
+              const fullName = `${m.prenom} ${m.nom}`;
+              const avatarUrl = getAvatarUrl(m);
+
+              return (
+                <div key={m.id || index} className="yms-member-card">
+                  {/* Photo */}
+                  <div className="yms-member-photo-wrap">
+                    <img
+                      src={avatarUrl}
+                      alt={fullName}
+                      className="yms-member-photo"
+                      onError={(e) => {
+                        // Fallback si l'image échoue à charger
+                        (e.target as HTMLImageElement).src =
+                          `https://ui-avatars.com/api/?name=${encodeURIComponent(fullName)}&background=2c1408&color=c5983a&size=200&bold=true`;
+                      }}
+                    />
+                    <div className="yms-member-photo-ring" />
+                  </div>
+
+                  {/* Infos */}
+                  <div className="yms-member-info">
+                    <h3 className="yms-member-name">{fullName}</h3>
+                    <span className="yms-member-role">{m.poste}</span>
+                  </div>
+
+                  {/* LinkedIn */}
+                  {m.linkedin && (
+                    <a
+                      href={m.linkedin}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="yms-member-linkedin"
+                      aria-label={`LinkedIn de ${fullName}`}
+                    >
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                      </svg>
+                    </a>
+                  )}
+
+                  <div className="yms-member-gold-bar" />
                 </div>
-                
-                <div className="yms-team-info-overlay">
-                  <h3 className="yms-team-name">{fullName}</h3>
-                  <span className="yms-team-role">{m.poste}</span>
-                </div>
-              </div>
-            );
-          })}
+              );
+            })}
+          </div>
+
+          {/* Bouton suivant */}
+          <button
+            className="yms-carousel-btn yms-carousel-btn--next"
+            onClick={next}
+            disabled={page >= totalPages - 1}
+            aria-label="Page suivante"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+              <polyline points="9 18 15 12 9 6" />
+            </svg>
+          </button>
         </div>
 
-        {/* INDICATEURS DE NAVIGATION */}
-        <div className="yms-dots-container">
-          {members.map((_, idx) => (
-            <button
-              key={idx}
-              className={`yms-dot ${activeIndex === idx ? 'active' : ''}`}
-              onClick={() => handleSelect(idx)}
-              aria-label={`Aller au membre ${idx + 1}`}
-            />
-          ))}
-        </div>
+        {/* ── INDICATEURS ── */}
+        {totalPages > 1 && (
+          <div className="yms-team-dots">
+            {Array.from({ length: totalPages }).map((_, i) => (
+              <button
+                key={i}
+                className={`yms-team-dot ${i === page ? 'is-active' : ''}`}
+                onClick={() => setPage(i)}
+                aria-label={`Page ${i + 1}`}
+              />
+            ))}
+          </div>
+        )}
 
       </div>
     </section>

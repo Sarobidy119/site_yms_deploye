@@ -205,6 +205,7 @@ export const MediaScalarFieldEnum = {
   url: 'url',
   taille: 'taille',
   format: 'format',
+  imageData: 'imageData',
   eventId: 'eventId',
   createdAt: 'createdAt'
 } as const

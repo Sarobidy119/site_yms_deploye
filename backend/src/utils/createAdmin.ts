@@ -7,7 +7,7 @@ import { prisma } from "../config/prisma";
  */
 async function createAdmin() {
   const email = "admin@yms.mg"; // 🔧 change avec ton email
-  const plainPassword = "MotDePasseTemporaire123"; // 🔧 change avec un vrai mot de passe fort
+  const plainPassword = "Lone123"; // 🔧 change avec un vrai mot de passe fort
   const nom = "Administrateur YMS";
 
   const existing = await prisma.admin.findUnique({ where: { email } });

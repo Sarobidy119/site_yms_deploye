@@ -19,47 +19,41 @@ export interface AboutData {
   updatedAt?: string;
 }
 
+// ── Données statiques affichées immédiatement ─────────────────
+const DEFAULT_DATA: AboutData = {
+  id: 0,
+  titre: 'À propos de Youth Malagasy Service',
+  description:
+    'Youth Malagasy Service, communément désignée sous le sigle YMS, est une startup malagasy spécialisée dans la révélation, la valorisation et l\'accompagnement des jeunes talents. Fondée sur la conviction que chaque jeune possède un potentiel unique, YMS s\'est donnée pour mission de transformer ces talents bruts en compétences professionnelles concrètes et en opportunités d\'insertion réelle.',
+  mission: null,
+  vision: null,
+  valeurs: null,
+  image: null,
+};
+
 export const About: React.FC = () => {
-  const [aboutData, setAboutData] = useState<AboutData | null>(null);
-  const [loading, setLoading] = useState<boolean>(true);
-  const [error, setError] = useState<string | null>(null);
+  // Affichage immédiat avec les données par défaut
+  const [aboutData, setAboutData] = useState<AboutData>(DEFAULT_DATA);
 
   useEffect(() => {
+    // Chargement silencieux en arrière-plan — pas d'écran de chargement
     fetchAbout()
       .then((data: AboutData) => {
-        setAboutData(data);
-        setLoading(false);
+        if (data) setAboutData(data);
       })
       .catch((err) => {
-        console.error('Erreur API About:', err);
-        setError('Impossible de charger les informations.');
-        setLoading(false);
+        // Erreur silencieuse : on garde les données par défaut
+        console.warn('API About indisponible, affichage des données par défaut.', err);
       });
   }, []);
-
-  if (loading) {
-    return (
-      <div style={{ textAlign: 'center', padding: '100px 0', color: '#dfb23f' }}>
-        Chargement de la page À propos...
-      </div>
-    );
-  }
-
-  if (error || !aboutData) {
-    return (
-      <div style={{ textAlign: 'center', padding: '100px 0', color: '#ff4d4d' }}>
-        {error || 'Données introuvables.'}
-      </div>
-    );
-  }
 
   return (
     <div className="yms-about-page">
       {/* 1. Présentation */}
-      <AboutPresentation 
-        titre={aboutData.titre} 
-        description={aboutData.description} 
-        image={aboutData.image} 
+      <AboutPresentation
+        titre={aboutData.titre}
+        description={aboutData.description}
+        image={aboutData.image}
       />
 
       {/* 2. Notre Mission */}

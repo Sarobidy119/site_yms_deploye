@@ -1,192 +1,253 @@
-/* ============================================================
-   ABOUT SECTION - DESIGN ÉDITORIAL & RESPONSIF YMS
-============================================================ */
-.yms-about-container {
-  background: #0a0a0a;
-  padding: clamp(2rem, 5vh, 4rem) 1.5rem clamp(3rem, 6vh, 5rem) 1.5rem;
-  color: #ffffff;
+/* ── SECTION ────────────────────────────────────────── */
+.yms-about-section {
+  position: relative;
+  width: 100%;
+  padding: 110px 0;
+  background-color: #160a03;
+  overflow: hidden;
+  font-family: var(--font-body, 'Plus Jakarta Sans', sans-serif);
+}
+
+.yms-about-bg-glow {
+  position: absolute;
+  width: 600px; height: 600px;
+  top: -150px; right: -150px;
+  background: radial-gradient(circle, rgba(197,152,58,0.1) 0%, transparent 70%);
+  border-radius: 50%;
+  filter: blur(60px);
+  pointer-events: none;
+}
+
+.yms-about-dots-pattern {
+  position: absolute;
+  bottom: 40px; left: 40px;
+  width: 200px; height: 200px;
+  background-image: radial-gradient(circle, rgba(197,152,58,0.25) 1px, transparent 1px);
+  background-size: 18px 18px;
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.yms-about-inner {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 clamp(1.5rem, 5vw, 5rem);
   box-sizing: border-box;
-}
-
-.yms-about-max-width {
-  max-width: 1200px;
-  margin: 0 auto;
-}
-
-/* En-tête centré */
-.yms-partners-header {
-  text-align: center;
-  margin-bottom: clamp(1.8rem, 4vh, 3rem);
-}
-
-.yms-partners-badge {
-  display: inline-block;
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: clamp(0.7rem, 1vw, 0.75rem);
-  font-weight: 700;
-  letter-spacing: clamp(2px, 0.5vw, 4px);
-  color: #c5a059;
-  text-transform: uppercase;
-  background: rgba(197, 160, 89, 0.05);
-  border: 1px solid rgba(197, 160, 89, 0.2);
-  padding: 0.35rem 1.2rem;
-  border-radius: 20px;
-  margin-bottom: 0.8rem;
-}
-
-.yms-partners-title {
-  font-family: 'Playfair Display', Georgia, serif;
-  font-size: clamp(2rem, 4vw, 2.5rem);
-  font-weight: 700;
-  letter-spacing: -0.5px;
-  color: #ffffff;
-  margin: 0 0 0.8rem 0;
-  text-transform: uppercase;
-}
-
-.yms-partners-gold-line {
-  width: 50px;
-  height: 2px;
-  background: #c5a059;
-  margin: 0 auto;
-  border-radius: 2px;
-}
-
-/* Disposition principale */
-.yms-about-wrapper {
-  display: flex;
-  gap: clamp(2.5rem, 4vw, 4rem);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
   align-items: center;
 }
 
-/* Colonne Gauche : Image */
-.yms-about-left {
-  flex: 1;
-  width: 100%;
+/* ── COLONNE IMAGE ──────────────────────────────────── */
+.yms-about-img-col {
+  position: relative;
 }
 
-/* Style de l'image sur PC */
-.yms-about-image {
+.yms-about-img-frame {
+  position: relative;
+  border-radius: 24px;
+  overflow: hidden;
+  border: 2px solid rgba(197,152,58,0.3);
+  box-shadow: 0 30px 80px rgba(0,0,0,0.7), 0 0 40px rgba(197,152,58,0.1);
+  animation: imgFloat 6s ease-in-out infinite;
+}
+
+@keyframes imgFloat {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-12px); }
+}
+
+.yms-about-img {
   width: 100%;
-  height: 460px;
+  height: 480px;
   object-fit: cover;
-  
-  /* Forme éditoriale personnalisée sur PC */
-  border-top-right-radius: 60px;
-  border-bottom-left-radius: 60px;
-  border-top-left-radius: 0px;
-  border-bottom-right-radius: 0px;
-  
+  object-position: center top;
   display: block;
-  box-shadow: 12px 12px 0px rgba(197, 160, 89, 0.15);
-  transition: all 0.4s ease;
+  transition: transform 0.5s ease;
 }
 
-.yms-about-image:hover {
-  transform: translateY(-4px);
-  box-shadow: 16px 16px 0px rgba(197, 160, 89, 0.25);
+.yms-about-img-frame:hover .yms-about-img {
+  transform: scale(1.04);
 }
 
-/* Colonne Droite : Texte */
-.yms-about-right {
-  flex: 1;
-  width: 100%;
+.yms-about-img-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(22,10,3,0.6) 0%, transparent 50%);
+  pointer-events: none;
 }
 
-.yms-about-big-title {
-  font-family: 'Playfair Display', Georgia, serif;
-  font-size: clamp(1.8rem, 3.5vw, 2.6rem);
-  line-height: 1.25;
-  font-weight: 600;
-  color: #ffffff;
-  margin: 0 0 1.2rem 0;
-  letter-spacing: -0.5px;
+/* Badge flottant */
+.yms-about-float-badge {
+  position: absolute;
+  bottom: -20px;
+  right: -20px;
+  background: linear-gradient(135deg, #c5983a, #8b6615);
+  border-radius: 16px;
+  padding: 18px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 10px 30px rgba(197,152,58,0.4);
+  animation: badgePulse 3s ease-in-out infinite;
 }
 
-.yms-about-intro {
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: clamp(0.92rem, 1.1vw, 1rem);
-  line-height: 1.8;
-  color: #b0b0b0;
-  margin-bottom: 2rem;
-  border-left: 2px solid #c5a059;
-  padding-left: 1.2rem;
+@keyframes badgePulse {
+  0%, 100% { box-shadow: 0 10px 30px rgba(197,152,58,0.4); }
+  50%       { box-shadow: 0 10px 40px rgba(197,152,58,0.7); }
 }
 
-.yms-about-btn {
-  display: inline-block;
-  background: #c5a059;
-  color: #000000;
-  padding: 0.85rem 2.2rem;
-  text-decoration: none;
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: 0.85rem;
+.yms-about-float-num {
+  font-family: var(--font-display, 'Playfair Display', serif);
+  font-size: 2rem;
+  font-weight: 800;
+  color: #000;
+  line-height: 1;
+}
+
+.yms-about-float-num span { font-size: 1.2rem; }
+
+.yms-about-float-label {
+  font-size: 0.72rem;
   font-weight: 700;
-  letter-spacing: 1.5px;
+  color: rgba(0,0,0,0.75);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-top: 4px;
+  white-space: nowrap;
+}
+
+/* ── COLONNE TEXTE ──────────────────────────────────── */
+.yms-about-text-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.yms-section-badge {
+  display: inline-block;
+  padding: 6px 18px;
+  border-radius: 20px;
+  background: rgba(197,152,58,0.1);
+  border: 1px solid rgba(197,152,58,0.35);
+  color: #c5983a;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+.yms-about-section-title {
+  font-family: var(--font-display, 'Playfair Display', Georgia, serif);
+  font-size: clamp(2.7rem, 4.5vw, 5rem);
+  font-weight: 700;
+  color: var(--color-text-primary, #f5efe1);
+  margin: 0 0 20px 0;
+  line-height: 1.15;
+}
+
+.text-gold { color: var(--color-gold, #c5983a); }
+
+.yms-about-gold-line {
+  width: 60px; height: 3px;
+  background: #c5983a;
+  border-radius: 2px;
+  margin-bottom: 24px;
+}
+
+.yms-about-section-desc {
+  font-family: var(--font-body, 'Plus Jakarta Sans', sans-serif);
+  font-size: clamp(1rem, 1.4vw, 1.1rem);
+  line-height: 1.6;
+  color: var(--color-text-muted, rgba(255, 255, 255, 0.7));
+  margin-bottom: 40px;
+}
+
+/* Stats */
+.yms-about-stats {
+  display: flex;
+  gap: 32px;
+  margin-bottom: 40px;
+  padding: 24px 28px;
+  background: #1c0d04;
+  border: 1px solid rgba(197,152,58,0.2);
+  border-radius: 16px;
+  border-left: 3px solid #c5983a;
+}
+
+.yms-about-stat-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.yms-about-stat-num {
+  font-family: var(--font-display, 'Playfair Display', serif);
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #c5983a;
+  line-height: 1;
+}
+
+.yms-about-stat-label {
+  font-size: 0.78rem;
+  color: rgba(255,255,255,0.5);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 600;
+}
+
+/* CTA */
+.yms-about-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 32px;
+  background: linear-gradient(135deg, #e6ca65 0%, #b8860b 100%);
+  color: #000;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-decoration: none;
   border-radius: 4px;
+  box-shadow: 0 10px 30px rgba(184,134,11,0.3);
   transition: all 0.3s ease;
-  box-sizing: border-box;
 }
 
-.yms-about-btn:hover {
-  background: #ffffff;
-  transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(255, 255, 255, 0.15);
+.yms-about-cta:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 40px rgba(197,152,58,0.45);
+  filter: brightness(1.1);
 }
 
-/* ============================================================
-   RESPONSIVE DESIGN (TABLETTES & MOBILES)
-============================================================ */
+/* ── SCROLL ANIMATION ───────────────────────────────── */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
 
-/* Tablettes / Petits Écrans PC */
+.reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-on-scroll:nth-child(2) { transition-delay: 0.1s; }
+.reveal-on-scroll:nth-child(3) { transition-delay: 0.2s; }
+.reveal-on-scroll:nth-child(4) { transition-delay: 0.3s; }
+.reveal-on-scroll:nth-child(5) { transition-delay: 0.4s; }
+
+/* ── RESPONSIVE ─────────────────────────────────────── */
 @media (max-width: 1024px) {
-  .yms-about-wrapper {
-    gap: 2.5rem;
+  .yms-about-inner {
+    grid-template-columns: 1fr;
+    gap: 50px;
   }
-
-  .yms-about-image {
-    height: 380px;
-    border-top-right-radius: 40px;
-    border-bottom-left-radius: 40px;
-  }
-}
-
-/* Mobiles & Tablettes Portrait */
-@media (max-width: 768px) {
-  .yms-about-container {
-    padding: 1.5rem 1rem 3.5rem 1rem;
-  }
-
-  .yms-about-wrapper {
-    flex-direction: column-reverse;
-    gap: 2.2rem;
-  }
-
-  .yms-about-intro {
-    padding-left: 1rem;
-    margin-bottom: 1.5rem;
-  }
-
-  .yms-about-image {
-    height: 300px;
-    border-top-right-radius: 30px;
-    border-bottom-left-radius: 30px;
-    box-shadow: 8px 8px 0px rgba(197, 160, 89, 0.12);
-  }
-
-  .yms-about-btn {
-    display: block;
-    width: 100%;
-    text-align: center;
-    padding: 0.85rem 1rem;
-  }
-}
-
-/* Petits Mobiles */
-@media (max-width: 480px) {
-  .yms-about-image {
-    height: 250px;
-    border-top-right-radius: 20px;
-    border-bottom-left-radius: 20px;
+  .yms-about-float-badge {
+    right: 20px; bottom: 20px;
   }
 }

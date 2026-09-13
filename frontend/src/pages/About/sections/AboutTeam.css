@@ -1,187 +1,333 @@
-/* Variables globales : Thème Noir, Doré & Blanc */
-:root {
-  --bg-dark: #0d0d0d;
-  --gold: #d4af37;
-  --gold-glow: rgba(212, 175, 55, 0.45);
-  --white: #ffffff;
-  --gray-text: #a0a0a0;
-}
-
-/* Section principale */
+/* ── SECTION ─────────────────────────────────────────────────── */
 .yms-team-section {
-  background-color: var(--bg-dark);
-  padding: 30px 0;
-  color: var(--white);
-  overflow: hidden;
+  width: 100%;
+  padding: 100px 0;
+  background-color: #160a03;
+  border-top: 1px solid rgba(197, 152, 58, 0.2);
+  font-family: var(--font-body, 'Plus Jakarta Sans', sans-serif);
 }
 
-.yms-team-container {
-  max-width: 100%;
+.yms-team-inner {
+  width: 100%;
+  max-width: 1400px;
   margin: 0 auto;
-  text-align: center;
+  padding: 0 clamp(1.5rem, 5vw, 5rem);
+  box-sizing: border-box;
 }
 
-/* Badge au-dessus du titre */
+/* ── EN-TÊTE ─────────────────────────────────────────────────── */
+.yms-team-header {
+  text-align: center;
+  margin-bottom: 56px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
 .yms-badge-gold {
   display: inline-block;
-  padding: 5px 14px;
-  border: 1px solid var(--gold);
+  padding: 6px 18px;
   border-radius: 20px;
-  color: var(--gold);
-  font-size: 0.75rem;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  margin-bottom: 6px;
-}
-
-/* Titre */
-.yms-team-title {
-  font-size: 2.2rem;
+  background: rgba(197, 152, 58, 0.1);
+  border: 1px solid rgba(197, 152, 58, 0.3);
+  color: #c5983a;
+  font-size: 0.72rem;
   font-weight: 700;
-  margin-top: 0;
-  margin-bottom: 15px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  margin-bottom: 16px;
 }
 
-.text-gold {
-  color: var(--gold);
+.yms-team-title {
+  font-family: var(--font-display, 'Playfair Display', Georgia, serif);
+  font-size: clamp(2.2rem, 3.5vw, 3.5rem);
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 18px 0;
+  line-height: 1.1;
 }
 
-/* Grille Carrousel incurvée */
-.yms-team-grid {
-  display: flex;
-  justify-content: flex-start;
-  align-items: center;
-  gap: 15px;
-  
-  /* AJUSTEMENT CLEF : centrage parfait de la carte de 200px (50vw - 100px) */
-  padding: 20px calc(50vw - 100px) 30px calc(50vw - 100px);
-  
-  overflow-x: auto;
-  scroll-behavior: smooth;
-  perspective: 1000px;
-  
-  /* Masquer complètement la barre de défilement native */
-  scrollbar-width: none; /* Firefox */
-  -ms-overflow-style: none; /* IE / Edge */
-}
+.text-gold { color: #c5983a; }
 
-.yms-team-grid::-webkit-scrollbar {
-  display: none; /* Chrome, Safari, Opera */
-}
-
-/* Cartes membres avec effet dynamique d'arc/cuve */
-.yms-team-card {
-  position: relative;
-  flex: 0 0 200px;
-  height: 300px;
-  border-radius: 18px;
-  overflow: hidden;
-  cursor: pointer;
-  background-color: #1a1a1a;
-  
-  /* Transformation basée sur la distance avec la carte active (--offset) */
-  transform: scale(calc(1 - var(--abs-offset) * 0.08)) 
-              translateY(calc(var(--abs-offset) * 12px)) 
-              rotateY(calc(var(--offset) * -8deg));
-  
-  opacity: calc(1 - var(--abs-offset) * 0.25);
-  transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1), 
-              opacity 0.4s ease, 
-              box-shadow 0.4s ease;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.7);
-  will-change: transform, opacity;
-}
-
-.yms-team-img-wrapper {
-  width: 100%;
-  height: 100%;
-}
-
-.yms-team-avatar {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  filter: grayscale(100%);
-  transition: filter 0.4s ease;
-}
-
-/* Carte active au centre */
-.yms-team-card.active {
-  opacity: 1;
-  z-index: 10;
-  border: 2px solid var(--gold);
-  box-shadow: 0 15px 35px var(--gold-glow);
-}
-
-.yms-team-card.active .yms-team-avatar {
-  filter: grayscale(0%);
-}
-
-/* Overlay de texte transparent en bas de chaque carte */
-.yms-team-info-overlay {
-  position: absolute;
-  bottom: 10px;
-  left: 8px;
-  right: 8px;
-  padding: 10px;
-  background: rgba(0, 0, 0, 0.65);
-  backdrop-filter: blur(8px);
-  border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  text-align: left;
-}
-
-.yms-team-card.active .yms-team-info-overlay {
-  border-color: rgba(212, 175, 55, 0.5);
-}
-
-.yms-team-name {
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: var(--white);
+.yms-team-desc {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 1rem;
+  line-height: 1.8;
+  max-width: 600px;
   margin: 0;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
-.yms-team-role {
-  font-size: 0.75rem;
-  color: var(--gray-text);
+/* ── CARROUSEL WRAPPER ───────────────────────────────────────── */
+.yms-team-carousel-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+/* ── BOUTONS PREV / NEXT ─────────────────────────────────────── */
+.yms-carousel-btn {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid rgba(197, 152, 58, 0.35);
+  background: rgba(197, 152, 58, 0.08);
+  color: #c5983a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  padding: 0;
+}
+
+.yms-carousel-btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+.yms-carousel-btn:hover:not(:disabled) {
+  background: #c5983a;
+  color: #000;
+  border-color: #c5983a;
+  box-shadow: 0 0 20px rgba(197, 152, 58, 0.35);
+}
+
+.yms-carousel-btn:disabled {
+  opacity: 0.25;
+  cursor: not-allowed;
+}
+
+/* ── GRILLE 3 COLONNES × 2 LIGNES ───────────────────────────── */
+.yms-team-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(2, auto);
+  gap: 20px;
+  min-height: 0;
+}
+
+/* ── CARTE MEMBRE ────────────────────────────────────────────── */
+.yms-member-card {
+  position: relative;
+  background: #1c0d04;
+  border: 1px solid rgba(197, 152, 58, 0.14);
+  border-radius: 20px;
+  padding: 30px 22px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  overflow: hidden;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  animation: cardAppear 0.35s ease both;
+}
+
+@keyframes cardAppear {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.yms-member-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(197, 152, 58, 0.5);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5), 0 0 25px rgba(197, 152, 58, 0.07);
+}
+
+/* Barre top */
+.yms-member-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, #c5983a, transparent);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.yms-member-card:hover::before { opacity: 1; }
+
+/* ── PHOTO ───────────────────────────────────────────────────── */
+.yms-member-photo-wrap {
+  position: relative;
+  width: 85px;
+  height: 85px;
+  margin-bottom: 16px;
+  flex-shrink: 0;
+}
+
+.yms-member-photo {
+  width: 85px;
+  height: 85px;
+  border-radius: 50%;
+  object-fit: cover;
   display: block;
-  margin-top: 2px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  position: relative;
+  z-index: 1;
+  border: 3px solid rgba(197, 152, 58, 0.25);
+  transition: border-color 0.3s ease;
+  background-color: #231207; /* Fond pendant le chargement */
 }
 
-/* Points d'indicateurs de navigation (Dots) */
-.yms-dots-container {
+.yms-member-card:hover .yms-member-photo {
+  border-color: #c5983a;
+}
+
+/* Anneau animé */
+.yms-member-photo-ring {
+  position: absolute;
+  inset: -5px;
+  border-radius: 50%;
+  border: 1px dashed rgba(197, 152, 58, 0.3);
+  animation: ringRotate 14s linear infinite;
+}
+
+@keyframes ringRotate {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* ── INFOS ───────────────────────────────────────────────────── */
+.yms-member-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  width: 100%;
+  margin-bottom: 16px;
+  flex: 1;
+}
+
+.yms-member-name {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0;
+  line-height: 1.3;
+}
+
+.yms-member-role {
+  font-size: 0.8rem;
+  color: #c5983a;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+  display: block;
+}
+
+/* ── LINKEDIN ────────────────────────────────────────────────── */
+.yms-member-linkedin {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: rgba(197, 152, 58, 0.1);
+  border: 1px solid rgba(197, 152, 58, 0.3);
+  color: #c5983a;
+  text-decoration: none;
+  transition: all 0.25s ease;
+  margin-top: auto;
+}
+
+.yms-member-linkedin:hover {
+  background: #c5983a;
+  color: #000;
+  transform: scale(1.1);
+}
+
+/* Barre déco bas */
+.yms-member-gold-bar {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(197, 152, 58, 0.4), transparent);
+}
+
+/* ── INDICATEURS ─────────────────────────────────────────────── */
+.yms-team-dots {
   display: flex;
   justify-content: center;
   align-items: center;
   gap: 10px;
-  margin-top: 15px;
+  margin-top: 32px;
 }
 
-.yms-dot {
+.yms-team-dot {
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background-color: rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.2);
   border: none;
   cursor: pointer;
-  transition: all 0.3s ease;
   padding: 0;
+  transition: all 0.3s ease;
 }
 
-.yms-dot:hover {
-  background-color: rgba(212, 175, 55, 0.6);
+.yms-team-dot:hover {
+  background: rgba(197, 152, 58, 0.5);
 }
 
-.yms-dot.active {
-  background-color: var(--gold);
+.yms-team-dot.is-active {
+  background: #c5983a;
   width: 28px;
   border-radius: 10px;
-  box-shadow: 0 0 10px var(--gold-glow);
+  box-shadow: 0 0 12px rgba(197, 152, 58, 0.5);
+}
+
+/* ── ÉTATS LOADING / ERROR ───────────────────────────────────── */
+.yms-team-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  color: rgba(255, 255, 255, 0.6);
+  padding: 60px 0;
+}
+
+.yms-loading-spinner {
+  width: 36px;
+  height: 36px;
+  border: 3px solid rgba(197, 152, 58, 0.2);
+  border-top-color: #c5983a;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.yms-team-error {
+  text-align: center;
+  color: #ff6b6b;
+  padding: 40px 0;
+}
+
+/* ── RESPONSIVE ──────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .yms-team-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .yms-team-carousel-wrap {
+    gap: 10px;
+  }
+
+  .yms-carousel-btn {
+    width: 38px;
+    height: 38px;
+  }
+
+  .yms-team-grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+  }
+
+  .yms-member-card {
+    padding: 22px 18px;
+  }
 }

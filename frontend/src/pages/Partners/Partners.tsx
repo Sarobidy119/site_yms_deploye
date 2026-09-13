@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import heroImg from "@/assets/partenaire-hero.png";
+import { Reveal } from "@/components/Reveal/Reveal";
 import {
   fetchPublicPartners,
   fetchPublicBecomePartner,
@@ -9,9 +11,9 @@ import type {
   PublicBecomePartner,
   PublicPartner,
 } from "@/interfaces/publicPartner.types";
+import { resolveMediaUrl } from "@/utils/media";
 import "./Partners.css";
 
-const API_ORIGIN = "http://localhost:4000";
 const ITEMS_PER_PAGE = 3; // On affiche exactement 3 partenaires par page !
 
 const CATEGORY_LABELS: Record<PublicPartner["categorie"], string> = {
@@ -97,7 +99,7 @@ const PartnerCardRound = ({
     <article className="partner-card-round" onClick={() => onDiscover(partner)}>
       <div className="partner-logo-mini">
         {partner.logo ? (
-          <img src={`${API_ORIGIN}${partner.logo}`} alt={partner.nom} />
+          <img src={resolveMediaUrl(partner.logo)} alt={partner.nom} />
         ) : (
           <span className="partner-logo-placeholder" style={{ fontSize: "20px" }}>
             {getInitials(partner.nom)}
@@ -134,7 +136,7 @@ const PartnerCardLuxury = ({
     <article className="partner-card-luxury-scroll">
       <div className="partner-logo-circle">
         {partner.logo ? (
-          <img src={`${API_ORIGIN}${partner.logo}`} alt={partner.nom} />
+          <img src={resolveMediaUrl(partner.logo)} alt={partner.nom} />
         ) : (
           <span className="partner-logo-placeholder">
             {getInitials(partner.nom)}
@@ -299,7 +301,7 @@ const PartnerModal = ({
 
         <div className="partner-logo-circle" style={{ width: "100px", height: "100px", margin: "0 auto 20px" }}>
           {partner.logo ? (
-            <img src={`${API_ORIGIN}${partner.logo}`} alt={partner.nom} />
+            <img src={resolveMediaUrl(partner.logo)} alt={partner.nom} />
           ) : (
             <span className="partner-logo-placeholder" style={{ fontSize: "28px" }}>
               {getInitials(partner.nom)}
@@ -383,26 +385,35 @@ const Partners = () => {
     <main className="partners-page">
       {/* HERO SECTION */}
       <section className="partners-hero">
-        <div className="hero-gold-waves" />
+        <div className="hero-bg-blur" />
+        <div className="partners-container hero-content-split">
+          <Reveal className="hero-text-side slide-right">
+            <span className="hero-badge">YOUTH MALAGASY SERVICE</span>
+            <h1 className="hero-title">
+              Construisons ensemble <br />
+              <span className="cursive-gold">l'Avenir</span> de la Jeunesse
+            </h1>
+            <p className="hero-subtitle">
+              yms s’associe aux plus grandes entreprises, institutions et établissements d’enseignement
+              afin de bâtir un réseau d'excellence au service de la jeunesse.
+            </p>
+            <div className="hero-buttons">
+              <a href="#all-partners" className="btn-gold-primary">
+                Explorer les Partenaires
+              </a>
+            </div>
+          </Reveal>
 
-        <div className="partners-container hero-content">
-          <span className="hero-badge">YOUTH MALAGASY SERVICE</span>
-
-          <h1 className="hero-title">
-            Construisons ensemble <br />
-            <span className="cursive-gold">l'Avenir</span> de la Jeunesse
-          </h1>
-
-          <p className="hero-subtitle">
-            YMS s’associe aux plus grandes entreprises, institutions et établissements d’enseignement
-            afin de bâtir un réseau d'excellence au service de la jeunesse.
-          </p>
-
-          <div className="hero-buttons-centered">
-            <a href="#all-partners" className="btn-gold-primary">
-              Explorer les Partenaires
-            </a>
-          </div>
+          <Reveal className="hero-visual-side slide-left" delay={200}>
+            <div className="hero-image-wrapper">
+              <img src={heroImg} alt="Jeune malgache - Partenaire YMS" className="hero-img-main" />
+              <div className="hero-image-backdrop" />
+              <div className="hero-floating-card">
+                <strong>+{grouped ? grouped.tous.length : '...'}</strong>
+                <span>Partenaires<br />Engagés</span>
+              </div>
+            </div>
+          </Reveal>
         </div>
       </section>
 
