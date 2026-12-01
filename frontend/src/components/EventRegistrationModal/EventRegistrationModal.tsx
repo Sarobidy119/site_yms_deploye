@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState, type ChangeEvent, type DragEvent, type FormEvent } from "react";
 import {
+  BookOpen,
   Building2,
   Calendar,
   Camera,
   CheckCircle2,
+  ChevronDown,
   GraduationCap,
   Loader2,
   MapPin,
@@ -22,13 +24,25 @@ import type { EventRegistrationResponse } from "@/interfaces/eventRegistration.t
 import { resolveMediaUrl } from "@/utils/media";
 import "./EventRegistrationModal.css";
 
+type EducationCycle = "Primaire" | "Secondaire" | "Lycée";
+
+const EDUCATION_CYCLES: EducationCycle[] = ["Primaire", "Secondaire", "Lycée"];
+
+const CYCLE_PRECISION_HINTS: Record<EducationCycle, string> = {
+  Primaire: "Ex : CP1, CE1, CE2, CM1, CM2...",
+  Secondaire: "Ex : 6ème, 5ème, 4ème, 3ème...",
+  Lycée: "Ex : Seconde, Première, Terminale...",
+};
+
 interface RegistrationFormState {
   nom: string;
   sexe: "Homme" | "Femme" | "";
   adresse: string;
   telephone: string;
+  typeTelephone: "Parent" | "Personnel" | "";
   etablissement: string;
-  niveauClasse: string;
+  cycle: EducationCycle | "";
+  niveauPrecision: string;
   age: string;
 }
 
@@ -37,10 +51,16 @@ const INITIAL_FORM: RegistrationFormState = {
   sexe: "",
   adresse: "",
   telephone: "",
+  typeTelephone: "",
   etablissement: "",
-  niveauClasse: "",
+  cycle: "",
+  niveauPrecision: "",
   age: "",
 };
+
+function sanitizeDigits(value: string, maxLength: number): string {
+  return value.replace(/\D/g, "").slice(0, maxLength);
+}
 
 const MAX_PORTRAIT_BYTES = 5 * 1024 * 1024;
 const ALLOWED_IMAGE_TYPES = ["image/jpeg", "image/jpg", "image/png", "image/webp"];
@@ -157,8 +177,10 @@ export function EventRegistrationModal() {
       !form.sexe ||
       !form.adresse.trim() ||
       !form.telephone.trim() ||
+      !form.typeTelephone ||
       !form.etablissement.trim() ||
-      !form.niveauClasse.trim() ||
+      !form.cycle ||
+      !form.niveauPrecision.trim() ||
       !form.age.trim()
     ) {
       setError("Veuillez renseigner tous les champs obligatoires avant d'envoyer votre inscription.");
@@ -166,13 +188,13 @@ export function EventRegistrationModal() {
     }
 
     const parsedAge = Number(form.age);
-    if (!Number.isInteger(parsedAge) || parsedAge < 3 || parsedAge > 99) {
-      setError("Veuillez entrer un âge valide (entre 3 et 99 ans).");
+    if (!/^\d+$/.test(form.age) || !Number.isInteger(parsedAge) || parsedAge < 3 || parsedAge > 99) {
+      setError("Veuillez entrer un âge valide uniquement en chiffres (entre 3 et 99 ans).");
       return;
     }
 
-    if (form.telephone.replace(/\D/g, "").length < 7) {
-      setError("Veuillez saisir un numéro de téléphone valide.");
+    if (!/^\d{7,15}$/.test(form.telephone)) {
+      setError("Le numéro de téléphone doit contenir uniquement des chiffres (7 à 15 chiffres).");
       return;
     }
 
@@ -186,8 +208,9 @@ export function EventRegistrationModal() {
     payload.append("sexe", form.sexe);
     payload.append("adresse", form.adresse.trim());
     payload.append("telephone", form.telephone.trim());
+    payload.append("typeTelephone", form.typeTelephone);
     payload.append("etablissement", form.etablissement.trim());
-    payload.append("niveauClasse", form.niveauClasse.trim());
+    payload.append("niveauClasse", `${form.cycle} — ${form.niveauPrecision.trim()}`);
     payload.append("age", String(parsedAge));
     payload.append("portrait", portraitFile);
 
@@ -386,15 +409,47 @@ export function EventRegistrationModal() {
                     <Calendar size={16} className="yms-reg-input-icon" aria-hidden="true" />
                     <input
                       id="reg-age"
-                      type="number"
-                      min={3}
-                      max={99}
+                      type="text"
+                      inputMode="numeric"
+                      pattern="[0-9]*"
+                      maxLength={2}
                       placeholder="Ex : 16"
                       value={form.age}
-                      onChange={(e) => setForm((prev) => ({ ...prev, age: e.target.value }))}
+                      onChange={(e) =>
+                        setForm((prev) => ({ ...prev, age: sanitizeDigits(e.target.value, 2) }))
+                      }
                       required
                     />
                     <span className="yms-reg-input-suffix">ans</span>
+                  </div>
+                </div>
+
+                {/* Type de numéro : Parent ou Personnel */}
+                <div className="yms-reg-field">
+                  <span className="yms-reg-label">
+                    Numéro de Parent ou Personnel <span className="yms-reg-required">*</span>
+                  </span>
+                  <div
+                    className="yms-reg-sex-group"
+                    role="radiogroup"
+                    aria-label="Propriétaire du numéro de téléphone"
+                  >
+                    {(["Parent", "Personnel"] as const).map((option) => {
+                      const isActive = form.typeTelephone === option;
+                      return (
+                        <button
+                          key={option}
+                          type="button"
+                          role="radio"
+                          aria-checked={isActive}
+                          className={`yms-reg-sex-pill ${isActive ? "yms-reg-sex-pill--active" : ""}`}
+                          onClick={() => setForm((prev) => ({ ...prev, typeTelephone: option }))}
+                        >
+                          <span className="yms-reg-sex-dot" aria-hidden="true" />
+                          <span>{option}</span>
+                        </button>
+                      );
+                    })}
                   </div>
                 </div>
 
@@ -408,16 +463,24 @@ export function EventRegistrationModal() {
                     <input
                       id="reg-telephone"
                       type="tel"
-                      placeholder="Ex : 034 12 345 67"
+                      inputMode="numeric"
+                      pattern="[0-9]*"
+                      maxLength={15}
+                      placeholder="Ex : 0341234567"
                       value={form.telephone}
-                      onChange={(e) => setForm((prev) => ({ ...prev, telephone: e.target.value }))}
+                      onChange={(e) =>
+                        setForm((prev) => ({
+                          ...prev,
+                          telephone: sanitizeDigits(e.target.value, 15),
+                        }))
+                      }
                       required
                     />
                   </div>
                 </div>
 
                 {/* Adresse */}
-                <div className="yms-reg-field">
+                <div className="yms-reg-field yms-reg-field--full">
                   <label htmlFor="reg-adresse">
                     Adresse <span className="yms-reg-required">*</span>
                   </label>
@@ -435,7 +498,7 @@ export function EventRegistrationModal() {
                 </div>
 
                 {/* Établissement */}
-                <div className="yms-reg-field">
+                <div className="yms-reg-field yms-reg-field--full">
                   <label htmlFor="reg-etablissement">
                     Établissement <span className="yms-reg-required">*</span>
                   </label>
@@ -444,7 +507,7 @@ export function EventRegistrationModal() {
                     <input
                       id="reg-etablissement"
                       type="text"
-                      placeholder="Ex : Université de Fianarantsoa / Lycée..."
+                      placeholder="Ex : Collège / Lycée / École..."
                       value={form.etablissement}
                       onChange={(e) =>
                         setForm((prev) => ({ ...prev, etablissement: e.target.value }))
@@ -454,20 +517,56 @@ export function EventRegistrationModal() {
                   </div>
                 </div>
 
-                {/* Niveau de classe */}
+                {/* Niveau de classe (Liste de choix : Primaire, Secondaire, Lycée) */}
                 <div className="yms-reg-field">
-                  <label htmlFor="reg-niveau">
+                  <label htmlFor="reg-cycle">
                     Niveau de classe <span className="yms-reg-required">*</span>
                   </label>
                   <div className="yms-reg-input-wrap">
                     <GraduationCap size={16} className="yms-reg-input-icon" aria-hidden="true" />
-                    <input
-                      id="reg-niveau"
-                      type="text"
-                      placeholder="Ex : Préscolaire, CM2, 3ème, Terminale..."
-                      value={form.niveauClasse}
+                    <select
+                      id="reg-cycle"
+                      className={form.cycle ? "" : "is-placeholder"}
+                      value={form.cycle}
                       onChange={(e) =>
-                        setForm((prev) => ({ ...prev, niveauClasse: e.target.value }))
+                        setForm((prev) => ({
+                          ...prev,
+                          cycle: e.target.value as EducationCycle | "",
+                        }))
+                      }
+                      required
+                    >
+                      <option value="" disabled hidden>
+                        Sélectionner un niveau...
+                      </option>
+                      {EDUCATION_CYCLES.map((cycle) => (
+                        <option key={cycle} value={cycle}>
+                          {cycle}
+                        </option>
+                      ))}
+                    </select>
+                    <ChevronDown size={16} className="yms-reg-select-chevron" aria-hidden="true" />
+                  </div>
+                </div>
+
+                {/* Précision du niveau */}
+                <div className="yms-reg-field">
+                  <label htmlFor="reg-niveau-precision">
+                    Précision du niveau <span className="yms-reg-required">*</span>
+                  </label>
+                  <div className="yms-reg-input-wrap">
+                    <BookOpen size={16} className="yms-reg-input-icon" aria-hidden="true" />
+                    <input
+                      id="reg-niveau-precision"
+                      type="text"
+                      placeholder={
+                        form.cycle
+                          ? CYCLE_PRECISION_HINTS[form.cycle]
+                          : "Ex : CM2, 3ème, Terminale..."
+                      }
+                      value={form.niveauPrecision}
+                      onChange={(e) =>
+                        setForm((prev) => ({ ...prev, niveauPrecision: e.target.value }))
                       }
                       required
                     />
@@ -518,7 +617,7 @@ export function EventRegistrationModal() {
               </p>
               <p className="yms-reg-success__detail">
                 Votre dossier est actuellement en cours d&apos;analyse par notre équipe. Nous vous contacterons très prochainement au{" "}
-                <strong>{submittedResult.registration.telephone}</strong> pour la suite des démarches.
+                <strong>{submittedResult.registration.telephone}</strong> ({submittedResult.registration.typeTelephone}) pour la suite des démarches.
               </p>
             </div>
 

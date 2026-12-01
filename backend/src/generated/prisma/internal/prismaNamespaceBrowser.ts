@@ -275,6 +275,7 @@ export const EventRegistrationScalarFieldEnum = {
   sexe: 'sexe',
   adresse: 'adresse',
   telephone: 'telephone',
+  typeTelephone: 'typeTelephone',
   etablissement: 'etablissement',
   niveauClasse: 'niveauClasse',
   age: 'age',

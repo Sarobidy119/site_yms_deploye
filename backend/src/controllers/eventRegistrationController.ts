@@ -13,6 +13,11 @@ const ALLOWED_SEXES = new Map<string, string>([
   ["féminin", "Femme"],
 ]);
 
+const ALLOWED_PHONE_TYPES = new Map<string, string>([
+  ["parent", "Parent"],
+  ["personnel", "Personnel"],
+]);
+
 const VALID_STATUSES = new Set<string>(Object.values(RegistrationStatus));
 
 /**
@@ -26,11 +31,22 @@ export async function createEventRegistration(req: Request, res: Response) {
     const sexeRaw = typeof req.body.sexe === "string" ? req.body.sexe.trim().toLowerCase() : "";
     const adresse = typeof req.body.adresse === "string" ? req.body.adresse.trim() : "";
     const telephone = typeof req.body.telephone === "string" ? req.body.telephone.trim() : "";
+    const typeTelephoneRaw =
+      typeof req.body.typeTelephone === "string" ? req.body.typeTelephone.trim().toLowerCase() : "";
     const etablissement = typeof req.body.etablissement === "string" ? req.body.etablissement.trim() : "";
     const niveauClasse = typeof req.body.niveauClasse === "string" ? req.body.niveauClasse.trim() : "";
-    const ageNum = Number(req.body.age);
+    const ageRaw = typeof req.body.age === "string" ? req.body.age.trim() : String(req.body.age ?? "").trim();
+    const ageNum = Number(ageRaw);
 
-    if (!nom || !sexeRaw || !adresse || !telephone || !etablissement || !niveauClasse) {
+    if (
+      !nom ||
+      !sexeRaw ||
+      !adresse ||
+      !telephone ||
+      !typeTelephoneRaw ||
+      !etablissement ||
+      !niveauClasse
+    ) {
       return res.status(400).json({
         message: "Tous les champs du formulaire sont obligatoires.",
       });
@@ -43,15 +59,22 @@ export async function createEventRegistration(req: Request, res: Response) {
       });
     }
 
-    if (!Number.isInteger(ageNum) || ageNum < 3 || ageNum > 99) {
+    const typeTelephone = ALLOWED_PHONE_TYPES.get(typeTelephoneRaw);
+    if (!typeTelephone) {
       return res.status(400).json({
-        message: "Veuillez saisir un âge valide (entre 3 et 99 ans).",
+        message: "Veuillez préciser si le numéro est celui d'un Parent ou Personnel.",
       });
     }
 
-    if (telephone.replace(/\D/g, "").length < 7) {
+    if (!/^\d+$/.test(ageRaw) || !Number.isInteger(ageNum) || ageNum < 3 || ageNum > 99) {
       return res.status(400).json({
-        message: "Veuillez saisir un numéro de téléphone valide.",
+        message: "Veuillez saisir un âge valide uniquement en chiffres (entre 3 et 99 ans).",
+      });
+    }
+
+    if (!/^\d{7,15}$/.test(telephone)) {
+      return res.status(400).json({
+        message: "Le numéro de téléphone doit contenir uniquement des chiffres (7 à 15 chiffres).",
       });
     }
 
@@ -81,6 +104,7 @@ export async function createEventRegistration(req: Request, res: Response) {
           sexe,
           adresse,
           telephone,
+          typeTelephone,
           etablissement,
           niveauClasse,
           age: ageNum,
@@ -104,7 +128,7 @@ export async function createEventRegistration(req: Request, res: Response) {
             <p><strong>Nom :</strong> ${escapeHtml(nom)}</p>
             <p><strong>Sexe :</strong> ${escapeHtml(sexe)}</p>
             <p><strong>Âge :</strong> ${ageNum} ans</p>
-            <p><strong>Téléphone :</strong> ${escapeHtml(telephone)}</p>
+            <p><strong>Téléphone (${escapeHtml(typeTelephone)}) :</strong> ${escapeHtml(telephone)}</p>
             <p><strong>Adresse :</strong> ${escapeHtml(adresse)}</p>
             <p><strong>Établissement :</strong> ${escapeHtml(etablissement)}</p>
             <p><strong>Niveau de classe :</strong> ${escapeHtml(niveauClasse)}</p>

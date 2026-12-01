@@ -6,6 +6,7 @@ export interface EventRegistrationItem {
   sexe: string;
   adresse: string;
   telephone: string;
+  typeTelephone: string;
   etablissement: string;
   niveauClasse: string;
   age: number;

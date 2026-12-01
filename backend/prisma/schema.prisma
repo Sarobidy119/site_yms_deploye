@@ -252,6 +252,7 @@ model EventRegistration {
   sexe          String
   adresse       String
   telephone     String
+  typeTelephone String             @default("Personnel")
   etablissement String
   niveauClasse  String
   age           Int

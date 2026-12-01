@@ -49,7 +49,7 @@ export function AdminRegistrations() {
       const matchesStatus = statusFilter === "ALL" || item.statut === statusFilter;
       const matchesQuery =
         !query ||
-        `${item.nom} ${item.etablissement} ${item.niveauClasse} ${item.telephone} ${item.adresse}`
+        `${item.nom} ${item.etablissement} ${item.niveauClasse} ${item.telephone} ${item.typeTelephone} ${item.adresse}`
           .toLowerCase()
           .includes(query);
       return matchesStatus && matchesQuery;
@@ -185,7 +185,12 @@ export function AdminRegistrations() {
                       </div>
                     </td>
                     <td>
-                      <div>{item.telephone}</div>
+                      <div className="admin-registrations__phone">
+                        <span>{item.telephone}</span>
+                        <span className="admin-registrations__phone-tag">
+                          {item.typeTelephone || "Personnel"}
+                        </span>
+                      </div>
                       <div className="admin-registrations__sub">{item.adresse}</div>
                     </td>
                     <td>
@@ -270,7 +275,7 @@ export function AdminRegistrations() {
 
             <dl className="admin-registrations__details">
               <div>
-                <dt>Numéro téléphone</dt>
+                <dt>Numéro téléphone ({previewItem.typeTelephone || "Personnel"})</dt>
                 <dd>{previewItem.telephone}</dd>
               </div>
               <div>

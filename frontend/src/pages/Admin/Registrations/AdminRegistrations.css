@@ -175,6 +175,23 @@
   color: #94a3b8;
 }
 
+.admin-registrations__phone {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.admin-registrations__phone-tag {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(212, 175, 55, 0.14);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  color: #f3e5ab;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
 .admin-registrations__status {
   padding: 6px 10px;
   border-radius: 8px;

@@ -383,7 +383,8 @@
   transition: color 0.2s ease;
 }
 
-.yms-reg-input-wrap input {
+.yms-reg-input-wrap input,
+.yms-reg-input-wrap select {
   width: 100%;
   background: rgba(8, 4, 2, 0.55);
   border: 1px solid rgba(255, 255, 255, 0.12);
@@ -396,11 +397,34 @@
   transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
 }
 
+.yms-reg-input-wrap select {
+  appearance: none;
+  padding-right: 2.5rem;
+  cursor: pointer;
+}
+
+.yms-reg-input-wrap select.is-placeholder {
+  color: rgba(201, 188, 174, 0.55);
+}
+
+.yms-reg-input-wrap select option {
+  background: #1b0d06;
+  color: #fdf8ee;
+}
+
+.yms-reg-select-chevron {
+  position: absolute;
+  right: 14px;
+  color: rgba(232, 199, 102, 0.78);
+  pointer-events: none;
+}
+
 .yms-reg-input-wrap input::placeholder {
   color: rgba(201, 188, 174, 0.48);
 }
 
-.yms-reg-input-wrap input:focus {
+.yms-reg-input-wrap input:focus,
+.yms-reg-input-wrap select:focus {
   background: rgba(14, 7, 3, 0.85);
   border-color: var(--color-gold, #c9a227);
   box-shadow: 0 0 0 3px rgba(201, 162, 39, 0.16);
