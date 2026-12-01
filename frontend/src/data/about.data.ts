@@ -6,10 +6,11 @@ import team05 from "@/assets/team/team-05.webp";
 import team06 from "@/assets/team/team-06.webp";
 import team07 from "@/assets/team/team-07.webp";
 import team08 from "@/assets/team/team-08.webp";
-
+import team09 from "@/assets/team/team-09.webp";
+import team10 from "@/assets/team/team-10.webp";
 export interface StaticAboutData {
   titre: string;
-  description: string;
+  description: string;  
   mission: string;
   vision: string;
   valeurs: string;
@@ -62,7 +63,7 @@ export const STATIC_TEAM_MEMBERS: StaticTeamMember[] = [
   {
     id: 4,
     prenom: "Natacha",
-    nom: "RAZAFINDRAKOTO",
+    nom: "RAZAFINDRAVOLANAIMANGA",
     poste: "Communication & Relations Établissements",
     photo: team04,
   },
@@ -83,15 +84,24 @@ export const STATIC_TEAM_MEMBERS: StaticTeamMember[] = [
   {
     id: 7,
     prenom: "Sarobidy",
-    nom: "ANDRINANTENAINA",
+    nom: "ANDRIANTENAINA",
     poste: "Responsable Logistique",
     photo: team07,
   },
   {
     id: 8,
-    prenom: "Lovatiana",
-    nom: "FABRUENNE",
+    prenom: "Lovatiana Fabruene",
+    nom: "RAHARIMALALA",
     poste: "Secrétaire Générale",
     photo: team08,
   },
+  {
+    id: 9,
+    prenom: "Lucien Barson",
+    nom: "ANDRIANIRINA",
+    poste: "Secrétaire Générale",
+    photo: team09,
+  },
+
+  
 ];
