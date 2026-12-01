@@ -237,3 +237,28 @@ model About {
 
   @@map("about")
 }
+
+
+enum RegistrationStatus {
+  PENDING
+  REVIEWED
+  APPROVED
+  REJECTED
+}
+
+model EventRegistration {
+  id            Int                @id @default(autoincrement())
+  nom           String
+  sexe          String
+  adresse       String
+  telephone     String
+  etablissement String
+  niveauClasse  String
+  age           Int
+  portraitUrl   String
+  statut        RegistrationStatus @default(PENDING)
+  createdAt     DateTime           @default(now())
+  updatedAt     DateTime           @updatedAt
+
+  @@map("event_registrations")
+}

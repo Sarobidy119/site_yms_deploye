@@ -2,7 +2,7 @@
 .yms-about-section {
   position: relative;
   width: 100%;
-  padding: 110px 0;
+  padding: clamp(4rem, 6vw, 6rem) 0;
   background-color: #160a03;
   overflow: hidden;
   font-family: var(--font-body, 'Plus Jakarta Sans', sans-serif);
@@ -29,10 +29,9 @@
 }
 
 .yms-about-inner {
-  width: 100%;
-  max-width: 1400px;
+  width: min(var(--container-width), calc(100% - 20rem));
   margin: 0 auto;
-  padding: 0 clamp(1.5rem, 5vw, 5rem);
+  padding: 0;
   box-sizing: border-box;
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -242,6 +241,12 @@
 .reveal-on-scroll:nth-child(5) { transition-delay: 0.4s; }
 
 /* ── RESPONSIVE ─────────────────────────────────────── */
+@media (max-width: 1100px) {
+  .yms-about-inner {
+    width: min(var(--container-width), calc(100% - 4rem));
+  }
+}
+
 /* Responsive Mobile Order */
 @media (max-width: 1024px) {
   .yms-about-inner {
@@ -261,4 +266,9 @@
     right: 20px; bottom: 20px;
   }
   .yms-about-stat-label { font-size: 0.8rem; }
+}
+
+@media (max-width: 600px) {
+  .yms-about-section { padding: 4rem 0; }
+  .yms-about-inner { width: calc(100% - 2.5rem); }
 }

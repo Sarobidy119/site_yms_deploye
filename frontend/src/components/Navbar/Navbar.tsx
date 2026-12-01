@@ -3,6 +3,7 @@ import { NavLink } from "react-router-dom";
 import {
   BriefcaseBusiness,
   CalendarDays,
+  CalendarPlus,
   Compass,
   GraduationCap,
   Handshake,
@@ -10,10 +11,10 @@ import {
   Info,
   Mail,
   Menu,
-  UserPlus,
   X,
 } from "lucide-react";
 import { MAIN_NAV_LINKS } from "@/config/navLinks";
+import { useEventRegistration } from "@/context/EventRegistrationContext";
 import type { NavIconName } from "@/interfaces/navigation.types";
 import logo from "@/assets/logo.png";
 import "./Navbar.css";
@@ -32,6 +33,7 @@ const NAV_ICONS: Record<NavIconName, typeof House> = {
 export function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const { openModal } = useEventRegistration();
 
   const closeMenu = () => setIsMenuOpen(false);
 
@@ -106,10 +108,19 @@ export function Navbar() {
 
         {/* Action Button & Toggle Mobile */}
         <div className="yms-navbar__actions">
-          <NavLink to="/contact" className="yms-navbar__cta" onClick={closeMenu}>
-            <UserPlus size={17} strokeWidth={2} aria-hidden="true" />
-            <span>Rejoignez-nous</span>
-          </NavLink>
+          <button
+            type="button"
+            className="yms-navbar__cta"
+            onClick={() => {
+              closeMenu();
+              openModal();
+            }}
+            aria-label="Inscription à l'Événement"
+            title="Inscription à l'Événement"
+          >
+            <CalendarPlus size={17} strokeWidth={2} aria-hidden="true" />
+            <span>Inscription à l&apos;Événement</span>
+          </button>
 
           <button
             type="button"

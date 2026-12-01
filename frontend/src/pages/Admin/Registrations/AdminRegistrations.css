@@ -1,0 +1,305 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+.admin-registrations {
+  padding: 36px;
+  min-height: calc(100vh - 70px);
+  background: #0a0a0c;
+  color: #f8fafc;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.admin-registrations__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.admin-registrations__header h1 {
+  margin: 0 0 6px;
+  font-family: 'Cinzel', serif;
+  font-size: 1.8rem;
+  background: linear-gradient(135deg, #fce8a4 0%, #d4af37 50%, #8a6218 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.admin-registrations__header p {
+  margin: 0;
+  color: #94a3b8;
+  font-size: 0.9rem;
+}
+
+.admin-registrations__count {
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  background: rgba(212, 175, 55, 0.12);
+  color: #f3e5ab;
+  font-size: 0.84rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.admin-registrations__toolbar {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.admin-registrations__search,
+.admin-registrations__filter {
+  background: #121318;
+  border: 1px solid rgba(212, 175, 55, 0.24);
+  border-radius: 10px;
+  padding: 10px 14px;
+  color: #f8fafc;
+  font-size: 0.88rem;
+  outline: none;
+}
+
+.admin-registrations__search {
+  flex: 1;
+  min-width: 240px;
+}
+
+.admin-registrations__search:focus,
+.admin-registrations__filter:focus {
+  border-color: #d4af37;
+}
+
+.admin-registrations__state {
+  color: #f3e5ab;
+}
+
+.admin-registrations__error {
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: rgba(220, 38, 38, 0.14);
+  border: 1px solid rgba(248, 113, 113, 0.35);
+  color: #fecaca;
+}
+
+.admin-registrations__table-wrap {
+  background: #121318;
+  border: 1px solid rgba(212, 175, 55, 0.22);
+  border-radius: 16px;
+  overflow-x: auto;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.admin-registrations__table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.admin-registrations__table th {
+  background: rgba(18, 19, 24, 0.95);
+  padding: 15px 18px;
+  font-family: 'Cinzel', serif;
+  font-size: 0.74rem;
+  color: #d4af37;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.22);
+}
+
+.admin-registrations__table td {
+  padding: 14px 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  font-size: 0.88rem;
+  vertical-align: middle;
+}
+
+.admin-registrations__table tr:hover td {
+  background: rgba(212, 175, 55, 0.03);
+}
+
+.admin-registrations__empty {
+  text-align: center;
+  color: #94a3b8;
+  padding: 28px !important;
+}
+
+.admin-registrations__thumb-btn {
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.admin-registrations__thumb {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  object-fit: cover;
+  border: 1.5px solid rgba(212, 175, 55, 0.4);
+}
+
+.admin-registrations__name {
+  color: #f3e5ab;
+}
+
+.admin-registrations__sub {
+  margin-top: 3px;
+  font-size: 0.78rem;
+  color: #94a3b8;
+}
+
+.admin-registrations__status {
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  background: #1a1b22;
+  color: #f8fafc;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.admin-registrations__status--pending { color: #fde047; border-color: rgba(234, 179, 8, 0.35); }
+.admin-registrations__status--reviewed { color: #93c5fd; border-color: rgba(59, 130, 246, 0.35); }
+.admin-registrations__status--approved { color: #86efac; border-color: rgba(34, 197, 94, 0.35); }
+.admin-registrations__status--rejected { color: #fca5a5; border-color: rgba(239, 68, 68, 0.35); }
+
+.admin-registrations__actions {
+  display: inline-flex;
+  gap: 8px;
+}
+
+.admin-registrations__actions button {
+  padding: 6px 12px;
+  border-radius: 7px;
+  border: 1px solid rgba(212, 175, 55, 0.28);
+  background: rgba(212, 175, 55, 0.08);
+  color: #f3e5ab;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.admin-registrations__actions button:hover {
+  background: rgba(212, 175, 55, 0.2);
+}
+
+.admin-registrations__actions .admin-registrations__delete {
+  border-color: rgba(239, 68, 68, 0.35);
+  background: rgba(239, 68, 68, 0.1);
+  color: #fca5a5;
+}
+
+.admin-registrations__actions .admin-registrations__delete:hover {
+  background: rgba(239, 68, 68, 0.25);
+}
+
+.admin-registrations__modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1500;
+  background: rgba(0, 0, 0, 0.78);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.admin-registrations__modal {
+  position: relative;
+  width: 100%;
+  max-width: 540px;
+  background: #121318;
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  border-radius: 18px;
+  padding: 28px;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8);
+}
+
+.admin-registrations__modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  background: #1a1b22;
+  color: #f3e5ab;
+  cursor: pointer;
+}
+
+.admin-registrations__modal-head {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 22px;
+}
+
+.admin-registrations__modal-portrait {
+  width: 96px;
+  height: 96px;
+  border-radius: 16px;
+  object-fit: cover;
+  border: 2px solid rgba(212, 175, 55, 0.5);
+}
+
+.admin-registrations__ref {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #d4af37;
+  margin-bottom: 4px;
+}
+
+.admin-registrations__modal-head h2 {
+  margin: 0 0 4px;
+  font-family: 'Cinzel', serif;
+  color: #f3e5ab;
+  font-size: 1.35rem;
+}
+
+.admin-registrations__modal-head p {
+  margin: 0;
+  color: #94a3b8;
+  font-size: 0.88rem;
+}
+
+.admin-registrations__details {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin: 0;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.admin-registrations__details dt {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #94a3b8;
+}
+
+.admin-registrations__details dd {
+  margin: 4px 0 0;
+  font-weight: 600;
+  color: #f8fafc;
+}
+
+@media (max-width: 720px) {
+  .admin-registrations {
+    padding: 18px;
+  }
+
+  .admin-registrations__header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .admin-registrations__details {
+    grid-template-columns: 1fr;
+  }
+}

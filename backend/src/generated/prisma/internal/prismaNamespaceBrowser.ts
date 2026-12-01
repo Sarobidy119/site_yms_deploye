@@ -61,7 +61,8 @@ export const ModelName = {
   Media: 'Media',
   Hero: 'Hero',
   TeamMember: 'TeamMember',
-  About: 'About'
+  About: 'About',
+  EventRegistration: 'EventRegistration'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -265,6 +266,24 @@ export const AboutScalarFieldEnum = {
 } as const
 
 export type AboutScalarFieldEnum = (typeof AboutScalarFieldEnum)[keyof typeof AboutScalarFieldEnum]
+
+
+export const EventRegistrationScalarFieldEnum = {
+  id: 'id',
+  nom: 'nom',
+  sexe: 'sexe',
+  adresse: 'adresse',
+  telephone: 'telephone',
+  etablissement: 'etablissement',
+  niveauClasse: 'niveauClasse',
+  age: 'age',
+  portraitUrl: 'portraitUrl',
+  statut: 'statut',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type EventRegistrationScalarFieldEnum = (typeof EventRegistrationScalarFieldEnum)[keyof typeof EventRegistrationScalarFieldEnum]
 
 
 export const SortOrder = {

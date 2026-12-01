@@ -72,3 +72,8 @@ export type TeamMember = Prisma.TeamMemberModel
  * 
  */
 export type About = Prisma.AboutModel
+/**
+ * Model EventRegistration
+ * 
+ */
+export type EventRegistration = Prisma.EventRegistrationModel

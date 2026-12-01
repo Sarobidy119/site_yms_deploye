@@ -209,22 +209,49 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 8px 24px;
-  border: 1px solid rgba(197, 160, 89, 0.6);
+  padding: 9px 20px;
+  border: 1px solid rgba(229, 193, 133, 0.7);
   border-radius: 30px;
-  color: #e5c185;
+  color: #f3d79d;
   font-family: system-ui, sans-serif;
-  font-size: 0.85rem;
+  font-size: 0.84rem;
+  font-weight: 600;
   text-decoration: none;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.35px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
   transition: all 0.3s ease;
-  background: transparent;
+  background: rgba(197, 160, 89, 0.08);
+  box-shadow: 0 0 18px rgba(197, 160, 89, 0.14);
 }
 
 .yms-navbar__cta:hover {
-  background: #c5a059;
+  background: linear-gradient(135deg, #ecd08b, #c5a059);
   color: #0d0b08;
-  box-shadow: 0 0 15px rgba(197, 160, 89, 0.4);
+  border-color: #ecd08b;
+  transform: translateY(-1px);
+  box-shadow: 0 0 22px rgba(197, 160, 89, 0.45);
+}
+
+@media (max-width: 1380px) and (min-width: 1101px) {
+  .yms-navbar__inner {
+    gap: 16px;
+  }
+
+  .yms-navbar__links ul {
+    gap: clamp(11px, 1.15vw, 20px);
+  }
+
+  .yms-navbar__link {
+    font-size: 0.84rem;
+    gap: 5px;
+  }
+
+  .yms-navbar__cta {
+    padding: 8px 15px;
+    font-size: 0.8rem;
+  }
 }
 
 /* --- BOUTON HAMBURGER (MOBILE) --- */

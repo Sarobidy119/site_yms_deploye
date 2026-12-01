@@ -1,59 +1,24 @@
-import React, { useEffect, useState, useRef } from 'react';
-import { API_BASE_URL } from '@/config/api';
-import './PartnersSection.css';
-
-export interface PartnerData {
-  id: number;
-  nom: string;
-  description?: string | null;
-  logo?: string | null;
-  siteWeb?: string | null;
-  ordre?: number;
-  statut?: string;
-}
-
-const REAL_YMS_PARTNERS: PartnerData[] = [
-  { id: 1, nom: 'Ministère de la Jeunesse et des Sports', siteWeb: 'https://www.mjs.gov.mg' },
-  { id: 2, nom: 'Direction Régionale de la Jeunesse', siteWeb: null },
-  { id: 3, nom: 'Alliance Française de Fianarantsoa', siteWeb: 'https://www.alliancefr.mg' },
-  { id: 4, nom: 'Maison de la Culture Fianarantsoa', siteWeb: null },
-  { id: 5, nom: 'Office Régional du Tourisme', siteWeb: null },
-];
-
-function formatMediaUrl(url: string): string {
-  if (url.startsWith('http://') || url.startsWith('https://')) return url;
-  return `${API_BASE_URL}${url.startsWith('/') ? '' : '/'}${url}`;
-}
+import React, { useEffect, useRef } from "react";
+import { STATIC_PARTNERS } from "@/data/partners.data";
+import "./PartnersSection.css";
 
 export const PartnersSection: React.FC = () => {
-  const [partners, setPartners] = useState<PartnerData[]>(REAL_YMS_PARTNERS);
   const sectionRef = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const fetchPartners = async () => {
-      try {
-        const response = await fetch(`${API_BASE_URL}/partners`);
-        if (response.ok) {
-          const data: { tous?: PartnerData[] } = await response.json();
-          const active = (data.tous ?? []).filter((p) => !p.statut || p.statut === 'ACTIF');
-          if (active.length > 0) setPartners(active);
-        }
-      } catch (error) { /* Fallback used */ }
-    };
-    fetchPartners();
-  }, []);
+  const partners = STATIC_PARTNERS;
 
   useEffect(() => {
     const observer = new IntersectionObserver(
-      (entries) => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('is-visible'); }),
+      (entries) =>
+        entries.forEach((e) => {
+          if (e.isIntersecting) e.target.classList.add("is-visible");
+        }),
       { threshold: 0.15 }
     );
-    const els = sectionRef.current?.querySelectorAll('.reveal-part');
-    els?.forEach(el => observer.observe(el));
+    const els = sectionRef.current?.querySelectorAll(".reveal-part");
+    els?.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
-  }, [partners]);
+  }, []);
 
-  // Duplique les partenaires pour créer l'effet de boucle infinie du marquee
   const marqueePartners = [...partners, ...partners, ...partners];
 
   return (
@@ -61,22 +26,24 @@ export const PartnersSection: React.FC = () => {
       <div className="yms-part-bg-glow" />
 
       <div className="yms-part-inner">
-        {/* Header */}
         <div className="yms-part-header reveal-part">
           <span className="yms-section-badge-part">RÉSEAU & CONFIANCE</span>
-          <h2 className="yms-part-title">Nos <span className="text-gold-part">Partenaires</span></h2>
-          <p className="yms-part-subtitle">Ils nous accompagnent dans la réalisation de notre vision pour la jeunesse.</p>
+          <h2 className="yms-part-title">
+            Nos <span className="text-gold-part">Partenaires</span>
+          </h2>
+          <p className="yms-part-subtitle">
+            Ils nous accompagnent dans la réalisation de notre vision pour la jeunesse.
+          </p>
         </div>
       </div>
 
-      {/* Marquee Ticker */}
-      <div className="yms-part-ticker-wrapper reveal-part" style={{ transitionDelay: '0.1s' }}>
+      <div className="yms-part-ticker-wrapper reveal-part" style={{ transitionDelay: "0.1s" }}>
         <div className="yms-part-ticker-track">
           {marqueePartners.map((partner, index) => {
             const cardContent = (
               <div className="yms-part-card">
                 {partner.logo ? (
-                  <img src={formatMediaUrl(partner.logo)} alt={partner.nom} className="yms-part-img" />
+                  <img src={partner.logo} alt={partner.nom} className="yms-part-img" />
                 ) : (
                   <div className="yms-part-text-wrapper">
                     <span className="yms-part-dot" />
@@ -87,7 +54,13 @@ export const PartnersSection: React.FC = () => {
             );
 
             return partner.siteWeb ? (
-              <a key={`${partner.id}-${index}`} href={partner.siteWeb} target="_blank" rel="noopener noreferrer" className="yms-part-link">
+              <a
+                key={`${partner.id}-${index}`}
+                href={partner.siteWeb}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="yms-part-link"
+              >
                 {cardContent}
               </a>
             ) : (
@@ -99,8 +72,7 @@ export const PartnersSection: React.FC = () => {
         </div>
       </div>
 
-      {/* Stats Row */}
-      <div className="yms-part-inner reveal-part" style={{ transitionDelay: '0.2s' }}>
+      <div className="yms-part-inner reveal-part" style={{ transitionDelay: "0.2s" }}>
         <div className="yms-part-stats-row">
           <div className="yms-part-stat">
             <span className="yms-part-stat-num">50+</span>

@@ -75,3 +75,13 @@ export const HeroMediaType = {
 } as const
 
 export type HeroMediaType = (typeof HeroMediaType)[keyof typeof HeroMediaType]
+
+
+export const RegistrationStatus = {
+  PENDING: 'PENDING',
+  REVIEWED: 'REVIEWED',
+  APPROVED: 'APPROVED',
+  REJECTED: 'REJECTED'
+} as const
+
+export type RegistrationStatus = (typeof RegistrationStatus)[keyof typeof RegistrationStatus]

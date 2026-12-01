@@ -11,11 +11,11 @@ const imageFileFilter = (
   file: Express.Multer.File,
   cb: multer.FileFilterCallback
 ) => {
-  const allowedTypes = ["image/jpeg", "image/png", "image/jpg"];
+  const allowedTypes = ["image/jpeg", "image/png", "image/jpg", "image/webp"];
   if (allowedTypes.includes(file.mimetype)) {
     cb(null, true);
   } else {
-    cb(new Error("Format d'image non supporté. Utilisez JPG, JPEG ou PNG."));
+    cb(new Error("Format d'image non supporté. Utilisez JPG, JPEG, PNG ou WebP."));
   }
 };
 

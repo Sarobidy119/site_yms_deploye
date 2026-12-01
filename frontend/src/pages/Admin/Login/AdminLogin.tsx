@@ -20,7 +20,7 @@ export function AdminLogin() {
 
     try {
       await login(email, password);
-      navigate("/admin/dashboard");
+      navigate("/admin/registrations");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Erreur de connexion.");
     } finally {

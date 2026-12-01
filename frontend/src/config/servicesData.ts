@@ -1,4 +1,8 @@
 import type { ServicePole, ProcessStep, ValueItem } from "@/interfaces/service.types";
+import homeAboutBg from "@/assets/home-about-bg.jpg";
+import partenaireBg from "@/assets/partenaire-bg.jpg";
+import contactBg from "@/assets/contact-bg.jpg";
+import partenaireHero from "@/assets/partenaire-hero.png";
 
 /**
  * Les 14 services YMS regroupés en 4 pôles.
@@ -13,10 +17,10 @@ export const SERVICE_POLES: ServicePole[] = [
       "Repérage de talents, shootings et castings pour vos campagnes, films ou événements.",
     icon: "mode",
     services: [
-      { id: "agence-mannequinat", label: "Agence de mannequinat", description: "Nous révélons les profils qui incarnent votre marque. Du repérage au casting final, notre agence sélectionne et prépare des mannequins adaptés à l’univers de votre campagne.", image: "https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1200&q=85" },
-      { id: "modele-photo", label: "Modèle photo", description: "Des modèles expressifs et professionnels pour vos éditoriaux, catalogues, lookbooks et campagnes digitales. Chaque profil est choisi pour donner une image forte à votre projet.", image: "https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1200&q=85" },
-      { id: "acteur-actrice", label: "Acteur / Actrice", description: "Trouvez le visage et l’énergie justes pour vos films, publicités et contenus de marque. Notre accompagnement facilite le casting, les répétitions et le bon déroulement du tournage.", image: "https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1200&q=85" },
-      { id: "hote-hotesse", label: "Hôte / Hôtesse événementiel", description: "Une équipe élégante, accueillante et formée pour représenter votre événement. Accueil des invités, orientation, animation et attention aux détails : votre public est entre de bonnes mains.", image: "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1200&q=85" },
+      { id: "agence-mannequinat", label: "Agence de mannequinat", description: "Nous révélons les profils qui incarnent votre marque. Du repérage au casting final, notre agence sélectionne et prépare des mannequins adaptés à l’univers de votre campagne.", image: partenaireBg },
+      { id: "modele-photo", label: "Modèle photo", description: "Des modèles expressifs et professionnels pour vos éditoriaux, catalogues, lookbooks et campagnes digitales. Chaque profil est choisi pour donner une image forte à votre projet.", image: partenaireHero },
+      { id: "acteur-actrice", label: "Acteur / Actrice", description: "Trouvez le visage et l’énergie justes pour vos films, publicités et contenus de marque. Notre accompagnement facilite le casting, les répétitions et le bon déroulement du tournage.", image: contactBg },
+      { id: "hote-hotesse", label: "Hôte / Hôtesse événementiel", description: "Une équipe élégante, accueillante et formée pour représenter votre événement. Accueil des invités, orientation, animation et attention aux détails : votre public est entre de bonnes mains.", image: homeAboutBg },
     ],
   },
   {

@@ -1,126 +1,192 @@
-import type { PublicEventItem } from "@/interfaces/event.types";
+import eventPrescolaire from "@/assets/event-prescolaire.webp";
+import eventCollege from "@/assets/event-college.webp";
+import eventLycee from "@/assets/event-lycee.webp";
 
-/**
- * Contenu de démonstration pour la page Événement.
- *
- * ⚠️ Données statiques temporaires : dès que l'API exposera
- * GET /api/evenements, ce tableau sera remplacé par un appel réseau
- * (voir `src/services/event.service.ts` à créer). La page ne consomme
- * que `getEvents()` pour que ce remplacement reste isolé ici.
- */
-export const EVENTS: PublicEventItem[] = [
+export interface EventCategoryDetail {
+  id: "prescolaire" | "secondaire-college" | "lycee";
+  badge: string;
+  titre: string;
+  titresDecernes: string;
+  publicCible: string;
+  resume: string;
+  descriptionComplete: string;
+  criteres: string[];
+  epreuves: string[];
+  image: string;
+}
+
+export interface EventPhaseItem {
+  numero: string;
+  periode: string;
+  titre: string;
+  description: string;
+  evenementPhare?: string;
+}
+
+export interface CalendarScheduleItem {
+  periode: string;
+  activite: string;
+  highlight?: boolean;
+}
+
+export const MAIN_EVENT_INFO = {
+  edition: "1ère Édition – 2027",
+  titre: "Miss & Mister Inter-Établissements Fianarantsoa",
+  soustitre: "Un événement éducatif, culturel, artistique et citoyen",
+  slogan: "« Révéler les talents, développer la confiance et valoriser la jeunesse. »",
+  periode: "Décembre 2026 à Mars 2027",
+  lieu: "Fianarantsoa – Madagascar",
+  organisateur: "Youth Malagasy Service (YMS)",
+  presentation:
+    "Youth Malagasy Service (YMS) a le plaisir de présenter la première édition de MISS & MISTER INTER-ÉTABLISSEMENTS FIANARANTSOA 2027, un grand projet réunissant plusieurs établissements scolaires de la ville de Fianarantsoa autour d’une compétition éducative, culturelle, artistique et de développement personnel.",
+  descriptionDetaillee:
+    "Ce projet vise à rassembler des élèves issus de différents établissements afin de leur offrir une plateforme d’expression, d’apprentissage, de valorisation des talents et de développement de la confiance en soi. Le projet se déroulera de décembre 2026 à mars 2027, avec des formations hebdomadaires et trois grands événements officiels.",
+  valeurs: [
+    "La confiance en soi et l’estime personnelle",
+    "Le respect, la discipline et le savoir-vivre",
+    "La culture générale et l’expression orale",
+    "Le leadership, la créativité et le talent",
+    "L’esprit d’équipe, la solidarité et le fair-play",
+  ],
+  pointsCles: [
+    {
+      label: "Décembre 2026 – Mars 2027",
+      detail: "Formations chaque samedi + 3 grands événements officiels",
+    },
+    {
+      label: "6 candidats max. / catégorie",
+      detail: "Jusqu’à 18 représentants par établissement partenaire (3 niveaux)",
+    },
+    {
+      label: "Protection des mineurs",
+      detail: "Accord de l’établissement & autorisation parentale écrite obligatoires",
+    },
+  ],
+};
+
+export const EVENT_CATEGORIES: EventCategoryDetail[] = [
   {
-    id: "evt-01",
-    nom: "Forum des Métiers & de l'Emploi",
-    description:
-      "Une journée pour rencontrer des recruteurs, découvrir des filières porteuses et déposer son CV directement auprès des entreprises partenaires.",
-    date: "2026-09-20",
-    heure: "09h00 - 16h00",
-    lieu: "Alliance Française de Fianarantsoa",
-    image:
-      "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fm=webp&fit=crop&w=900&q=80",
-    categorie: "Emploi",
-    publie: true,
-    lienInscription: "https://youthmalagasyservice.netlify.app/",
+    id: "prescolaire",
+    badge: "Catégorie 01 · Préscolaire",
+    titre: "Préscolaire — Mini Ambassadeur & Mini Ambassadrice",
+    titresDecernes: "Mini Ambassadeur · Mini Ambassadrice",
+    publicCible: "Enfants du cycle Préscolaire des établissements de Fianarantsoa",
+    resume:
+      "Développer l’expression, la créativité et la confiance dans un cadre ludique et bienveillant adapté à l’âge des tout-petits.",
+    descriptionComplete:
+      "La catégorie Préscolaire met à l’honneur les plus jeunes élèves pour les titres de Mini Ambassadeur et Mini Ambassadrice. Dans un cadre ludique, sécurisé et adapté à leur âge (horaires, prises de vue et encadrement spécifiques), les enfants s’éveillent à l’expression orale, à la créativité artistique et à l’aisance devant un public.",
+    criteres: [
+      "Être élève au sein d’un établissement scolaire partenaire à Fianarantsoa",
+      "Bénéficier de l’accord de l’établissement",
+      "Autorisation écrite obligatoire des parents ou représentants légaux",
+    ],
+    epreuves: [
+      "Présentation ludique et adaptée à l’âge",
+      "Défilé de présentation et animations culturelles",
+      "Expression créative et artistique encadrée",
+    ],
+    image: eventPrescolaire,
   },
   {
-    id: "evt-02",
-    nom: "Hackathon Jeunesse Malagasy",
-    description:
-      "48h pour imaginer des solutions numériques aux défis locaux, en équipe et encadré par des mentors tech. Prix à la clé pour les meilleurs projets.",
-    date: "2026-10-11",
-    heure: "08h00",
-    lieu: "Campus Ankatso, Antananarivo",
-    image:
-      "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fm=webp&fit=crop&w=900&q=80",
-    categorie: "Numérique",
-    publie: true,
-    video: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
-    lienInscription: "https://youthmalagasyservice.netlify.app/",
+    id: "secondaire-college",
+    badge: "Catégorie 02 · Secondaire – Collège",
+    titre: "Secondaire – Collège — Miss & Mister Collège",
+    titresDecernes: "Miss Collège · Mister Collège",
+    publicCible: "Collégiennes et collégiens des établissements de Fianarantsoa",
+    resume:
+      "Valoriser la personnalité, la communication, le talent et le comportement citoyen des élèves du Secondaire – Collège.",
+    descriptionComplete:
+      "La catégorie Secondaire – Collège décerne les titres de Miss Collège et Mister Collège. Les candidats suivent les formations hebdomadaires du samedi (prise de parole, posture scénique, savoir-vivre, culture générale et créativité) afin de préparer le Rassemblement Général, la Demi-Finale et la Grande Finale.",
+    criteres: [
+      "Maximum 6 candidats par établissement dans cette catégorie",
+      "Accord officiel de l’établissement scolaire",
+      "Autorisation écrite des parents ou représentants légaux pour les mineurs",
+    ],
+    epreuves: [
+      "Présentation individuelle et expression orale",
+      "Défilé de présentation et posture scénique",
+      "Culture générale, talent et comportement citoyen",
+    ],
+    image: eventCollege,
   },
   {
-    id: "evt-03",
-    nom: "Journée Portes Ouvertes YMS",
-    description:
-      "Découvrez nos programmes, échangez avec notre équipe et rencontrez d'anciens bénéficiaires venus partager leur parcours.",
-    date: "2026-11-07",
-    heure: "10h00 - 15h00",
-    lieu: "Siège Youth Malagasy Service, Fianarantsoa",
-    image:
-      "https://images.unsplash.com/photo-1543269865-cbf427effbad?auto=format&fm=webp&fit=crop&w=900&q=80",
-    categorie: "Communauté",
-    publie: true,
-    lienInscription: "https://youthmalagasyservice.netlify.app/",
-  },
-  {
-    id: "evt-04",
-    nom: "Conférence : Réussir son insertion professionnelle",
-    description:
-      "Des professionnels de plusieurs secteurs partagent leurs conseils concrets pour préparer un entretien et construire un projet professionnel solide.",
-    date: "2026-06-18",
-    heure: "14h00 - 17h00",
-    lieu: "Alliance Française de Fianarantsoa",
-    image:
-      "https://images.unsplash.com/photo-1591115765373-5207764f72e7?auto=format&fm=webp&fit=crop&w=900&q=80",
-    categorie: "Emploi",
-    publie: true,
-    lienInscription: "https://youthmalagasyservice.netlify.app/",
-  },
-  {
-    id: "evt-05",
-    nom: "Atelier Bilan de Compétences",
-    description:
-      "Un temps collectif pour faire le point sur ses acquis, ses envies et bâtir un plan d'action réaliste vers son prochain projet.",
-    date: "2026-04-25",
-    heure: "09h00 - 12h00",
-    lieu: "Bureau YMS, Fianarantsoa",
-    image:
-      "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fm=webp&fit=crop&w=900&q=80",
-    categorie: "Communauté",
-    publie: true,
-  },
-  {
-    id: "evt-06",
-    nom: "Soirée de Clôture des Formations 2026",
-    description:
-      "Remise des attestations aux bénéficiaires de nos programmes de formation de l'année, en présence des partenaires et des familles.",
-    date: "2025-12-14",
-    heure: "17h00",
-    lieu: "Alliance Française de Fianarantsoa",
-    image:
-      "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fm=webp&fit=crop&w=900&q=80",
-    categorie: "Communauté",
-    publie: true,
-  },
-  {
-    id: "evt-07",
-    nom: "Hôtesses & Animation Événementielle",
-    description:
-      "Accueil, animation commerciale, promotion & vente, lancement de produits : une présence élégante et professionnelle pour dynamiser vos événements.",
-    date: "2026-09-01",
-    heure: "Sur devis",
-    lieu: "Sur toute la région, selon vos besoins",
-    image:
-      "https://images.unsplash.com/photo-1556740738-b6a63e27c4df?auto=format&fm=webp&fit=crop&w=900&q=80",
-    categorie: "Événementiel",
-    publie: true,
-  },
-  {
-    id: "evt-08",
-    nom: "Mannequins & Défilé de Mode",
-    description:
-      "Fashion show, shooting mode, présentation de collections et vitrine de marque : sublimez votre image avec nos mannequins professionnels.",
-    date: "2026-09-01",
-    heure: "Sur devis",
-    lieu: "Sur toute la région, selon vos besoins",
-    image:
-      "https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fm=webp&fit=crop&w=900&q=80",
-    categorie: "Événementiel",
-    publie: true,
+    id: "lycee",
+    badge: "Catégorie 03 · Lycée",
+    titre: "Lycée — Miss & Mister Lycée",
+    titresDecernes: "Miss Lycée · Mister Lycée",
+    publicCible: "Lycéennes et lycéens des établissements de Fianarantsoa",
+    resume:
+      "Mettre en valeur le leadership, l’éloquence, la responsabilité et la créativité des futurs ambassadeurs des lycées.",
+    descriptionComplete:
+      "La catégorie Lycée couronne Miss Lycée et Mister Lycée. Véritable tremplin de leadership et d’éloquence, elle invite les lycéennes et lycéens à représenter leur établissement à travers des épreuves exigeantes d’expression orale, de culture générale, de talent et de questions-réponses devant le jury.",
+    criteres: [
+      "Maximum 6 candidats par établissement dans cette catégorie",
+      "Accord de l’établissement et autorisation parentale pour les mineurs",
+      "Qualification finale : max. 1 Miss et 1 Mister par catégorie et par établissement",
+    ],
+    epreuves: [
+      "Épreuves d’éloquence et culture générale",
+      "Défilés officiels et présentation des talents",
+      "Questions-réponses devant le jury et cérémonial de couronnement",
+    ],
+    image: eventLycee,
   },
 ];
 
-/** Point d'accès unique aux événements — futur remplacement par un fetch API. */
-export function getEvents(): PublicEventItem[] {
-  return EVENTS.filter((event) => event.publie);
-}
+export const EVENT_PHASES: EventPhaseItem[] = [
+  {
+    numero: "Phase 1",
+    periode: "Décembre 2026",
+    titre: "Sélection dans les établissements",
+    description:
+      "Descentes de l’équipe YMS dans les établissements scolaires : présentation du projet, castings, constitution des listes, autorisations parentales et confirmation avant Noël 2026.",
+  },
+  {
+    numero: "Phase 2",
+    periode: "Janvier 2027",
+    titre: "Formations & Rassemblement Général",
+    description:
+      "Formations chaque samedi dès le 02 janvier (confiance en soi, prise de parole, posture scénique, savoir-vivre, leadership, créativité).",
+    evenementPhare: "Grand Événement N°1 : Samedi 30 janvier 2027",
+  },
+  {
+    numero: "Phase 3",
+    periode: "Février 2027",
+    titre: "Formations & Demi-Finale",
+    description:
+      "Poursuite des formations chaque samedi et évaluation sur l’expression orale, la culture générale, le talent et le comportement (max. 1 Miss & 1 Mister qualifiés par catégorie et établissement).",
+    evenementPhare: "Grand Événement N°2 : Samedi 27 février 2027",
+  },
+  {
+    numero: "Phase 4",
+    periode: "Mars 2027",
+    titre: "Préparation finale & Grande Finale",
+    description:
+      "Coaching des finalistes et répétitions générales chaque samedi de mars jusqu’au couronnement, remise des prix et cérémonie de clôture.",
+    evenementPhare: "Grand Événement N°3 : Samedi 27 mars 2027",
+  },
+];
+
+export const EVENT_CALENDAR: CalendarScheduleItem[] = [
+  { periode: "Décembre 2026", activite: "Sélections et castings dans les établissements" },
+  { periode: "Avant Noël 2026", activite: "Confirmation des représentants de chaque établissement" },
+  { periode: "Samedi 02 janvier 2027", activite: "Début des formations hebdomadaires" },
+  { periode: "Chaque samedi de janvier", activite: "Formations et préparation des candidats" },
+  {
+    periode: "Samedi 30 janvier 2027",
+    activite: "Grand événement N°1 : Rassemblement général",
+    highlight: true,
+  },
+  { periode: "Chaque samedi de février", activite: "Formations et préparation à la demi-finale" },
+  {
+    periode: "Samedi 27 février 2027",
+    activite: "Grand événement N°2 : Demi-finale",
+    highlight: true,
+  },
+  { periode: "Chaque samedi de mars", activite: "Coaching des finalistes et répétitions" },
+  {
+    periode: "Samedi 27 mars 2027",
+    activite: "Grand événement N°3 : Grande Finale",
+    highlight: true,
+  },
+];

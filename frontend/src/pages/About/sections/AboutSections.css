@@ -4,7 +4,7 @@
 .yms-section {
   width: 100%;
   position: relative;
-  padding: 80px 0;
+  padding: clamp(4rem, 6vw, 6rem) 0;
   box-sizing: border-box;
   display: flex;
   justify-content: center;
@@ -46,12 +46,9 @@
   grid-template-columns: 1fr 1fr;
   gap: 60px;
   align-items: center;
-  width: min(100%, var(--container-width, 1400px));
-  width: 100%;
-  max-width: 1400px;
+  width: min(var(--container-width), calc(100% - 20rem));
   margin: 0 auto;
-  padding: 0 var(--container-padding, clamp(1.25rem, 3vw, 3rem));
-  padding: 0 clamp(1.5rem, 5vw, 5rem);
+  padding: 0;
   box-sizing: border-box;
 }
 
@@ -275,8 +272,24 @@
 }
 
 /* RESPONSIVE */
+@media (max-width: 1100px) {
+  .yms-grid-2 {
+    width: min(var(--container-width), calc(100% - 4rem));
+  }
+}
+
 @media (max-width: 900px) {
   .yms-grid-2, .yms-grid-3, .yms-grid-4 {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .yms-section {
+    padding: 4rem 0;
+  }
+
+  .yms-grid-2 {
+    width: calc(100% - 2.5rem);
   }
 }

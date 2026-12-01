@@ -1,17 +1,16 @@
 /* ── SECTION ─────────────────────────────────────────────────── */
 .yms-team-section {
   width: 100%;
-  padding: 100px 0;
+  padding: clamp(4rem, 6vw, 6rem) 0;
   background-color: #160a03;
   border-top: 1px solid rgba(197, 152, 58, 0.2);
   font-family: var(--font-body, 'Plus Jakarta Sans', sans-serif);
 }
 
 .yms-team-inner {
-  width: 100%;
-  max-width: 1400px;
+  width: min(var(--container-width), calc(100% - 20rem));
   margin: 0 auto;
-  padding: 0 clamp(1.5rem, 5vw, 5rem);
+  padding: 0;
   box-sizing: border-box;
 }
 
@@ -99,13 +98,13 @@
   cursor: not-allowed;
 }
 
-/* ── GRILLE 3 COLONNES × 2 LIGNES ───────────────────────────── */
+/* ── GRILLE 4 COLONNES × 2 LIGNES ───────────────────────────── */
 .yms-team-grid {
   flex: 1;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   grid-template-rows: repeat(2, auto);
-  gap: 20px;
+  gap: 22px;
   min-height: 0;
 }
 
@@ -151,27 +150,29 @@
 /* ── PHOTO ───────────────────────────────────────────────────── */
 .yms-member-photo-wrap {
   position: relative;
-  width: 85px;
-  height: 85px;
-  margin-bottom: 16px;
+  width: 112px;
+  height: 112px;
+  margin-bottom: 18px;
   flex-shrink: 0;
 }
 
 .yms-member-photo {
-  width: 85px;
-  height: 85px;
+  width: 112px;
+  height: 112px;
   border-radius: 50%;
   object-fit: cover;
+  object-position: center 18%;
   display: block;
   position: relative;
   z-index: 1;
-  border: 3px solid rgba(197, 152, 58, 0.25);
-  transition: border-color 0.3s ease;
+  border: 3px solid rgba(197, 152, 58, 0.35);
+  transition: border-color 0.3s ease, transform 0.3s ease;
   background-color: #231207; /* Fond pendant le chargement */
 }
 
 .yms-member-card:hover .yms-member-photo {
   border-color: #c5983a;
+  transform: scale(1.03);
 }
 
 /* Anneau animé */
@@ -306,13 +307,27 @@
 }
 
 /* ── RESPONSIVE ──────────────────────────────────────────────── */
-@media (max-width: 900px) {
+@media (max-width: 1100px) {
+  .yms-team-inner {
+    width: min(var(--container-width), calc(100% - 4rem));
+  }
+}
+
+@media (max-width: 1080px) {
   .yms-team-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
 @media (max-width: 600px) {
+  .yms-team-section {
+    padding: 4rem 0;
+  }
+
+  .yms-team-inner {
+    width: calc(100% - 2.5rem);
+  }
+
   .yms-team-carousel-wrap {
     gap: 10px;
   }

@@ -1,63 +1,77 @@
-import type { CatalogueFormation } from "@/interfaces/formation.types";
+import type { CatalogueFormation, Formation } from "@/interfaces/formation.types";
+import homeAboutBg from "@/assets/home-about-bg.jpg";
+import partenaireBg from "@/assets/partenaire-bg.jpg";
+import contactBg from "@/assets/contact-bg.jpg";
+import team05 from "@/assets/team/team-05.webp";
 
-/**
- * Contenu réel des formations actuellement proposées.
- *
- * ⚠️ Liste volontairement courte pour le moment : d'autres
- * formations seront ajoutées dès que le back-office (admin CRUD,
- * voir cahier des charges section « 5. Gestion Formations ») sera
- * branché sur l'API. En attendant, ce fichier reste le seul endroit
- * à modifier — la page ne consomme que `getFormations()`.
- *
- * Les images sont des visuels temporaires (à remplacer par l'admin).
- * Le paramètre `fm=webp` demande volontairement un format léger,
- * conformément à la consigne du projet (images au format .webp).
- */
-export const FORMATIONS: CatalogueFormation[] = [
+export const STATIC_FORMATIONS_RAW: Formation[] = [
   {
-    id: "fmt-miss-mister-mannequinat",
-    titre: "Miss • Mister • Mannequinat",
-    description: "Nous accompagnons les jeunes passionnés vers l'excellence.",
-    image:
-      "https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fm=webp&fit=crop&w=900&q=80",
-    categorie: "Mannequinat",
-    pointsForts: [
-      "Mannequinat professionnel",
-      "Défilé & posture",
-      "Confiance en soi",
-      "Univers Miss & Mister",
-    ],
-    publiee: true,
-  },
-  {
-    id: "fmt-coaching-danse",
-    titre: "Coaching & Formation en Danse",
-    description: "Des coachs professionnels pour toutes vos occasions.",
-    image:
-      "https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?auto=format&fm=webp&fit=crop&w=900&q=80",
-    categorie: "Danse",
-    pointsForts: [
-      "Mariage & événements familiaux",
-      "Chorégraphies personnalisées",
-      "Clips vidéo & animations",
-      "Écoles & universités",
-    ],
-    publiee: true,
-  },
-  {
-    id: "fmt-cours-de-danse",
-    titre: "Cours de danse",
+    id: 1,
+    titre: "Lancer son projet créatif",
     description:
-      "Des cours réguliers pour apprendre, progresser et prendre plaisir à danser, quel que soit le niveau de départ.",
-    image:
-      "https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?auto=format&fm=webp&fit=crop&w=900&q=80",
-    categorie: "Danse",
-    niveau: "Tous niveaux",
-    publiee: true,
+      "Passez de l’idée à l’action : positionnement, réseau et outils concrets pour démarrer.",
+    formateur: "Miora Randria",
+    date: "2026-10-21T21:00:00.000Z",
+    duree: "1 journée",
+    lieu: "Antananarivo",
+    image: team05,
+    lienInscription: "/contact",
+    videoUrl: null,
+    videoSource: null,
+    statut: "PUBLISHED",
+    createdAt: "2026-08-18T08:00:58.754Z",
+    updatedAt: "2026-08-18T08:00:58.754Z",
+  },
+  {
+    id: 2,
+    titre: "Créer du contenu qui vous ressemble",
+    description:
+      "Découvrez les fondamentaux de la photo, de la vidéo et de la narration pour raconter vos projets.",
+    formateur: "Tiana Andriam",
+    date: "2026-10-02T21:00:00.000Z",
+    duree: "3 jours",
+    lieu: "YMS Studio",
+    image: partenaireBg,
+    lienInscription: "/contact",
+    videoUrl: null,
+    videoSource: null,
+    statut: "PUBLISHED",
+    createdAt: "2026-08-18T08:00:58.754Z",
+    updatedAt: "2026-08-18T08:00:58.754Z",
+  },
+  {
+    id: 3,
+    titre: "Prendre la parole avec impact",
+    description:
+      "Une formation pratique pour gagner en confiance, structurer vos idées et faire entendre votre voix.",
+    formateur: "Nadia Rakoto",
+    date: "2026-09-17T21:00:00.000Z",
+    duree: "2 jours",
+    lieu: "Antananarivo",
+    image: contactBg,
+    lienInscription: "/contact",
+    videoUrl: null,
+    videoSource: null,
+    statut: "PUBLISHED",
+    createdAt: "2026-08-18T08:00:58.754Z",
+    updatedAt: "2026-08-18T08:00:58.754Z",
   },
 ];
 
-/** Point d'accès unique aux formations — futur remplacement par un fetch API. */
+export const FORMATIONS: CatalogueFormation[] = STATIC_FORMATIONS_RAW.map((formation) => ({
+  id: String(formation.id),
+  titre: formation.titre,
+  description: formation.description,
+  image: formation.image || homeAboutBg,
+  categorie: formation.lieu || "Formation YMS",
+  duree: formation.duree || undefined,
+  formateur: formation.formateur || undefined,
+  prochaineSession: formation.date
+    ? new Intl.DateTimeFormat("fr-FR", { dateStyle: "long" }).format(new Date(formation.date))
+    : undefined,
+  publiee: formation.statut === "PUBLISHED",
+}));
+
 export function getFormations(): CatalogueFormation[] {
   return FORMATIONS.filter((formation) => formation.publiee);
 }

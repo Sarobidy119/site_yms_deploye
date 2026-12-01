@@ -3,7 +3,7 @@
 /* Section globale */
 .yms-mission-section {
   width: 100%;
-  padding: 80px 0;
+  padding: clamp(4rem, 6vw, 6rem) 0;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -13,9 +13,9 @@
 
 /* 📏 Cadre principal */
 .yms-mission-container {
-  width: min(100%, var(--container-width, 1400px));
+  width: min(var(--container-width), calc(100% - 20rem));
   margin: auto;
-  padding: 0 var(--container-padding, clamp(1.25rem, 3vw, 3rem));
+  padding: 0;
   display: grid;
   grid-template-columns: 0.9fr 1.1fr;
   gap: 60px;
@@ -152,10 +152,16 @@
   transform: translateY(-2px);
 }
 
+@media (max-width: 1100px) {
+  .yms-mission-container {
+    width: min(var(--container-width), calc(100% - 4rem));
+  }
+}
+
 @media (max-width: 1024px) {
   .yms-mission-container {
     grid-template-columns: 1fr;
-    padding: 40px 24px;
+    padding: 0;
     min-height: auto;
   }
 
@@ -172,5 +178,15 @@
 
   .yms-mission-features {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .yms-mission-section {
+    padding: 4rem 0;
+  }
+
+  .yms-mission-container {
+    width: calc(100% - 2.5rem);
   }
 }

@@ -1,5 +1,6 @@
 import { NavLink } from "react-router-dom";
 import { useRevealOnScroll } from "@/hooks/useRevealOnScroll";
+import ymsServiceBannerImg from "@/assets/service-tournage.webp";
 import "./ServiceHero.css";
 
 export function ServiceHero() {
@@ -27,7 +28,7 @@ export function ServiceHero() {
           <ul className="service-hero__highlights"><li><span>✦</span> Talents sélectionnés</li><li><span>◌</span> Équipe disponible</li><li><span>↗</span> Projets sur mesure</li></ul>
         </div>
         <div className="service-hero__visual" aria-hidden="true">
-          <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1300&q=85" alt="" />
+          <img src={ymsServiceBannerImg} alt="Équipe Youth Malagasy Service" />
           <div className="service-hero__visual-card"><strong>14</strong><span>savoir-faire<br />réunis</span></div>
           <div className="service-hero__visual-badge">YMS<br /><small>Créatif · Pro</small></div>
         </div>
