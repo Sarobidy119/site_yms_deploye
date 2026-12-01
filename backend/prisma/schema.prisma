@@ -262,3 +262,22 @@ model EventRegistration {
 
   @@map("event_registrations")
 }
+
+enum ContactMessageStatus {
+  UNREAD
+  READ
+  REPLIED
+}
+
+model ContactMessage {
+  id        Int                  @id @default(autoincrement())
+  nom       String
+  email     String
+  sujet     String?
+  message   String
+  statut    ContactMessageStatus @default(UNREAD)
+  createdAt DateTime             @default(now())
+  updatedAt DateTime             @updatedAt
+
+  @@map("contact_messages")
+}

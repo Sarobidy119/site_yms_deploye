@@ -42,6 +42,32 @@
   white-space: nowrap;
 }
 
+.admin-registrations__summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.admin-registrations__summary button {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(212, 175, 55, 0.24);
+  background: #121318;
+  color: #cbd5e1;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.admin-registrations__summary button:hover,
+.admin-registrations__summary button.is-active {
+  background: linear-gradient(135deg, #f3e5ab 0%, #d4af37 100%);
+  color: #120803;
+  border-color: #d4af37;
+}
+
 .admin-registrations__toolbar {
   display: flex;
   gap: 12px;
@@ -184,14 +210,51 @@
   background: rgba(212, 175, 55, 0.2);
 }
 
-.admin-registrations__actions .admin-registrations__delete {
-  border-color: rgba(239, 68, 68, 0.35);
-  background: rgba(239, 68, 68, 0.1);
-  color: #fca5a5;
+.admin-registrations__actions .admin-registrations__confirm,
+.admin-registrations__modal-footer .admin-registrations__confirm {
+  border: 1px solid rgba(34, 197, 94, 0.45);
+  background: rgba(34, 197, 94, 0.15);
+  color: #86efac;
+  border-radius: 7px;
+  padding: 6px 12px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
 }
 
-.admin-registrations__actions .admin-registrations__delete:hover {
+.admin-registrations__actions .admin-registrations__confirm:hover,
+.admin-registrations__modal-footer .admin-registrations__confirm:hover {
+  background: rgba(34, 197, 94, 0.28);
+}
+
+.admin-registrations__actions .admin-registrations__delete,
+.admin-registrations__modal-footer .admin-registrations__delete {
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  background: rgba(239, 68, 68, 0.1);
+  color: #fca5a5;
+  border-radius: 7px;
+  padding: 6px 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.admin-registrations__actions .admin-registrations__delete:hover,
+.admin-registrations__modal-footer .admin-registrations__delete:hover {
   background: rgba(239, 68, 68, 0.25);
+}
+
+.admin-registrations__modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.admin-registrations__modal-footer button {
+  padding: 9px 16px;
 }
 
 .admin-registrations__modal-overlay {

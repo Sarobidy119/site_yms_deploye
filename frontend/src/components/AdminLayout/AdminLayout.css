@@ -172,6 +172,27 @@
   padding-top: 1rem;
   margin-top: 1rem;
   flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.admin-layout__site-link {
+  width: 100%;
+  text-align: center;
+  padding: 0.55rem;
+  border-radius: 10px;
+  border: 1px solid rgba(212, 175, 55, 0.18);
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.82rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.admin-layout__site-link:hover {
+  color: var(--gold-light);
+  border-color: var(--gold-primary);
 }
 
 .admin-layout__logout {

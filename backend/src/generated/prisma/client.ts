@@ -99,3 +99,8 @@ export type About = Prisma.AboutModel
  * 
  */
 export type EventRegistration = Prisma.EventRegistrationModel
+/**
+ * Model ContactMessage
+ * 
+ */
+export type ContactMessage = Prisma.ContactMessageModel

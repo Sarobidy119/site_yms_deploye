@@ -35,6 +35,14 @@ export function AdminRegistrations() {
 
   useEffect(loadRegistrations, []);
 
+  const statusCounts = useMemo(() => {
+    const counts = { PENDING: 0, REVIEWED: 0, APPROVED: 0, REJECTED: 0 };
+    for (const item of registrations) {
+      counts[item.statut] += 1;
+    }
+    return counts;
+  }, [registrations]);
+
   const filtered = useMemo(() => {
     const query = search.trim().toLowerCase();
     return registrations.filter((item) => {
@@ -85,6 +93,26 @@ export function AdminRegistrations() {
         <span className="admin-registrations__count">
           {registrations.length} {registrations.length > 1 ? "inscriptions" : "inscription"}
         </span>
+      </div>
+
+      <div className="admin-registrations__summary">
+        <button
+          type="button"
+          className={statusFilter === "ALL" ? "is-active" : ""}
+          onClick={() => setStatusFilter("ALL")}
+        >
+          Toutes ({registrations.length})
+        </button>
+        {STATUS_OPTIONS.map((status) => (
+          <button
+            key={status}
+            type="button"
+            className={statusFilter === status ? "is-active" : ""}
+            onClick={() => setStatusFilter(status)}
+          >
+            {REGISTRATION_STATUS_LABELS[status]} ({statusCounts[status]})
+          </button>
+        ))}
       </div>
 
       <div className="admin-registrations__toolbar">
@@ -182,6 +210,15 @@ export function AdminRegistrations() {
                     </td>
                     <td style={{ textAlign: "right" }}>
                       <div className="admin-registrations__actions">
+                        {item.statut !== "APPROVED" && (
+                          <button
+                            type="button"
+                            className="admin-registrations__confirm"
+                            onClick={() => handleStatusChange(item.id, "APPROVED")}
+                          >
+                            ✓ Confirmer
+                          </button>
+                        )}
                         <button type="button" onClick={() => setPreviewItem(item)}>
                           Détails
                         </button>
@@ -257,6 +294,27 @@ export function AdminRegistrations() {
                 <dd>{REGISTRATION_STATUS_LABELS[previewItem.statut]}</dd>
               </div>
             </dl>
+
+            <div className="admin-registrations__modal-footer">
+              {previewItem.statut !== "APPROVED" && (
+                <button
+                  type="button"
+                  className="admin-registrations__confirm"
+                  onClick={() => handleStatusChange(previewItem.id, "APPROVED")}
+                >
+                  ✓ Confirmer l&apos;inscription
+                </button>
+              )}
+              {previewItem.statut !== "REJECTED" && (
+                <button
+                  type="button"
+                  className="admin-registrations__delete"
+                  onClick={() => handleStatusChange(previewItem.id, "REJECTED")}
+                >
+                  Refuser
+                </button>
+              )}
+            </div>
           </div>
         </div>
       )}

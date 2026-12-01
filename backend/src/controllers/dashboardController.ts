@@ -3,62 +3,56 @@ import { prisma } from "../config/prisma";
 
 /**
  * GET /api/admin/dashboard
- * Renvoie les compteurs réels et les dernières modifications.
+ * Renvoie un résumé léger pour le tableau de bord admin :
+ * compteurs inscriptions / messages et 5 derniers éléments de chaque liste.
  */
 export async function getDashboardStats(_req: Request, res: Response) {
   try {
     const [
-      servicesCount,
-      opportunitiesCount,
-      formationsCount,
-      eventsCount,
-      partnersCount,
-      photosCount,
-      videosCount,
+      regTotal,
+      regPending,
+      regReviewed,
+      regApproved,
+      regRejected,
+      contactTotal,
+      contactUnread,
+      contactRead,
+      contactReplied,
+      recentRegistrations,
+      recentContacts,
     ] = await Promise.all([
-      prisma.service.count(),
-      prisma.opportunity.count(),
-      prisma.formation.count(),
-      prisma.event.count(),
-      prisma.partner.count(),
-      prisma.media.count({ where: { type: "PHOTO" } }),
-      prisma.media.count({ where: { type: { in: ["VIDEO_UPLOAD", "VIDEO_YOUTUBE"] } } }),
+      prisma.eventRegistration.count(),
+      prisma.eventRegistration.count({ where: { statut: "PENDING" } }),
+      prisma.eventRegistration.count({ where: { statut: "REVIEWED" } }),
+      prisma.eventRegistration.count({ where: { statut: "APPROVED" } }),
+      prisma.eventRegistration.count({ where: { statut: "REJECTED" } }),
+      prisma.contactMessage.count(),
+      prisma.contactMessage.count({ where: { statut: "UNREAD" } }),
+      prisma.contactMessage.count({ where: { statut: "READ" } }),
+      prisma.contactMessage.count({ where: { statut: "REPLIED" } }),
+      prisma.eventRegistration.findMany({ orderBy: { createdAt: "desc" }, take: 5 }),
+      prisma.contactMessage.findMany({ orderBy: { createdAt: "desc" }, take: 5 }),
     ]);
 
-    // Dernières modifications tous modules confondus (5 plus récentes)
-    const [recentServices, recentOpportunities, recentFormations, recentEvents, recentPartners] =
-      await Promise.all([
-        prisma.service.findMany({ orderBy: { updatedAt: "desc" }, take: 5 }),
-        prisma.opportunity.findMany({ orderBy: { updatedAt: "desc" }, take: 5 }),
-        prisma.formation.findMany({ orderBy: { updatedAt: "desc" }, take: 5 }),
-        prisma.event.findMany({ orderBy: { updatedAt: "desc" }, take: 5 }),
-        prisma.partner.findMany({ orderBy: { updatedAt: "desc" }, take: 5 }),
-      ]);
-
-    const recentChanges = [
-      ...recentServices.map((s) => ({ type: "Service", titre: s.titre, updatedAt: s.updatedAt })),
-      ...recentOpportunities.map((o) => ({ type: "Opportunité", titre: o.titre, updatedAt: o.updatedAt })),
-      ...recentFormations.map((f) => ({ type: "Formation", titre: f.titre, updatedAt: f.updatedAt })),
-      ...recentEvents.map((e) => ({ type: "Événement", titre: e.titre, updatedAt: e.updatedAt })),
-      ...recentPartners.map((p) => ({ type: "Partenaire", titre: p.nom, updatedAt: p.updatedAt })),
-    ]
-      .sort((a, b) => b.updatedAt.getTime() - a.updatedAt.getTime())
-      .slice(0, 10);
-
-    res.json({
-      counts: {
-        services: servicesCount,
-        opportunities: opportunitiesCount,
-        formations: formationsCount,
-        events: eventsCount,
-        partners: partnersCount,
-        photos: photosCount,
-        videos: videosCount,
+    return res.json({
+      registrations: {
+        total: regTotal,
+        pending: regPending,
+        reviewed: regReviewed,
+        approved: regApproved,
+        rejected: regRejected,
       },
-      recentChanges,
+      contacts: {
+        total: contactTotal,
+        unread: contactUnread,
+        read: contactRead,
+        replied: contactReplied,
+      },
+      recentRegistrations,
+      recentContacts,
     });
   } catch (error) {
-    console.error(error);
-    res.status(500).json({ message: "Erreur lors de la récupération du dashboard." });
+    console.error("Erreur lors du chargement du tableau de bord admin :", error);
+    return res.status(500).json({ message: "Erreur lors du chargement du tableau de bord." });
   }
 }

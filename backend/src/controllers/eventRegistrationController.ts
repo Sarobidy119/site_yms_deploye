@@ -3,6 +3,7 @@ import { prisma } from "../config/prisma";
 import { transporter } from "../config/mailer";
 import { processAndSaveImage } from "../services/imageProcessor";
 import { RegistrationStatus } from "../generated/prisma/enums";
+import { escapeHtml } from "../utils/html";
 
 const ALLOWED_SEXES = new Map<string, string>([
   ["homme", "Homme"],
@@ -13,15 +14,6 @@ const ALLOWED_SEXES = new Map<string, string>([
 ]);
 
 const VALID_STATUSES = new Set<string>(Object.values(RegistrationStatus));
-
-function escapeHtml(value: string): string {
-  return value
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#39;");
-}
 
 /**
  * POST /api/event-registrations

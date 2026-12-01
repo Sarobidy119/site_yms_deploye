@@ -11,12 +11,14 @@ import { Contact } from "@/pages/Contact/Contact";
 import { AdminLogin } from "@/pages/Admin/Login/AdminLogin";
 import { AdminLayout } from "@/components/AdminLayout/AdminLayout";
 import { ProtectedRoute } from "@/components/ProtectedRoute/ProtectedRoute";
+import { AdminDashboard } from "@/pages/Admin/Dashboard/AdminDashboard";
 import { AdminRegistrations } from "@/pages/Admin/Registrations/AdminRegistrations";
+import { AdminContacts } from "@/pages/Admin/Contacts/AdminContacts";
 
 /**
  * Table de routage de l'application.
  * Le site public fonctionne en 100 % statique (sauf les formulaires).
- * L'espace /admin est réduit exclusivement à la gestion des inscriptions reçues.
+ * L'espace /admin regroupe le tableau de bord, les inscriptions et les messages de contact.
  */
 export function AppRoutes() {
   return (
@@ -31,7 +33,7 @@ export function AppRoutes() {
       <Route path="/partenaires" element={<Partners />} />
       <Route path="/contact" element={<Contact />} />
 
-      {/* --- Admin (uniquement gestion des inscriptions) --- */}
+      {/* --- Admin simple (Tableau de bord, Inscriptions & Contact) --- */}
       <Route path="/admin/login" element={<AdminLogin />} />
       <Route
         path="/admin"
@@ -41,9 +43,11 @@ export function AppRoutes() {
           </ProtectedRoute>
         }
       >
-        <Route index element={<Navigate to="registrations" replace />} />
+        <Route index element={<Navigate to="dashboard" replace />} />
+        <Route path="dashboard" element={<AdminDashboard />} />
         <Route path="registrations" element={<AdminRegistrations />} />
-        <Route path="*" element={<Navigate to="registrations" replace />} />
+        <Route path="contacts" element={<AdminContacts />} />
+        <Route path="*" element={<Navigate to="dashboard" replace />} />
       </Route>
     </Routes>
   );

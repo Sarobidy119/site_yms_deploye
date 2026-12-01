@@ -1,7 +1,8 @@
 import express from "express";
 import cors from "cors";
 import { authRoutes } from "./routes/authRoutes";
-import { contactRoutes } from "./routes/contactRoutes";
+import { adminContactRoutes, contactRoutes } from "./routes/contactRoutes";
+import { dashboardRoutes } from "./routes/dashboardRoutes";
 import { getImageMedia } from "./controllers/mediaController";
 import {
   publicEventRegistrationRoutes,
@@ -31,6 +32,8 @@ app.get("/api/media/:id", getImageMedia);
 app.use("/api/contact", contactRoutes);
 app.use("/api/event-registrations", publicEventRegistrationRoutes);
 
-// Routes d'administration dédiées uniquement à la gestion des inscriptions
+// Routes d'administration légères (tableau de bord, inscriptions, messages contact)
 app.use("/api/admin/auth", authRoutes);
+app.use("/api/admin/dashboard", dashboardRoutes);
 app.use("/api/admin/event-registrations", adminEventRegistrationRoutes);
+app.use("/api/admin/contacts", adminContactRoutes);

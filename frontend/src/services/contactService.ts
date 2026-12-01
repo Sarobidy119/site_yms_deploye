@@ -1,4 +1,9 @@
 import { API_BASE_URL } from "@/config/api";
+import { apiClient } from "@/config/apiClient";
+import type {
+  ContactMessageItem,
+  ContactMessageStatus,
+} from "@/interfaces/contactMessage.types";
 
 export interface ContactFormData {
   nom: string;
@@ -8,8 +13,7 @@ export interface ContactFormData {
 }
 
 /**
- * Envoie le message du formulaire de contact.
- * Route publique côté backend : pas de token requis.
+ * Envoie le message du formulaire de contact (route publique).
  */
 export async function sendContactMessage(
   data: ContactFormData
@@ -27,4 +31,24 @@ export async function sendContactMessage(
   }
 
   return result;
+}
+
+export function fetchContactMessages(): Promise<ContactMessageItem[]> {
+  return apiClient<ContactMessageItem[]>("/admin/contacts");
+}
+
+export function updateContactMessageStatus(
+  id: number,
+  statut: ContactMessageStatus
+): Promise<ContactMessageItem> {
+  return apiClient<ContactMessageItem>(`/admin/contacts/${id}/status`, {
+    method: "PATCH",
+    body: JSON.stringify({ statut }),
+  });
+}
+
+export function deleteContactMessage(id: number): Promise<void> {
+  return apiClient<void>(`/admin/contacts/${id}`, {
+    method: "DELETE",
+  });
 }
