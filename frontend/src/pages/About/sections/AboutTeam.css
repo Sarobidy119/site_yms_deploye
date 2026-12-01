@@ -56,54 +56,10 @@
   margin: 0;
 }
 
-/* ── CARROUSEL WRAPPER ───────────────────────────────────────── */
-.yms-team-carousel-wrap {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 20px;
-}
-
-/* ── BOUTONS PREV / NEXT ─────────────────────────────────────── */
-.yms-carousel-btn {
-  flex-shrink: 0;
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  border: 1px solid rgba(197, 152, 58, 0.35);
-  background: rgba(197, 152, 58, 0.08);
-  color: #c5983a;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: all 0.25s ease;
-  padding: 0;
-}
-
-.yms-carousel-btn svg {
-  width: 20px;
-  height: 20px;
-}
-
-.yms-carousel-btn:hover:not(:disabled) {
-  background: #c5983a;
-  color: #000;
-  border-color: #c5983a;
-  box-shadow: 0 0 20px rgba(197, 152, 58, 0.35);
-}
-
-.yms-carousel-btn:disabled {
-  opacity: 0.25;
-  cursor: not-allowed;
-}
-
-/* ── GRILLE 4 COLONNES × 2 LIGNES ───────────────────────────── */
+/* ── GRILLE 4 COLONNES ───────────────────────────────────────── */
 .yms-team-grid {
-  flex: 1;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  grid-template-rows: repeat(2, auto);
   gap: 22px;
   min-height: 0;
 }
@@ -246,35 +202,58 @@
   background: linear-gradient(90deg, transparent, rgba(197, 152, 58, 0.4), transparent);
 }
 
-/* ── INDICATEURS ─────────────────────────────────────────────── */
-.yms-team-dots {
+/* ── BOUTON VOIR PLUS / VOIR MOINS EN BAS ────────────────────── */
+.yms-team-toggle-wrap {
   display: flex;
   justify-content: center;
+  margin-top: 2.25rem;
+}
+
+.yms-team-toggle-btn {
+  display: inline-flex;
   align-items: center;
-  gap: 10px;
-  margin-top: 32px;
-}
-
-.yms-team-dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.2);
-  border: none;
+  justify-content: center;
+  gap: 0.85rem;
+  min-width: 220px;
+  padding: 0.9rem 2rem;
+  border-radius: 999px;
+  border: 1px solid rgba(232, 199, 102, 0.55);
+  background: linear-gradient(135deg, #29180c, #4a2d15);
+  color: #fff6e0;
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
   cursor: pointer;
-  padding: 0;
-  transition: all 0.3s ease;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
 }
 
-.yms-team-dot:hover {
-  background: rgba(197, 152, 58, 0.5);
+.yms-team-toggle-btn:hover {
+  transform: translateY(-3px);
+  background: linear-gradient(135deg, #3b2210, #6d441f);
+  box-shadow: 0 16px 34px rgba(197, 152, 58, 0.25);
 }
 
-.yms-team-dot.is-active {
-  background: #c5983a;
-  width: 28px;
-  border-radius: 10px;
-  box-shadow: 0 0 12px rgba(197, 152, 58, 0.5);
+.yms-team-toggle-icon {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #e8c766;
+  color: #241307;
+  font-size: 0.95rem;
+  line-height: 1;
+  transition: transform 0.25s ease;
+}
+
+.yms-team-toggle-btn:hover .yms-team-toggle-icon {
+  transform: translateY(2px);
+}
+
+.yms-team-toggle-btn.is-expanded:hover .yms-team-toggle-icon {
+  transform: translateY(-2px);
 }
 
 /* ── ÉTATS LOADING / ERROR ───────────────────────────────────── */
@@ -328,18 +307,8 @@
     width: calc(100% - 2.5rem);
   }
 
-  .yms-team-carousel-wrap {
-    gap: 10px;
-  }
-
-  .yms-carousel-btn {
-    width: 38px;
-    height: 38px;
-  }
-
   .yms-team-grid {
     grid-template-columns: 1fr;
-    grid-template-rows: auto;
   }
 
   .yms-member-card {
