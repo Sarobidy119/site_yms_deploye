@@ -118,8 +118,9 @@ export function Navbar() {
             aria-label="Inscription à l'Événement"
             title="Inscription à l'Événement"
           >
-            <CalendarPlus size={17} strokeWidth={2} aria-hidden="true" />
-            <span>Inscription à l&apos;Événement</span>
+            <CalendarPlus size={17} strokeWidth={2} className="yms-navbar__cta-icon" aria-hidden="true" />
+            <span className="yms-navbar__cta-label--desktop">Inscription à l&apos;Événement</span>
+            <span className="yms-navbar__cta-label--mobile">INSCRIPTION</span>
           </button>
 
           <button

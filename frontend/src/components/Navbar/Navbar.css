@@ -234,6 +234,10 @@
   box-shadow: 0 0 22px rgba(197, 160, 89, 0.45);
 }
 
+.yms-navbar__cta-label--mobile {
+  display: none;
+}
+
 @media (max-width: 1380px) and (min-width: 1101px) {
   .yms-navbar__inner {
     gap: 16px;
@@ -396,6 +400,28 @@
   }
 }
 
+@media (max-width: 640px) {
+  .yms-navbar__cta {
+    height: 32px;
+    min-height: 32px;
+    padding: 0 11px;
+    border-radius: 999px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    justify-content: center;
+  }
+
+  .yms-navbar__cta-icon,
+  .yms-navbar__cta-label--desktop {
+    display: none;
+  }
+
+  .yms-navbar__cta-label--mobile {
+    display: inline;
+  }
+}
+
 @media (max-width: 480px) {
   .yms-navbar {
     padding: 6px 4%;
@@ -424,14 +450,13 @@
   }
 
   .yms-navbar__cta {
-    width: 38px;
-    height: 38px;
-    justify-content: center;
-    padding: 0;
-    border-radius: 12px;
+    height: 30px;
+    min-height: 30px;
+    padding: 0 10px;
+    font-size: 0.64rem;
+    letter-spacing: 0.05em;
   }
 
-  .yms-navbar__cta span,
   .yms-navbar__brand-text small {
     display: none;
   }
@@ -439,7 +464,19 @@
   .yms-navbar__actions {
     gap: 8px;
   }
+}
 
+@media (max-width: 360px) {
+  .yms-navbar__cta {
+    height: 28px;
+    min-height: 28px;
+    padding: 0 8px;
+    font-size: 0.6rem;
+  }
+
+  .yms-navbar__actions {
+    gap: 6px;
+  }
 }
 
 @keyframes navbar-menu-item-in {
