@@ -239,19 +239,99 @@
 /* ---------- Responsive ---------- */
 @media (max-width: 1100px) {
   .footer__main-inner {
-    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    justify-items: center;
+    text-align: center;
+    gap: 2.25rem 1.5rem;
+  }
+
+  .footer__brand {
+    grid-column: 1 / -1;
+    align-items: center;
+    text-align: center;
+    max-width: 44ch;
+  }
+
+  .footer__contact,
+  .footer__newsletter {
+    grid-column: 1 / -1;
+  }
+
+  .footer__logo {
+    margin: 0 auto;
+  }
+
+  .footer p,
+  .footer__brand p,
+  .footer__newsletter p {
+    text-align: center;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .footer__socials {
+    justify-content: center;
+  }
+
+  .footer__group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    width: 100%;
+  }
+
+  .footer__group h3 {
+    text-align: center;
+  }
+
+  .footer__group ul {
+    width: 100%;
+    align-items: center;
+  }
+
+  .footer__group a {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .footer__group a:hover,
+  .footer__group a:focus-visible {
+    transform: none;
+  }
+
+  .footer__group:not(.footer__contact) a::before {
+    display: none;
+  }
+
+  .footer__contact-list li {
+    justify-content: center;
+    text-align: center;
+    flex-wrap: wrap;
+  }
+
+  .footer__map {
+    width: 100%;
+    max-width: 300px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .footer__newsletter-form {
+    width: 100%;
+    max-width: 320px;
+    margin: 0 auto;
   }
 }
 
-@media (max-width: 700px) {
+@media (max-width: 600px) {
   .footer__main-inner {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem 1rem;
   }
-}
 
-@media (max-width: 480px) {
-  .footer__main-inner {
-    grid-template-columns: 1fr;
+  .footer__group h3 {
+    font-size: 1rem;
   }
 }
 

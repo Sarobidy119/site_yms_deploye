@@ -2,13 +2,13 @@
 .yms-hero-split {
   position: relative;
   width: 100%;
-  min-height: 100vh;
+  min-height: auto;
   background-color: #110702;
   overflow: hidden;
   display: flex;
   align-items: center;
   font-family: var(--font-body, 'Plus Jakarta Sans', sans-serif);
-  padding-top: 60px; /* Espace pour la navbar */
+  padding: clamp(5.5rem, 6.5vw, 6.5rem) 0 clamp(2.5rem, 4vw, 3.5rem); /* Espace maîtrisé sous la navbar */
 }
 
 /* Fond lumineux rayonnant (remplace le vert de la maquette par du doré/marron) */
@@ -195,26 +195,32 @@
 
 /* ── RESPONSIVE ─────────────────────────────────────── */
 @media (max-width: 1100px) {
+  .yms-hero-split {
+    padding: 78px 0 36px;
+  }
   .yms-hero-split-inner { width: min(var(--container-width), calc(100% - 4rem)); }
   .yms-hero-split-title { font-size: 3.5rem; }
   .yms-hero-cutout-img { transform: translateY(0); }
 }
 
 @media (max-width: 900px) {
+  .yms-hero-split {
+    padding: 74px 0 32px;
+  }
   .yms-hero-split-inner {
     flex-direction: column;
     justify-content: center;
-    padding-top: 120px;
+    padding-top: 12px;
   }
   .yms-hero-split-content {
     flex: 0 0 auto;
     max-width: 100%;
     padding-right: 0;
     text-align: center;
-    margin-bottom: 40px;
+    margin-bottom: 32px;
   }
-  .yms-hero-split-badge { margin: 0 auto 25px auto; display: inline-flex; }
-  .yms-hero-split-desc { margin: 0 auto 30px auto; }
+  .yms-hero-split-badge { margin: 0 auto 20px auto; display: inline-flex; }
+  .yms-hero-split-desc { margin: 0 auto 28px auto; }
   .yms-hero-split-actions { justify-content: center; flex-wrap: wrap; }
   
   .yms-hero-split-visual {
@@ -229,7 +235,11 @@
 }
 
 @media (max-width: 600px) {
+  .yms-hero-split {
+    padding: 66px 0 28px;
+  }
   .yms-hero-split-inner {
     width: calc(100% - 2.5rem);
+    padding-top: 6px;
   }
 }

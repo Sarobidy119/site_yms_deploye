@@ -375,10 +375,10 @@
    ========================================================= */
 .admin-layout__content {
   flex: 1;
-  padding: 1.5rem;
+  padding: clamp(1rem, 2.5vw, 2rem);
   overflow-y: auto;  /* Scroll vertical si le contenu est long */
   overflow-x: hidden; /* Empêche le scroll horizontal qui casse le layout */
-  background-color: var(--bg-dark);
+  background-color: #0a0a0c;
   box-sizing: border-box;
 }
 
