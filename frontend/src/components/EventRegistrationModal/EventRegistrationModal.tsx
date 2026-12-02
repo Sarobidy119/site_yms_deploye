@@ -24,14 +24,14 @@ import type { EventRegistrationResponse } from "@/interfaces/eventRegistration.t
 import { resolveMediaUrl } from "@/utils/media";
 import "./EventRegistrationModal.css";
 
-type EducationCycle = "Primaire" | "Secondaire" | "Lycée";
+type EducationCycle = "Primaire" | "Collège" | "Lycée";
 
-const EDUCATION_CYCLES: EducationCycle[] = ["Primaire", "Secondaire", "Lycée"];
+const EDUCATION_CYCLES: EducationCycle[] = ["Primaire", "Collège", "Lycée"];
 
-const CYCLE_PRECISION_HINTS: Record<EducationCycle, string> = {
-  Primaire: "Ex : CP1, CE1, CE2, CM1, CM2...",
-  Secondaire: "Ex : 6ème, 5ème, 4ème, 3ème...",
-  Lycée: "Ex : Seconde, Première, Terminale...",
+const CYCLE_CLASS_OPTIONS: Record<EducationCycle, string[]> = {
+  Primaire: ["CP1 (11ème)", "CP2 (10ème)", "CE (9ème)", "CM1 (8ème)", "CM2 (7ème)"],
+  Collège: ["6ème", "5ème", "4ème", "3ème"],
+  Lycée: ["Seconde", "Première", "Terminale"],
 };
 
 interface RegistrationFormState {
@@ -193,8 +193,8 @@ export function EventRegistrationModal() {
       return;
     }
 
-    if (!/^\d{7,15}$/.test(form.telephone)) {
-      setError("Le numéro de téléphone doit contenir uniquement des chiffres (7 à 15 chiffres).");
+    if (!/^\d{7,10}$/.test(form.telephone)) {
+      setError("Le numéro de téléphone doit contenir uniquement des chiffres (7 à 10 chiffres maximum).");
       return;
     }
 
@@ -465,13 +465,13 @@ export function EventRegistrationModal() {
                       type="tel"
                       inputMode="numeric"
                       pattern="[0-9]*"
-                      maxLength={15}
+                      maxLength={10}
                       placeholder="Ex : 0341234567"
                       value={form.telephone}
                       onChange={(e) =>
                         setForm((prev) => ({
                           ...prev,
-                          telephone: sanitizeDigits(e.target.value, 15),
+                          telephone: sanitizeDigits(e.target.value, 10),
                         }))
                       }
                       required
@@ -532,6 +532,7 @@ export function EventRegistrationModal() {
                         setForm((prev) => ({
                           ...prev,
                           cycle: e.target.value as EducationCycle | "",
+                          niveauPrecision: "",
                         }))
                       }
                       required
@@ -556,20 +557,28 @@ export function EventRegistrationModal() {
                   </label>
                   <div className="yms-reg-input-wrap">
                     <BookOpen size={16} className="yms-reg-input-icon" aria-hidden="true" />
-                    <input
+                    <select
                       id="reg-niveau-precision"
-                      type="text"
-                      placeholder={
-                        form.cycle
-                          ? CYCLE_PRECISION_HINTS[form.cycle]
-                          : "Ex : CM2, 3ème, Terminale..."
-                      }
+                      className={form.niveauPrecision ? "" : "is-placeholder"}
                       value={form.niveauPrecision}
+                      disabled={!form.cycle}
                       onChange={(e) =>
                         setForm((prev) => ({ ...prev, niveauPrecision: e.target.value }))
                       }
                       required
-                    />
+                    >
+                      <option value="" disabled hidden>
+                        {form.cycle
+                          ? "Sélectionner la classe..."
+                          : "Choisir d'abord Primaire, Collège ou Lycée"}
+                      </option>
+                      {(form.cycle ? CYCLE_CLASS_OPTIONS[form.cycle] : []).map((classe) => (
+                        <option key={classe} value={classe}>
+                          {classe}
+                        </option>
+                      ))}
+                    </select>
+                    <ChevronDown size={16} className="yms-reg-select-chevron" aria-hidden="true" />
                   </div>
                 </div>
               </div>

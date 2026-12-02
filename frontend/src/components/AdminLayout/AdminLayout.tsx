@@ -1,12 +1,14 @@
-import { useState, type ReactNode } from "react";
-import { Link, NavLink, Outlet, useNavigate } from "react-router-dom";
+import { useCallback, useEffect, useState, type ReactNode } from "react";
+import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { useAdminAuth } from "@/context/AdminAuthContext";
+import { fetchAdminDashboard } from "@/services/adminDashboardService";
 import logoYMS from "@/assets/logo.png";
 import "./AdminLayout.css";
 
 interface NavItem {
   label: string;
   path: string;
+  badgeKey?: "contacts" | "registrations";
   icon: ReactNode;
 }
 
@@ -26,6 +28,7 @@ const NAV_ITEMS: NavItem[] = [
   {
     label: "Inscriptions",
     path: "/admin/registrations",
+    badgeKey: "registrations",
     icon: (
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
         <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
@@ -37,6 +40,7 @@ const NAV_ITEMS: NavItem[] = [
   {
     label: "Messages Contact",
     path: "/admin/contacts",
+    badgeKey: "contacts",
     icon: (
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
         <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
@@ -49,7 +53,44 @@ const NAV_ITEMS: NavItem[] = [
 export function AdminLayout() {
   const { admin, logout } = useAdminAuth();
   const navigate = useNavigate();
+  const location = useLocation();
   const [isMobileOpen, setIsMobileOpen] = useState(false);
+  const [counts, setCounts] = useState({ unreadContacts: 0, pendingRegistrations: 0 });
+
+  const refreshCounts = useCallback(async () => {
+    try {
+      const dashboard = await fetchAdminDashboard();
+      setCounts({
+        unreadContacts: dashboard.contacts.unread,
+        pendingRegistrations: dashboard.registrations.pending,
+      });
+    } catch {
+      // Ne bloque pas l'interface admin en cas d'indisponibilité réseau ponctuelle.
+    }
+  }, []);
+
+  useEffect(() => {
+    void refreshCounts();
+  }, [location.pathname, refreshCounts]);
+
+  useEffect(() => {
+    const handleRefresh = () => {
+      void refreshCounts();
+    };
+    const handleFocus = () => {
+      void refreshCounts();
+    };
+
+    window.addEventListener("yms:admin-counts-refresh", handleRefresh);
+    window.addEventListener("focus", handleFocus);
+    const intervalId = window.setInterval(handleRefresh, 30000);
+
+    return () => {
+      window.removeEventListener("yms:admin-counts-refresh", handleRefresh);
+      window.removeEventListener("focus", handleFocus);
+      window.clearInterval(intervalId);
+    };
+  }, [refreshCounts]);
 
   function handleLogout() {
     logout();
@@ -80,19 +121,46 @@ export function AdminLayout() {
         </div>
 
         <nav className="admin-layout__nav">
-          {NAV_ITEMS.map((item) => (
-            <NavLink
-              key={item.path}
-              to={item.path}
-              onClick={closeSidebar}
-              className={({ isActive }) =>
-                isActive ? "admin-layout__link admin-layout__link--active" : "admin-layout__link"
-              }
-            >
-              <span className="admin-layout__link-icon">{item.icon}</span>
-              <span className="admin-layout__link-text">{item.label}</span>
-            </NavLink>
-          ))}
+          {NAV_ITEMS.map((item) => {
+            const badgeCount =
+              item.badgeKey === "contacts"
+                ? counts.unreadContacts
+                : item.badgeKey === "registrations"
+                  ? counts.pendingRegistrations
+                  : 0;
+            const badgeLabel = badgeCount > 99 ? "99+" : String(badgeCount);
+            const badgeTooltip =
+              item.badgeKey === "contacts"
+                ? `${badgeCount} message${badgeCount > 1 ? "s" : ""} non lu${badgeCount > 1 ? "s" : ""}`
+                : `${badgeCount} inscription${badgeCount > 1 ? "s" : ""} en attente`;
+
+            return (
+              <NavLink
+                key={item.path}
+                to={item.path}
+                onClick={closeSidebar}
+                className={({ isActive }) =>
+                  isActive ? "admin-layout__link admin-layout__link--active" : "admin-layout__link"
+                }
+              >
+                <span className="admin-layout__link-icon">{item.icon}</span>
+                <span className="admin-layout__link-text">{item.label}</span>
+                {badgeCount > 0 && (
+                  <span
+                    className={`admin-layout__badge ${
+                      item.badgeKey === "contacts"
+                        ? "admin-layout__badge--alert"
+                        : "admin-layout__badge--pending"
+                    }`}
+                    title={badgeTooltip}
+                    aria-label={badgeTooltip}
+                  >
+                    {badgeLabel}
+                  </span>
+                )}
+              </NavLink>
+            );
+          })}
         </nav>
 
         <div className="admin-layout__footer">

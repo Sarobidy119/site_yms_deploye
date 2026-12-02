@@ -139,9 +139,37 @@
 }
 
 .admin-layout__link-text {
+  flex: 1;
+  min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis; /* Coupe le texte avec "..." si trop long */
   white-space: nowrap;
+}
+
+.admin-layout__badge {
+  flex-shrink: 0;
+  min-width: 1.35rem;
+  height: 1.35rem;
+  padding: 0 0.42rem;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.admin-layout__badge--alert {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+  color: #ffffff;
+  box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.22);
+}
+
+.admin-layout__badge--pending {
+  background: rgba(212, 175, 55, 0.2);
+  border: 1px solid rgba(232, 199, 102, 0.45);
+  color: #f3dc93;
 }
 
 .admin-layout__link:hover {

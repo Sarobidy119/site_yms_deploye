@@ -59,6 +59,7 @@ export function AdminContacts() {
       if (selectedMessage?.id === id) {
         setSelectedMessage(updated);
       }
+      window.dispatchEvent(new Event("yms:admin-counts-refresh"));
     } catch (err) {
       setError(err instanceof Error ? err.message : "Erreur lors de la mise à jour.");
     }
@@ -79,6 +80,7 @@ export function AdminContacts() {
         setSelectedMessage(null);
       }
       setDeleteTarget(null);
+      window.dispatchEvent(new Event("yms:admin-counts-refresh"));
       loadMessages();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Erreur lors de la suppression.");

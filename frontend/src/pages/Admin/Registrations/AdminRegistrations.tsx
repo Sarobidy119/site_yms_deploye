@@ -63,6 +63,7 @@ export function AdminRegistrations() {
       if (previewItem?.id === id) {
         setPreviewItem(updated);
       }
+      window.dispatchEvent(new Event("yms:admin-counts-refresh"));
     } catch (err) {
       setError(err instanceof Error ? err.message : "Erreur lors de la mise à jour.");
     }
@@ -76,6 +77,7 @@ export function AdminRegistrations() {
         setPreviewItem(null);
       }
       setDeleteTarget(null);
+      window.dispatchEvent(new Event("yms:admin-counts-refresh"));
       loadRegistrations();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Erreur lors de la suppression.");

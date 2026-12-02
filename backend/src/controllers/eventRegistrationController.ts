@@ -72,9 +72,9 @@ export async function createEventRegistration(req: Request, res: Response) {
       });
     }
 
-    if (!/^\d{7,15}$/.test(telephone)) {
+    if (!/^\d{7,10}$/.test(telephone)) {
       return res.status(400).json({
-        message: "Le numéro de téléphone doit contenir uniquement des chiffres (7 à 15 chiffres).",
+        message: "Le numéro de téléphone doit contenir uniquement des chiffres (7 à 10 chiffres maximum).",
       });
     }
 

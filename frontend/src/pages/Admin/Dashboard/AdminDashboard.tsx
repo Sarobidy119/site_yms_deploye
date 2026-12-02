@@ -53,6 +53,7 @@ export function AdminDashboard() {
           ),
         };
       });
+      window.dispatchEvent(new Event("yms:admin-counts-refresh"));
     } catch (err) {
       setError(err instanceof Error ? err.message : "Erreur lors de la confirmation.");
     } finally {

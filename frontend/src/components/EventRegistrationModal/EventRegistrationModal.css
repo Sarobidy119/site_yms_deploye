@@ -561,6 +561,11 @@
   cursor: wait;
 }
 
+.yms-reg-input-wrap select:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
 .yms-reg-spin {
   animation: ymsRegSpin 0.9s linear infinite;
 }
